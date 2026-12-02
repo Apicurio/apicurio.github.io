@@ -796,6 +796,112 @@ Today the only property this affects is <code>apicurio.ui.features.agents.enable
 </div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="upgrading-to-3-4-gitops_registry"><a class="anchor" href="#upgrading-to-3-4-gitops_registry"></a>Changes to GitOps storage in Apicurio Registry 3.4</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>GitOps storage ships as a supported feature from Apicurio Registry 3.4, with the following changes. KubernetesOps remains experimental; none of these changes apply to it, except where a change is explicitly shared.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Seven properties removed in 3.2.1 now fail startup instead of being silently ignored</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>3.2.1 removed seven GitOps and KubernetesOps properties without a deprecation period, because both features were experimental at the time.
+A 3.2.0 configuration that still set one of them kept starting, with the old name quietly ignored: with <code>apicurio.gitops.id</code> ignored, for example, the registry ID fell back to <code>main</code>, and with <code>require-registry-config=true</code> (the default), the load was then rejected with no indication why.</p>
+</div>
+<div class="paragraph">
+<p>From 3.4, Apicurio Registry fails startup instead, naming the replacement:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Removed property</th>
+<th class="tableblock halign-left valign-top">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.gitops.id</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.id</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.kubernetesops.id</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.id</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.gitops.repo.origin.branch</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.gitops.repo.branch</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.gitops.refresh.every</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.poll-period</code> (an ISO-8601 duration, for example <code>PT30S</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.kubernetesops.refresh.every</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.poll-period</code> (an ISO-8601 duration, for example <code>PT30S</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.gitops.repo.origin.uri</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None. Apicurio Registry no longer clones the repository itself; set the sync container&#8217;s <code>APICURIO_GITOPS_REPO_URL</code> instead.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.gitops.workdir</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None. <code>apicurio.gitops.workspace</code> is now the directory the sync container writes to.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>If your configuration still sets any of these, remove it and set the replacement before you upgrade.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">GitOps data format <code>v1</code>, with <code>v0</code> deprecated</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>The GitOps repository file format moves from <code>v0</code> to <code>v1</code>: <code>registry-v1</code>, <code>group-v1</code>, <code>artifact-v1</code>, and <code>content-v1</code> replace the <code>-v0</code> type names in <code>*.registry.yaml</code> files. The field layout is unchanged; this is a rename.</p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry 3.4 still reads <code>v0</code> files, so an existing repository keeps working unchanged. Reading one logs a deprecation warning once per load, with an example file path, not once per file or per poll. A repository can mix <code>v0</code> and <code>v1</code> files, so you can convert it gradually.</p>
+</div>
+<div class="paragraph">
+<p>This rename, and the parse-error behavior below, are shared with KubernetesOps, through the same loader the two storage variants use: a KubernetesOps ConfigMap holding <code>v0</code>-typed files reads and converts the same way.</p>
+</div>
+<div class="paragraph">
+<p><strong>Rollback</strong>: a 3.3 registry does not recognize <code>v1</code> types, and skips those files with a warning. With <code>require-registry-config=true</code> (the default), the load is then rejected, because no recognized registry file remains. Convert a repository to <code>v1</code> only once every replica runs 3.4, and revert to <code>v0</code> to roll back to 3.3.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">Multi-replica validation needs a shared HMAC key</dt>
+<dd>
+<p>Self-describing validation task IDs (added in 3.3) are now HMAC-signed with <code>apicurio.gitops.validate.hmac-key</code>. If it isn&#8217;t set, each replica generates its own random key at startup, so a task created on one replica can&#8217;t be verified by another on a later poll&#8201;&#8212;&#8201;the same cross-replica problem the self-describing ID was meant to solve. Set the same key on every replica for a multi-replica deployment. With the Apicurio Registry Operator, this is managed automatically: it creates a Secret holding a generated key and injects it into every replica. Because the key also changes on every plain restart if it isn&#8217;t set explicitly, a task ID from before the upgrade returns 404 after it, the same as it would after any restart without a shared key; this is expected, not a regression, and only matters for a task still in flight across the restart.</p>
+</dd>
+<dt class="hdlist1">Metadata files that fail to parse now fail the load</dt>
+<dd>
+<p>A <code>*.registry.yaml</code>, group, or registry metadata file with a syntax error used to be skipped, with its parse error dropped and only a "not processed" warning logged; the load succeeded without it, silently dropping the artifact, group, or (with a broken registry file and <code>require-registry-config=false</code>) all data. From 3.4, a file that fails to parse fails the load instead, with an error naming the file. This is stricter: a repository that loaded successfully before the upgrade, despite a broken file, stops loading after it. Fix the file&#8217;s syntax, or remove it, before you upgrade.</p>
+</dd>
+</dl>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="assembly-configuring-gitops-storage.html" class="page">Configuring Apicurio Registry with GitOps storage</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 </article>
 <aside class="toc sidebar" data-title="Contents" data-levels="2">
   <div class="toc-menu"></div>
