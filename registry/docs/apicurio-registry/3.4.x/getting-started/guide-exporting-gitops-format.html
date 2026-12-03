@@ -430,12 +430,21 @@ This enables a migration path from a SQL-backed registry to GitOps storage: expo
 <i class="fa icon-important" title="Important"></i>
 </td>
 <td class="content">
-The GitOps export format (<code>gitops-v0</code>) is <strong>experimental</strong> and is intended for migrating to GitOps storage.
-The data format (<code><strong>-v0</code>) might change in future releases.
-The export itself does not require the experimental features gate (<code>apicurio.features.experimental.enabled</code>)&#8201;&#8212;&#8201;it is primarily used to migrate data from a SQL or KafkaSQL registry to GitOps, where enabling the gate on the source would be unnecessary.
-The GitOps format *cannot</strong> be imported back through the <code>/admin/import</code> endpoint&#8201;&#8212;&#8201;that endpoint only reads the default export format.
+The GitOps export format cannot be imported back through the <code>/admin/import</code> endpoint&#8201;&#8212;&#8201;that endpoint only reads the default export format.
 For backups that can be restored with <code>/admin/import</code>, use the default export format (omit the <code>format</code> parameter).
 See <a href="https://github.com/Apicurio/apicurio-registry/issues/11184">#11184</a> for planned import support.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The <code>gitops-v0</code> export format is <strong>deprecated</strong> since 3.4.0 and will be removed in a future release. Use <code>gitops-v1</code> instead. If you have existing scripts using <code>format=gitops-v0</code>, update them to use <code>format=gitops-v1</code>.
 </td>
 </tr>
 </table>
@@ -464,7 +473,7 @@ See <a href="https://github.com/Apicurio/apicurio-registry/issues/11184">#11184<
 <h2 id="gitops-export-format-overview_registry"><a class="anchor" href="#gitops-export-format-overview_registry"></a>Overview of the GitOps export format</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The GitOps export produces a ZIP file containing <code>*.registry.yaml</code> metadata files and raw content files that follow the GitOps v0 data model.
+<p>The GitOps export produces a ZIP file containing <code>*.registry.yaml</code> metadata files and raw content files that follow the GitOps v1 data model.
 The ZIP layout uses a shared <code>content/</code> directory for all artifact content, eliminating duplication when multiple artifacts reference the same content.</p>
 </div>
 <div class="listingblock">
@@ -518,11 +527,11 @@ If your target GitOps registry uses a different registry ID, edit <code>registry
 <div class="title">Procedure</div>
 <ol class="arabic">
 <li>
-<p>Export registry data using the <code>format=gitops-v0</code> query parameter:</p>
+<p>Export registry data using the <code>format=gitops-v1</code> query parameter:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl -o registry-export.zip \
-  "http://MY-REGISTRY-HOST/apis/registry/v3/admin/export?format=gitops-v0"</code></pre>
+  "http://MY-REGISTRY-HOST/apis/registry/v3/admin/export?format=gitops-v1"</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -531,7 +540,7 @@ If your target GitOps registry uses a different registry ID, edit <code>registry
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl -o registry-export.zip \
-  "http://MY-REGISTRY-HOST/apis/registry/v3/admin/export?format=gitops-v0&amp;groupId=my-group"</code></pre>
+  "http://MY-REGISTRY-HOST/apis/registry/v3/admin/export?format=gitops-v1&amp;groupId=my-group"</code></pre>
 </div>
 </div>
 </li>
@@ -552,7 +561,7 @@ If your target GitOps registry uses a different registry ID, edit <code>registry
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-The GitOps export does not include branches, comments, or contract rules, as these are not yet part of the v0 data model (see <a href="https://github.com/Apicurio/apicurio-registry/issues/9935">#9935</a>).
+The GitOps export does not include branches, comments, or contract rules, as these are not yet part of the data model (see <a href="https://github.com/Apicurio/apicurio-registry/issues/9935">#9935</a>).
 If the export skips any contract rules, a <code>WARNINGS.txt</code> file is included in the ZIP.
 </td>
 </tr>
@@ -571,7 +580,7 @@ If the export skips any contract rules, a <code>WARNINGS.txt</code> file is incl
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl -o registry-export.zip \
-  "http://SQL-REGISTRY-HOST/apis/registry/v3/admin/export?format=gitops-v0"</code></pre>
+  "http://SQL-REGISTRY-HOST/apis/registry/v3/admin/export?format=gitops-v1"</code></pre>
 </div>
 </div>
 </li>
