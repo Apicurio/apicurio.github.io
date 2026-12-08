@@ -555,11 +555,11 @@ GitOps storage is an <strong>experimental</strong> feature. You must enable the 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>group-v1</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">An artifact group. Fields: <code>registryIds</code> (list), <code>groupId</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>artifactsType</code>, <code>rules</code>, <code>createdOn</code>, and <code>modifiedOn</code>. Every group that an artifact references must be declared by a <code>group-v1</code> file; the registry does not create groups automatically.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An artifact group. Fields: <code>registryIds</code> (list), <code>groupId</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>artifactsType</code>, <code>rules</code>, <code>createdOn</code>, and <code>modifiedOn</code>. Non-default groups referenced by an artifact must be declared in a <code>group-v1</code> file; no group file is allowed for the default group (rules that apply to the default group must be configured as global rules in the registry configuration file).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>artifact-v1</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">An artifact with its versions declared inline. Fields: <code>registryIds</code>, <code>groupId</code>, <code>artifactId</code>, <code>artifactType</code> (optional), <code>name</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>createdOn</code>, <code>modifiedOn</code>, <code>rules</code>, <code>validatedUpTo</code>, and <code>versions</code>. Each version has <code>version</code>, <code>state</code>, and <code>content</code>, where <code>content</code> is a relative path to a schema file. A version can also have <code>name</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>globalId</code>, <code>createdOn</code>, <code>modifiedOn</code>, and <code>contentMetadata</code>, which is a relative path to a <code>content-v1</code> file.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An artifact with its versions declared inline. Fields: <code>registryIds</code>, <code>groupId</code> (optional; defaults to <code>default</code>), <code>artifactId</code>, <code>artifactType</code> (required when <code>versions</code> is omitted or empty), <code>name</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>createdOn</code>, <code>modifiedOn</code>, <code>rules</code>, <code>validatedUpTo</code>, and <code>versions</code> (optional). Each version has <code>version</code>, <code>state</code>, and <code>content</code>, where <code>content</code> is a relative path to a schema file. A version can also have <code>name</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>globalId</code>, <code>createdOn</code>, <code>modifiedOn</code>, and <code>contentMetadata</code>, which is a relative path to a <code>content-v1</code> file.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>content-v1</code></p></td>
@@ -571,7 +571,7 @@ GitOps storage is an <strong>experimental</strong> feature. You must enable the 
 <p>GitOps storage and KubernetesOps storage share one data format. The KubernetesOps field reference lists the type and description of each field except <code>createdOn</code>, <code>modifiedOn</code>, and <code>validatedUpTo</code>. The rules later in this section describe those three fields.</p>
 </div>
 <div class="paragraph">
-<p>The following example declares a registry configuration, a group, and an artifact. All three files are required: a load that references an undeclared group fails, and the registry does not become ready.</p>
+<p>The following example declares a registry configuration, a group, and an artifact. Non-default groups must be declared in a <code>group-v1</code> file: a load that references an undeclared non-default group fails, and the registry does not become ready.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -807,6 +807,145 @@ instead, since JSON quotes the field and its value.</p>
 <p>To roll back to a Apicurio Registry release that doesn&#8217;t read <code>v1</code>, revert the conversion commit.</p>
 </li>
 </ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="gitops-accepted-repository-states_registry"><a class="anchor" href="#gitops-accepted-repository-states_registry"></a>Accepted repository states and validation rules</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The GitOps loader enforces strict validation rules before committing changes to the registry. Understanding these rules ensures that repository states are accepted without causing synchronization errors.</p>
+</div>
+<div class="sect2">
+<h3 id="_core_acceptance_rule"><a class="anchor" href="#_core_acceptance_rule"></a>Core acceptance rule</h3>
+<div class="paragraph">
+<p>The fundamental principle governing the GitOps loader is:</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The loader accepts a repository state if a user could produce the same registry state deliberately through the REST API. It rejects anything that the REST API would not allow a user to produce.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>When a repository state fails validation:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The entire load operation is aborted.</p>
+</li>
+<li>
+<p>No changes are made to the live registry state (the atomic blue-green database swap does not occur).</p>
+</li>
+<li>
+<p>The registry continues serving the last known-good state.</p>
+</li>
+<li>
+<p>The error details are reported through the <code>/admin/gitops/status</code> endpoint (and reflected in the <code>syncState: ERROR</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_specific_acceptance_and_rejection_rules"><a class="anchor" href="#_specific_acceptance_and_rejection_rules"></a>Specific acceptance and rejection rules</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Implicit default group</dt>
+<dd>
+<p>The <code>default</code> group is built-in and implicit:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Artifacts that omit <code>groupId</code> or specify <code>groupId: default</code> automatically belong to the default group without requiring any group metadata file.</p>
+</li>
+<li>
+<p>You cannot define a <code>group-v1</code> (or <code>group-v0</code>) file for <code>groupId: default</code>. Any group file configuring the default group is rejected because the REST API does not allow creating or configuring the default group.</p>
+</li>
+<li>
+<p>To configure rules that apply to artifacts in the default group, define them as <code>globalRules</code> in the registry configuration file (<code>registry-v1</code>).</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Artifacts without versions</dt>
+<dd>
+<p>Artifacts can be declared without versions (metadata-only artifacts):</p>
+<div class="ulist">
+<ul>
+<li>
+<p>If <code>versions</code> is omitted or empty, the artifact <strong>must</strong> specify <code>artifactType</code> explicitly (for example, <code>artifactType: OPENAPI</code>).</p>
+</li>
+<li>
+<p>Metadata-only artifacts without <code>artifactType</code> are rejected because content-based type inference is impossible without versions.</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Empty content files</dt>
+<dd>
+<p>Empty (zero-byte) content files are not allowed for any artifact version:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>A schema file referenced by a version cannot be empty. If a version references a zero-byte file, the load fails with an error.</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Dangling references and integrity rules</dt>
+<dd>
+<p>Reference resolution depends on whether an integrity rule is active:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>When an <code>INTEGRITY</code> rule is configured (at the global level, the group level, or at the artifact level) with <code>FULL</code> integrity, the rule requires references to resolve to valid target artifacts and versions.</p>
+</li>
+<li>
+<p>If no <code>INTEGRITY</code> rule applies (or if configured with levels that permit dangling references, such as <code>NO_DUPLICATES</code>), references to non-existent artifacts are permitted (matching REST API semantics).</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Custom branches</dt>
+<dd>
+<p>The <code>v1</code> (and <code>v0</code>) repository data format does not support custom branch declarations:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The loader automatically maintains the system-defined <code>latest</code> branch for each artifact, pointing to the highest non-draft version.</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Duplicate artifact coordinates</dt>
+<dd>
+<p>When multiple repositories are configured for a single registry instance, each artifact (<code>groupId:artifactId</code>) must be defined in exactly one repository. Defining the same artifact coordinates across multiple repositories causes the load to fail. Within a single repository, each artifact must be defined in a single metadata file.</p>
+</dd>
+<dt class="hdlist1">Rule validation and <code>validatedUpTo</code></dt>
+<dd>
+<p>When rules (<code>VALIDITY</code>, <code>COMPATIBILITY</code>, <code>INTEGRITY</code>) are configured, the loader evaluates them before switching to the new data:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Rules are applied to versions at write time, not retroactively across historical versions. By default, the loader validates only the latest version of an artifact against its predecessors.</p>
+</li>
+<li>
+<p>You can set <code>validatedUpTo</code> to a version identifier on an artifact to indicate that versions up to and including that version have already passed rule validation. The loader then validates only subsequent versions. If <code>validatedUpTo</code> does not match any declared version, all versions are validated.</p>
+</li>
+</ul>
+</div>
+</dd>
+</dl>
+</div>
 </div>
 </div>
 </div>

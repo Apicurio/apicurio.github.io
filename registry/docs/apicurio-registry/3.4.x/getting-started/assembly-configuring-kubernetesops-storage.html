@@ -994,6 +994,39 @@ data:
 <li>
 <p><a href="#kubernetesops-field-reference_registry">Field reference</a></p>
 </li>
+<li>
+<p><a href="#kubernetesops-accepted-states_registry">Accepted repository states and validation rules</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="kubernetesops-accepted-states_registry"><a class="anchor" href="#kubernetesops-accepted-states_registry"></a>Accepted repository states and validation rules</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>KubernetesOps storage follows the same acceptance rule and data format as GitOps storage.</p>
+</div>
+<div class="paragraph">
+<p>The KubernetesOps loader accepts a ConfigMap repository state if a user could produce the same registry state deliberately through the REST API. It rejects anything that the REST API would not allow a user to produce:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>When a state is rejected, the entire load fails, no blue-green database swap occurs, and the registry continues serving the last known-good state.</p>
+</li>
+<li>
+<p>The <code>default</code> group is implicit and cannot be configured. No <code>group-v1</code> (or <code>group-v0</code>) ConfigMap is allowed for the default group. Rules that apply to the default group must be configured as global rules in the registry configuration (<code>registry-v1</code>).</p>
+</li>
+<li>
+<p>Artifacts without versions are accepted if <code>artifactType</code> is explicitly provided, and rejected if <code>artifactType</code> is omitted.</p>
+</li>
+<li>
+<p>Empty (zero-byte) content files are rejected.</p>
+</li>
+<li>
+<p>For full details on accepted repository states, validation rules, and error handling, see <a href="assembly-configuring-gitops-storage.html#gitops-accepted-repository-states_registry" class="page">Accepted repository states and validation rules</a>.</p>
+</li>
 </ul>
 </div>
 </div>
@@ -1135,7 +1168,7 @@ data:
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>groupId</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Required</strong>. Parent group ID.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parent group ID. If omitted or set to <code>default</code>, the artifact belongs to the implicit default group.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>artifactId</code></p></td>
@@ -1145,7 +1178,7 @@ data:
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>artifactType</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Required</strong>. Artifact type: <code>AVRO</code>, <code>PROTOBUF</code>, <code>JSON</code>, <code>OPENAPI</code>, <code>ASYNCAPI</code>, <code>GRAPHQL</code>, <code>KCONNECT</code>, <code>THRIFT</code>, <code>WSDL</code>, <code>XSD</code>, <code>XML</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Artifact type (for example, <code>AVRO</code>, <code>PROTOBUF</code>, <code>JSON</code>, <code>OPENAPI</code>, <code>ASYNCAPI</code>, <code>GRAPHQL</code>, <code>KCONNECT</code>, <code>THRIFT</code>, <code>WSDL</code>, <code>XSD</code>, <code>XML</code>). Required when <code>versions</code> is omitted or empty. Optional when versions exist, in which case the type is inferred from the file extension or content.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
@@ -1170,7 +1203,7 @@ data:
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>versions</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">list of versions</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Required</strong>. At least one version. See version fields below.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">List of versions. Optional. An artifact can be defined with no versions if <code>artifactType</code> is explicitly provided. See version fields below.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>rules</code></p></td>
