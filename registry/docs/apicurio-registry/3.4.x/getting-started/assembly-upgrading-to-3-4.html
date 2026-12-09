@@ -807,14 +807,6 @@ Today the only property this affects is <code>apicurio.ui.features.agents.enable
 </div>
 <div class="dlist">
 <dl>
-<dt class="hdlist1">The experimental gate is no longer needed</dt>
-<dd>
-<p><code>apicurio.features.experimental.enabled=true</code> is no longer required for <code>apicurio.storage.kind=gitops</code>, and every <code>apicurio.gitops.<strong></code> and <code>apicurio.polling-storage.</strong></code> property.
-Leaving the gate set does no harm.
-If you deploy with the Apicurio Registry Operator, it no longer sets <code>APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true</code> on GitOps deployments; remove it from <code>podTemplateSpec</code> if you added it yourself.
-Before 3.4, that env var silently enabled <strong>every</strong> experimental feature in the pod, not just GitOps&#8201;&#8212;&#8201;for example <code>apicurio.agents.enabled</code> or <code>apicurio.search.index.enabled</code>, if you also set those. A GitOps deployment that relied on that side effect to use another experimental feature, without setting the gate itself, stops enabling it after the upgrade; set the gate explicitly to keep it enabled.
-The gate is still required for <code>apicurio.storage.kind=kubernetesops</code>, which remains experimental.</p>
-</dd>
 <dt class="hdlist1">Seven properties removed in 3.2.1 now fail startup instead of being silently ignored</dt>
 <dd>
 <div class="openblock">
