@@ -2950,6 +2950,20 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Label key used to tag imported artifacts and groups with their source ID (e.g., repository ID). Set to empty string to disable. <em>(experimental)</em></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.stale-after-duration</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>optional&lt;duration&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>3.4.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How long this storage may go without a successful poll of the sync source before it reports not ready, so a Kubernetes readiness probe notices a sync source that has stopped working (for example a dead sidecar container) instead of silently serving stale data forever. Defaults to 3 times the sum of the poll period and the debounce max-wait period, which scales automatically if you change those; set this explicitly to override the computed default. <em>(experimental)</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.stale-readiness-enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>3.4.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether a stale sync source (see apicurio.polling-storage.stale-after-duration) makes this storage report not ready. When disabled, readiness depends only on whether the initial load has completed, and the registry keeps serving its last successfully loaded data indefinitely, the same as it did before this check existed in 3.4. Disable this if you&#8217;d rather a readiness probe never stop routing traffic here over a stale sync source. <em>(experimental)</em></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.sql.db-schema</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>string</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>*</code></p></td>

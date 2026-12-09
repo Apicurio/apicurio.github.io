@@ -1074,7 +1074,7 @@ APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The registry reports not ready on its readiness probe until the first load succeeds. After the first successful load, it stays ready even if a later load fails, and it keeps serving the last successfully loaded data. With the default poll and debounce settings, expect a new commit to become visible after roughly 20 to 30 seconds.</p>
+<p>The registry reports not ready on its readiness probe until the first load succeeds. After the first successful load, it stays ready as long as the sync source keeps being pollable at all, even if a later load fails on bad data (that&#8217;s surfaced through <code>/admin/gitops/status&#8217;s errors instead, since the previously loaded data is still valid and still served) or if nothing has changed to load in a while (normal when the source is simply idle). If the sync source itself stops responding to polls for longer than `apicurio.polling-storage.stale-after-duration</code> (three times the sum of the poll period and the debounce max-wait period, by default)&#8201;&#8212;&#8201;for example a dead sync sidecar, or an unreachable Git remote&#8201;&#8212;&#8201;the registry reports not ready again, so a Kubernetes readiness probe stops routing traffic to it until syncing recovers. This does not affect liveness: a stale sync source doesn&#8217;t restart the pod, since a restart wouldn&#8217;t fix an external problem like a dead sidecar. Set <code>apicurio.polling-storage.stale-readiness-enabled</code> to <code>false</code> to disable this check entirely and always report ready once the initial load has completed, if you&#8217;d rather keep serving the last successfully loaded data regardless of how long ago it synced. With the default poll and debounce settings, expect a new commit to become visible after roughly 20 to 30 seconds.</p>
 </div>
 </li>
 </ol>
@@ -1506,6 +1506,16 @@ APICURIO_GITOPS_REPOS_1_BRANCH=fulfillment</code></pre>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.debounce.max-wait-period</code> (<code>APICURIO_POLLING_STORAGE_DEBOUNCE_MAX_WAIT_PERIOD</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>PT90S</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maximum time to wait for changes to settle before a load is forced. <code>PT0S</code> means no maximum.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.stale-after-duration</code> (<code>APICURIO_POLLING_STORAGE_STALE_AFTER_DURATION</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 times the sum of <code>poll-period</code> and <code>debounce.max-wait-period</code> (<code>PT5M</code> under the other stock defaults)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How long the registry may go without a successful poll of the sync source before its readiness probe reports not ready. Scales automatically with the poll period and debounce max-wait period unless set explicitly.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.stale-readiness-enabled</code> (<code>APICURIO_POLLING_STORAGE_STALE_READINESS_ENABLED</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether <code>apicurio.polling-storage.stale-after-duration</code> affects the readiness probe at all. Set to <code>false</code> to always report ready once the initial load has completed, and keep serving the last successfully loaded data indefinitely, regardless of how long ago the sync source was last reachable.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.file-suffixes</code> (<code>APICURIO_POLLING_STORAGE_FILE_SUFFIXES</code>)</p></td>
