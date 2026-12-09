@@ -718,6 +718,72 @@ versions:
 </div>
 </div>
 <div class="sect1">
+<h2 id="gitops-pinning-deterministic-ids_registry"><a class="anchor" href="#gitops-pinning-deterministic-ids_registry"></a>Pinning deterministic content and global IDs</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>When a <code>content-v1</code> file omits <code>contentId</code>, or an <code>artifact-v1</code> version omits <code>globalId</code>, the registry generates one deterministically from the content or from the artifact&#8217;s coordinates, as long as <code>apicurio.polling-storage.deterministic-ids-enabled</code> (the default) is <code>true</code>. The same input always generates the same ID, so this is reproducible across registries and restarts. This is a convenience: it saves you from assigning and tracking IDs yourself for every version, which is why it&#8217;s the default.</p>
+</div>
+<div class="paragraph">
+<p>It matters once a client has actually used a generated ID. The default serializer configuration embeds <code>contentId</code>/<code>globalId</code> into every message it produces, so a message that exists with one of these IDs inside it has to keep resolving to the same content indefinitely. (Serializers that use the group/artifact/version coordinates instead, through the <code>GAV</code> ID handling strategy, don&#8217;t depend on the generated IDs at all, and aren&#8217;t affected by anything in this section.) The generator&#8217;s algorithm is a compatibility contract for that reason, and while we take care to keep it stable and will document any changes in release notes, we can&#8217;t guarantee that an unintended change our tests miss wouldn&#8217;t occur. <code>contentId</code> specifically is generated from the content <strong>as stored</strong>, which for some schema files means after an internal YAML-to-JSON conversion step, not from your file&#8217;s bytes as committed (see "Which files this affects" below)&#8201;&#8212;&#8201;a dependency upgrade that changes that conversion&#8217;s output could regenerate different IDs for the same logical content without us intending it to.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If the generator&#8217;s output for existing content ever changes, every message already produced with the old ID would need to keep resolving using that old value, and pinning IDs explicitly, as described below, is the only way to make a given version&#8217;s ID permanently independent of the generator. Read the release notes carefully before every upgrade for anything affecting generated IDs, and make pinning a regular practice, at least before you upgrade to a new version, rather than something you only do when a change is called out.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_which_files_this_affects"><a class="anchor" href="#_which_files_this_affects"></a>Which files this affects</h3>
+<div class="paragraph">
+<p>The risk above only applies to content stored as genuine YAML syntax that isn&#8217;t already a JSON object or XML document. Most schema files (<code>.avsc</code>, <code>.json</code>, and <code>.yaml</code>/<code>.yml</code> files that already contain a JSON object) are unaffected, since the registry hashes them as committed. To check whether a specific version is affected, look at its content as stored in the repository: if it starts with <code>{</code> or <code>&lt;</code>, it&#8217;s unaffected; if it&#8217;s written in plain YAML key-value syntax with no such starting character, the registry converts it before hashing, and you should treat that version&#8217;s <code>contentId</code> as part of what you pin. If you&#8217;re unsure, pinning costs little, so when in doubt, pin it.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_pinning_procedure"><a class="anchor" href="#_pinning_procedure"></a>Pinning procedure</h3>
+<div class="paragraph">
+<p>It&#8217;s good practice to pin a version&#8217;s IDs explicitly once you&#8217;ve started relying on them, even when release notes don&#8217;t call out a change to the generator&#8201;&#8212;&#8201;not because we expect to change it carelessly, but because pinning removes the dependency entirely, for good, with little effort. Consider doing it in particular before a minor-version upgrade.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>For each artifact version that doesn&#8217;t already have an explicit ID, look up its current <code>contentId</code> and <code>globalId</code>. The version metadata endpoint returns both:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl http://localhost:8080/apis/registry/v3/groups/my-schemas/artifacts/order-event/versions/1.0.0</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>or use the CLI:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ acr version get 1.0.0 -g my-schemas -a order-event</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Add the returned values to the corresponding files in your GitOps repository: <code>contentId</code> in the version&#8217;s <code>content-v1</code> file (create one if the version doesn&#8217;t have one yet, and point the artifact version&#8217;s <code>contentMetadata</code> field at it), and <code>globalId</code> directly on the artifact version entry in its <code>artifact-v1</code> file.</p>
+</li>
+<li>
+<p>Commit and push. On the next load, the registry uses your explicit values instead of generating them, so they&#8217;re fixed from that point on regardless of any future change to the generator.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>This is a one-time, per-version action: once an ID is explicit in the repository, it no longer depends on the generator at all.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="gitops-data-format-versions_registry"><a class="anchor" href="#gitops-data-format-versions_registry"></a>GitOps data format versions</h2>
 <div class="sectionbody">
 <div class="paragraph _abstract">
