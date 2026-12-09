@@ -1752,7 +1752,7 @@ APICURIO_GITOPS_REPOS_1_BRANCH=fulfillment</code></pre>
 <dd>
 <p>In push mode, CI runs <code>git push</code> to an SSH server in the sidecar, reached through a Service. A Service sends each connection to one of its pods, so the push lands in one pod&#8217;s volume and the other replicas never receive it. Their data silently diverges. For this reason, <strong>push mode supports a single replica only</strong>.</p>
 <div class="paragraph">
-<p>Because push mode uses an <code>emptyDir</code> volume and the sidecar has no remote repository to clone from, a pod replacement (by a rollout, node drain, or eviction) starts with an empty repository. The registry has no data until CI pushes again, and with a single replica nothing serves in the meantime. To mitigate this, CI should push on a schedule as well as on change. Operator support for a persistent volume in this case is tracked in <a href="https://github.com/Apicurio/apicurio-registry/issues/11132">#11132</a>.</p>
+<p>Because push mode uses an <code>emptyDir</code> volume by default and the sidecar has no remote repository to clone from, a pod replacement (by a rollout, node drain, or eviction) starts with an empty repository. The registry has no data until CI pushes again, and with a single replica nothing serves in the meantime. Set <code>spec.app.storage.gitops.persistence</code> to use a <code>PersistentVolumeClaim</code> instead, so the repository survives the pod being replaced; see <a href="#gitops-persistent-volume_registry">Persistent volume for the GitOps repository</a>, below. Without it, mitigate the gap by having CI push on a schedule as well as on change.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1776,10 +1776,92 @@ An <code>emptyDir</code> survives container restarts within the same pod. Only a
 <i class="fa icon-important" title="Important"></i>
 </td>
 <td class="content">
-Do not configure <code>replicas &gt; 1</code> with push mode. Running push mode with multiple replicas causes silent data divergence across replicas. In push mode, the Apicurio Registry Operator always runs one replica with the <code>Recreate</code> deployment strategy, and creates no HorizontalPodAutoscaler or PodDisruptionBudget. <code>Recreate</code> matters even with a single replica: every rollout has a short outage while the old pod terminates and the new one starts. If <code>replicas &gt; 1</code> or autoscaling is set, the Apicurio Registry Operator also records a <code>ValidationError</code> condition on the CR explaining that the setting is ignored.
+Do not configure <code>replicas &gt; 1</code> with push mode, or with <code>persistence</code> set. Running push mode with multiple replicas causes silent data divergence across replicas; a <code>PersistentVolumeClaim</code> with the common <code>ReadWriteOnce</code> access mode can only be mounted by one pod at a time. For either case, the Apicurio Registry Operator always runs one replica with the <code>Recreate</code> deployment strategy, and creates no HorizontalPodAutoscaler or PodDisruptionBudget. <code>Recreate</code> matters even with a single replica: every rollout has a short outage while the old pod terminates and the new one starts. If <code>replicas &gt; 1</code> or autoscaling is set, the Apicurio Registry Operator also records a <code>ValidationError</code> condition on the CR explaining that the setting is ignored.
 </td>
 </tr>
 </table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="gitops-persistent-volume_registry"><a class="anchor" href="#gitops-persistent-volume_registry"></a>Persistent volume for the GitOps repository</h3>
+<div class="paragraph _abstract">
+<p>By default, the GitOps repository volume is an <code>emptyDir</code>, which is deleted when the pod is replaced. Set <code>spec.app.storage.gitops.persistence</code> to use a <code>PersistentVolumeClaim</code> instead, so the data survives a rollout, a node drain, or an eviction. This matters most for push mode, whose single replica has no other replica to serve from while the data is missing; pull mode&#8217;s replicas clone the repository again from the remote, so persistence there is only about avoiding a redundant clone.</p>
+</div>
+<div class="paragraph">
+<p>Point at an existing claim, or let the Apicurio Registry Operator create one:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">spec:
+  app:
+    storage:
+      gitops:
+        persistence:
+          existingClaim: my-gitops-pvc   # use an existing PersistentVolumeClaim</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">spec:
+  app:
+    storage:
+      gitops:
+        persistence:
+          size: 2Gi                      # let the operator create and manage the claim
+          storageClassName: standard     # optional; the cluster default is used if unset</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>existingClaim</code> takes precedence: if set, <code>size</code> and <code>storageClassName</code> are ignored, and the Apicurio Registry Operator does not create or manage a claim itself. The claim, existing or operator-managed, must support the <code>ReadWriteOnce</code> access mode the Apicurio Registry Operator requests.</p>
+</div>
+<div class="paragraph">
+<p><code>persistence</code> is only valid with a single replica and without autoscaling, for the same reason push mode is: see the <code>IMPORTANT</code> note above.</p>
+</div>
+<div class="paragraph">
+<p>The Apicurio Registry Operator never deletes an operator-managed claim on its own, including when you remove <code>persistence</code> from the spec: the claim holds real data, and deleting it could lose it depending on the storage class&#8217;s reclaim policy. Removing <code>persistence</code> leaves the claim in place, unused; delete it yourself once you&#8217;ve confirmed it&#8217;s no longer needed. Deleting the <code>ApicurioRegistry3</code> resource itself still deletes the claim, since the Apicurio Registry Operator owns it.</p>
+</div>
+<div class="sect3">
+<h4 id="gitops-persistent-volume-permissions_registry"><a class="anchor" href="#gitops-persistent-volume-permissions_registry"></a>Filesystem ownership on a fresh claim</h4>
+<div class="paragraph _abstract">
+<p>A freshly provisioned <code>PersistentVolumeClaim</code> is typically owned by <code>root</code> with mode <code>0755</code>, set by the CSI driver at mount time. The GitOps sync sidecar runs as a non-root user, so without any further action it cannot create its Git repository on that volume. The default <code>emptyDir</code> volume does not have this problem, because the image itself creates that directory with group <code>0</code> and group-write permissions.</p>
+</div>
+<div class="paragraph">
+<p>To fix this, the Apicurio Registry Operator sets <code>fsGroup: 0</code> on the pod&#8217;s <code>securityContext</code> whenever <code>persistence</code> is configured, matching the group ownership the app and sidecar images already use for their own directories. On a CSI driver that supports <code>fsGroup</code>, Kubernetes recursively changes the volume&#8217;s group ownership to match after mounting it, making it writable by the sidecar.</p>
+</div>
+<div class="paragraph">
+<p>This is automatic and needs no configuration. Disable it with <code>managePermissions: false</code> if your CSI driver does not support <code>fsGroup</code> (some network or legacy drivers silently ignore it) or if it otherwise conflicts with your own security policy:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">spec:
+  app:
+    storage:
+      gitops:
+        persistence:
+          size: 2Gi
+          managePermissions: false   # opt out of the operator's automatic fsGroup</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With <code>managePermissions: false</code>, apply an equivalent fix yourself through <code>spec.app.podTemplateSpec</code>, for example a root <code>initContainer</code> that fixes ownership before the main containers start:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">spec:
+  app:
+    podTemplateSpec:
+      spec:
+        initContainers:
+          - name: fix-gitops-volume-permissions
+            image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+            command: ["sh", "-c", "chown -R :0 /repos &amp;&amp; chmod -R g+rwX /repos"]
+            securityContext:
+              runAsUser: 0
+            volumeMounts:
+              - name: gitops-repos
+                mountPath: /repos</code></pre>
+</div>
+</div>
 </div>
 </div>
 <div class="sect2">
