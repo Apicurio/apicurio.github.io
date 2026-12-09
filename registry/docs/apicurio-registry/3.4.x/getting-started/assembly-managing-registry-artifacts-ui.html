@@ -860,6 +860,10 @@ The web console also enters read-only mode when the storage is read-only. The st
 <div class="paragraph">
 <p>Studio provides dedicated editors for OpenAPI, AsyncAPI, and Protobuf, a prompt template editor for <code>PROMPT_TEMPLATE</code> drafts, and a text editor for other types. The prompt template editor highlights <code>{{variable}}</code> placeholders and the <code>{{#if}}</code>, <code>{{else}}</code>, and <code>{{#unless}}</code> conditional blocks. It marks unsupported placeholder syntax, such as dotted names, but does not validate the content. Saving updates the same draft version. It does not publish the draft.</p>
 </div>
+<div class="paragraph">
+<p>Above the content, the prompt template editor shows a <strong>Variables</strong> bar. <strong>synced</strong> counts the placeholders that have a declaration under <code>variables</code>, <strong>missing</strong> counts the placeholders without one, and <strong>unused</strong> counts the declarations that the template does not use. A <strong>conditional</strong> count shows names that the template uses only in <code>{{#if}}</code> or <code>{{#unless}}</code> blocks.
+To declare the missing placeholders, click <strong>Sync Variables</strong>. The editor adds an entry with type <code>string</code> and an empty description for each missing placeholder, and does not change or remove other content. It does not add conditional-only names. If the <code>variables</code> section is not a mapping of variable names to schemas, the editor shows a <strong>Synchronization Error</strong> alert and changes nothing. In that case, add the declarations manually.</p>
+</div>
 </li>
 </ol>
 </div>
@@ -2406,7 +2410,8 @@ Not selected by default.</p></td>
 <p>Click the <strong>Admin actions</strong> icon (three vertical dots) next to <strong>Create group</strong> in the toolbar, and select <strong>Export all (as .ZIP)</strong> to export the data for this Apicurio Registry instance to a <code>.zip</code> download file.</p>
 <div class="paragraph">
 <p>The <strong>Admin actions</strong> menu is available only to administrators.
-When the web console is in read-only mode (<code>apicurio.ui.features.read-only.enabled=true</code>), the menu offers only <strong>Export all (as .ZIP)</strong>.</p>
+The menu also offers <strong>Export all (GitOps .ZIP, for migrating to GitOps)</strong>, which downloads the data in the GitOps repository format instead. Use that file to move data into a registry that uses GitOps storage.
+When the web console is in read-only mode (<code>apicurio.ui.features.read-only.enabled=true</code>), the menu offers only the two export actions.</p>
 </div>
 </li>
 <li>

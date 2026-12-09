@@ -446,18 +446,6 @@
 <div class="paragraph _abstract">
 <p>GitOps storage is a read-only storage variant that loads registry data from a Git repository. You declare the desired state of the registry in files, and the registry serves that state, so all changes flow through your Git workflow with reviews, history, and rollbacks.</p>
 </div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-GitOps storage is an <strong>experimental</strong> feature. You must enable the experimental features gate (<code>APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true</code>) to use it.
-</td>
-</tr>
-</table>
-</div>
 <div class="paragraph">
 <p><strong>Architecture</strong></p>
 </div>
@@ -977,8 +965,7 @@ instead, since JSON quotes the field and its value.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">APICURIO_STORAGE_KIND=gitops
-APICURIO_POLLING_STORAGE_ID=main
-APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true</code></pre>
+APICURIO_POLLING_STORAGE_ID=main</code></pre>
 </div>
 </div>
 </li>
@@ -1348,9 +1335,6 @@ APICURIO_GITOPS_REPOS_1_BRANCH=fulfillment</code></pre>
 <div class="paragraph _abstract">
 <p>You configure GitOps storage with Apicurio Registry configuration properties for the registry and with environment variables for the GitOps sync container.</p>
 </div>
-<div class="paragraph">
-<p>All GitOps storage properties are experimental and require <code>apicurio.features.experimental.enabled=true</code>.</p>
-</div>
 <table class="tableblock frame-all grid-all stretch">
 <caption class="title">Table 5. Registry configuration properties</caption>
 <colgroup>
@@ -1567,6 +1551,9 @@ APICURIO_GITOPS_REPOS_1_BRANCH=fulfillment</code></pre>
 <div class="sectionbody">
 <div class="paragraph _abstract">
 <p>The registry provides administrative REST endpoints for GitOps storage under the <code>/apis/registry/v3/admin/gitops</code> path. The endpoints return an HTTP <code>409</code> response when a different storage variant is active.</p>
+</div>
+<div class="paragraph">
+<p>When role-based authorization is enabled, <code>GET /admin/gitops/status</code> requires read access, and all other GitOps endpoints require the <code>sr-admin</code> role. In Apicurio Registry 3.3, listing validation tasks and reading a validation task required only read access.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <caption class="title">Table 7. GitOps management endpoints</caption>
@@ -1915,26 +1902,7 @@ Do not configure <code>replicas &gt; 1</code> with push mode, or with <code>pers
 </div>
 </div>
 <div class="paragraph">
-<p>With the Apicurio Registry Operator, place the same <code>env</code> entry under <code>spec.app.env</code> in the ApicurioRegistry CR:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: registry.apicur.io/v1
-kind: ApicurioRegistry3
-metadata:
-  name: my-registry
-spec:
-  app:
-    env:
-      - name: APICURIO_GITOPS_VALIDATE_HMAC_KEY
-        valueFrom:
-          secretKeyRef:
-            name: registry-gitops-hmac
-            key: hmac-key</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Operator-managed HMAC key distribution is tracked in <a href="https://github.com/Apicurio/apicurio-registry/issues/11189">#11189</a>.</p>
+<p>With the Apicurio Registry Operator, you do not need to supply the key. For every ApicurioRegistry3 custom resource that uses GitOps storage, the Apicurio Registry Operator creates a Secret named <code>&lt;custom_resource_name&gt;-gitops-validate-hmac</code> that holds a random 32-byte key under the <code>hmac-key</code> key, and sets <code>APICURIO_GITOPS_VALIDATE_HMAC_KEY</code> from that Secret. The Apicurio Registry Operator generates the key once and reuses it on later reconciliations, so existing task IDs stay valid. To use your own key instead, add the <code>env</code> entry from the previous example under <code>spec.app.env</code>. A value in <code>spec.app.env</code> takes precedence over the Secret that the Apicurio Registry Operator creates.</p>
 </div>
 <div class="paragraph">
 <p><strong>Grace period</strong></p>

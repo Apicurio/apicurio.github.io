@@ -758,7 +758,10 @@ It has a default implementation that returns no extensions, so existing provider
 </ul>
 </div>
 <div class="paragraph">
-<p>Custom artifact types that use webhooks, or Java classes named in <code>artifact-types.json</code>, are not affected.</p>
+<p>Custom artifact types that use webhooks, or Java classes named in <code>artifact-types.json</code>, are not affected by these changes.</p>
+</div>
+<div class="paragraph">
+<p>Two fixes in 3.4 change how webhook providers behave. Apicurio Registry now sends the <code>headers</code> that you configure for a webhook; earlier versions ignored them. A <code>contentAccepter</code> webhook can now return the documented <code>{"accepted": true}</code> response; earlier versions accepted only a bare JSON boolean, which still works.</p>
 </div>
 <div class="ulist _additional-resources">
 <div class="title">Additional resources</div>
@@ -804,6 +807,14 @@ Today the only property this affects is <code>apicurio.ui.features.agents.enable
 </div>
 <div class="dlist">
 <dl>
+<dt class="hdlist1">The experimental gate is no longer needed</dt>
+<dd>
+<p><code>apicurio.features.experimental.enabled=true</code> is no longer required for <code>apicurio.storage.kind=gitops</code>, and every <code>apicurio.gitops.<strong></code> and <code>apicurio.polling-storage.</strong></code> property.
+Leaving the gate set does no harm.
+If you deploy with the Apicurio Registry Operator, it no longer sets <code>APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true</code> on GitOps deployments; remove it from <code>podTemplateSpec</code> if you added it yourself.
+Before 3.4, that env var silently enabled <strong>every</strong> experimental feature in the pod, not just GitOps&#8201;&#8212;&#8201;for example <code>apicurio.agents.enabled</code> or <code>apicurio.search.index.enabled</code>, if you also set those. A GitOps deployment that relied on that side effect to use another experimental feature, without setting the gate itself, stops enabling it after the upgrade; set the gate explicitly to keep it enabled.
+The gate is still required for <code>apicurio.storage.kind=kubernetesops</code>, which remains experimental.</p>
+</dd>
 <dt class="hdlist1">Seven properties removed in 3.2.1 now fail startup instead of being silently ignored</dt>
 <dd>
 <div class="openblock">
@@ -895,6 +906,10 @@ A 3.2.0 configuration that still set one of them kept starting, with the old nam
 <dt class="hdlist1">Metadata files that fail to parse now fail the load</dt>
 <dd>
 <p>A <code>*.registry.yaml</code>, group, or registry metadata file with a syntax error used to be skipped, with its parse error dropped and only a "not processed" warning logged; the load succeeded without it, silently dropping the artifact, group, or (with a broken registry file and <code>require-registry-config=false</code>) all data. From 3.4, a file that fails to parse fails the load instead, with an error naming the file. This is stricter: a repository that loaded successfully before the upgrade, despite a broken file, stops loading after it. Fix the file&#8217;s syntax, or remove it, before you upgrade.</p>
+</dd>
+<dt class="hdlist1">Reading validation tasks requires the admin role</dt>
+<dd>
+<p>In 3.3, a user with read access could list validation tasks and poll a task with <code>GET /admin/gitops/validate</code> and <code>GET /admin/gitops/validate/{taskId}</code>. From 3.4, when role-based authorization is enabled, both endpoints require the <code>sr-admin</code> role, the same as creating and deleting a task. Give the <code>sr-admin</code> role to any user or service account that polls validation results.</p>
 </dd>
 </dl>
 </div>
