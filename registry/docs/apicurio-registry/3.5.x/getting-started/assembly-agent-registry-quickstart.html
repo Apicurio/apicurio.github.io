@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Agent registry quick start :: Apicurio Registry</title>
+    <link rel="canonical" href="https://www.apicur.io/registry/docs/apicurio-registry/3.4.x/getting-started/assembly-agent-registry-quickstart.html">
+    <meta name="generator" content="Antora 2.3.4">
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Open+Sans" />
+    <link rel="stylesheet" href="../../../assets/css/site.css">
+    <link rel="stylesheet" href="https://www.apicur.io/css/rhbar.css">
+<link rel="stylesheet" href="../../../assets/css/search.css">
+    <link rel="shortcut icon" href="https://www.apicur.io/images/favicon.ico" type="image/x-icon" integrity="sha384-if9KH+NQ2dMhdrWu+INnJTcvG6riRakUAnbhecX5a7voubrapo7ouFGS+GYZ/N4P" crossorigin="anonymous"/>
+  </head>
+  <body class="article">
+<div class="masthead-wrapper">
+    <div class="search-box">
+        <input id="search-input" type="text" placeholder="Search docs">
+    </div>
+    <div class="masthead">
+        <div class="logo-wrapper">
+            <a href="/"><img src="https://www.apicur.io/images/apicurio_headerlogo.png" class="project-logo"
+                    title="Apicurio"></a>
+        </div>
+        <div class="menu-wrapper">
+            <ul id="menu" class="menu">
+                <li>
+                    <a href="/studio/" id="menu-item-studio">Studio</a>
+                </li>
+                <li>
+                    <a href="/registry/" id="menu-item-registry">Registry</a>
+                </li>
+                <li>
+                    <a href="/datamodels/">Data Models</a>
+                </li>
+                <li>
+                    <a href="/apicurito/">Apicurito</a>
+                </li>
+                <li>
+                    <a href="/blog/">Blog</a>
+                </li>
+                <li>
+                    <a href="/contact/">Contact</a>
+                </li>
+                <li>
+                    <a href="https://github.com/apicurio">Fork</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<script>
+    var currentURL = window.location.href;
+    var studioAnchor = document.getElementById("menu-item-studio");
+    var registryAnchor = document.getElementById("menu-item-registry");
+
+    if (currentURL.includes("studio")) {
+        studioAnchor.classList.add("active");
+    } else if (currentURL.includes("registry")) {
+        registryAnchor.classList.add("active");
+    }
+</script>
+<div class="body">
+<div class="nav-container" data-component="apicurio-registry" data-version="3.5.x">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Apicurio Registry</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Introduction</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-intro-to-the-registry.html">Introduction to Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-concepts-glossary.html">Apicurio Registry concepts and glossary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-intro-to-registry-rules.html">Apicurio Registry content rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-compatibility-modes.html">Apicurio Registry schema compatibility modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-data-contracts.html">Apicurio Registry data contracts</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Installation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-installing-registry-docker.html">Installing Apicurio Registry using Docker</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-installing-registry-openshift.html">Installing Apicurio Registry on OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-installing-registry-storage-openshift.html">Installing Apicurio Registry storage on OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-kubernetesops-storage.html">Configuring Apicurio Registry with KubernetesOps storage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-gitops-storage.html">Configuring Apicurio Registry with GitOps storage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-deploying-registry-operator.html">Deploying Apicurio Registry using the Operator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-deploying-registry-secured-kafka.html">Deploying Apicurio Registry with a secured Kafka instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-implementing-multitenancy.html">Implementing multitenancy with Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-high-availability.html">Deploying Apicurio Registry for high availability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-sizing-guide.html">Apicurio Registry capacity planning and sizing guide</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Versioning and support</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-versioning-support-policy.html">Versioning and support policy</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-upgrading-to-3-4.html">Upgrading to Apicurio Registry 3.4</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Migration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-migrating-registry-v2-v3.html">Migrating from Apicurio Registry 2.6.13.Final to Apicurio Registry 3.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="guide-exporting-gitops-format.html">Exporting Apicurio Registry data in GitOps format</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Configuration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-registry-security.html">Configuring Apicurio Registry security options</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-resource-authorization.html">Configuring per-resource authorization</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-the-registry.html">Configuring your Apicurio Registry deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-content-search.html">Configuring content and structure searches</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-custom-artifact-types.html">Configuring custom artifact types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-events.html">Apicurio Registry change events and the outbox pattern</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Client applications</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-ui.html">Managing Apicurio Registry content using the web console</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-api.html">Managing Apicurio Registry content using the REST API</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-cli.html">Managing Apicurio Registry content using the command-line interface</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-the-registry-client.html">Managing Apicurio Registry content using an SDK</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-schema-validation-library.html">Validating data with the Apicurio Registry schema validation library</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-maven.html">Managing Apicurio Registry content using the Maven plug-in</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Apache Flink integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-flink-catalog.html">Using Apicurio Registry with Apache Flink</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Apache Iceberg integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-iceberg-catalog.html">Using Apicurio Registry as an Apache Iceberg REST Catalog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Kafka client serializers/deserialisers</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-kafka-client-serdes.html">Validating Kafka messages using serializers/deserializers in Java clients</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-kafka-client-serdes.html">Configuring Kafka serializers/deserializers in Java clients</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Usage Telemetry and Lifecycle Governance</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-usage-telemetry.html">Usage Telemetry and API Lifecycle Governance</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Troubleshooting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="guide-exporting-registry-kafka-topic-data.html">Exporting Apicurio Registry Kafka topic data</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">AI Agent Integration</span>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="assembly-agent-registry-quickstart.html">Agent registry quick start</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-a2a-features.html">A2A protocol features in Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-mcp-tool-features.html">MCP tool definition features in Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-mcp-server-integration.html">MCP server integration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-mcp-registry-api.html">MCP Registry API (Developer Preview)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-agent-inventory-sync.html">Syncing agents and MCP servers from inventory sources</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-agent-discovery-patterns.html">Agent discovery and multi-agent orchestration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-ai-catalog-ard.html">AI Catalog and ARD discovery</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-llm-artifact-types-implementation.html">LLM artifact types implementation guide</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Confluent Schema Registry Compatibility</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-confluent-schema-registry-compatibility.html">Confluent Schema Registry compatibility API</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Best Practices Guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-schema-lifecycle-best-practices.html">Schema lifecycle best practices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Reference</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-artifact-reference.html">Apicurio Registry artifact reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-rule-reference.html">Apicurio Registry content rule reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-config-reference.html">Apicurio Registry configuration reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-operator-config-reference.html">Apicurio Registry Operator configuration reference</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Apicurio Registry</span>
+    <span class="version">3.5.x</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Apicurio Registry</span>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="../index.html">3.5.x</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../3.4.x/index.html">3.4.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.3.x/index.html">3.3.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.2.x/index.html">3.2.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.1.x/index.html">3.1.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.0.x/index.html">3.0.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.6.x/index.html">2.6.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.2.x/index.html">2.2.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.1.x/index.html">2.1.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.0.x/index.html">2.0.x</a>
+        </li>
+        <li class="version">
+          <a href="../../1.3.3.Final/index.html">1.3.3.Final</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <span class="title">Apicurio Registry Operator</span>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../apicurio-registry-operator/1.2.0-dev-v2.6.x/index.html">1.2.0-dev-v2.6.x</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/1.1.1-v2.5.9.final/index.html">1.1.1-v2.5.9.final</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/1.1.0-v2.4.12.final/index.html">1.1.0-v2.4.12.final</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/1.0.0/index.html">1.0.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/0.0.4/index.html">0.0.4</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../3.4.x/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Apicurio Registry</a></li>
+    <li>AI Agent Integration</li>
+    <li><a href="assembly-agent-registry-quickstart.html">Agent registry quick start</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">3.5.x</button>
+  <div class="version-menu">
+    <a class="version is-current" href="assembly-agent-registry-quickstart.html">3.5.x</a>
+    <a class="version" href="../../3.4.x/getting-started/assembly-agent-registry-quickstart.html">3.4.x</a>
+    <a class="version" href="../../3.3.x/getting-started/assembly-agent-registry-quickstart.html">3.3.x</a>
+    <a class="version" href="../../3.2.x/getting-started/assembly-agent-registry-quickstart.html">3.2.x</a>
+    <a class="version is-missing" href="../../3.1.x/index.html">3.1.x</a>
+    <a class="version is-missing" href="../../3.0.x/index.html">3.0.x</a>
+    <a class="version is-missing" href="../../2.6.x/index.html">2.6.x</a>
+    <a class="version is-missing" href="../../2.2.x/index.html">2.2.x</a>
+    <a class="version is-missing" href="../../2.1.x/index.html">2.1.x</a>
+    <a class="version is-missing" href="../../2.0.x/index.html">2.0.x</a>
+    <a class="version is-missing" href="../../1.3.3.Final/index.html">1.3.3.Final</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/Apicurio/apicurio-registry">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Agent registry quick start</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can use Apicurio Registry as a central registry for AI agents, MCP servers and tools, and prompt templates. In about five minutes, you start Apicurio Registry with a demo catalog, discover agents and tools, connect an AI assistant by using the Model Context Protocol (MCP), and see a compatibility rule reject an incompatible tool change.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="agent-registry-overview_registry"><a class="anchor" href="#agent-registry-overview_registry"></a>Agent registry overview</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Apicurio Registry functions as both an A2A (Agent-to-Agent) agent that exposes its own capabilities and an agent registry that stores and serves the agent cards that other AI agents publish for discovery.</p>
+</div>
+<div class="paragraph">
+<p>As an A2A agent, Apicurio Registry exposes capabilities such as schema validation, artifact management, and agent discovery.</p>
+</div>
+<div class="paragraph">
+<p>The A2A protocol is a standard that AI agents use to discover and communicate with each other through well-known endpoints. MCP (Model Context Protocol) is a standard that LLM-powered tools such as Claude Desktop use to interact with external services and data sources.</p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry supports the following AI and ML artifact types:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>AGENT_CARD</code>: A2A agent card that describes an agent, its skills, and its capabilities</p>
+</li>
+<li>
+<p><code>PROMPT_TEMPLATE</code>: versioned prompt template with variable substitution for LLM interactions</p>
+</li>
+<li>
+<p><code>MODEL_SCHEMA</code>: input and output schema definition for an AI or ML model</p>
+</li>
+<li>
+<p><code>MCP_TOOL</code>: MCP tool definition that describes a tool, its input parameters, and its output schema</p>
+</li>
+<li>
+<p><code>MCP_SERVER</code>: MCP server definition that references the <code>MCP_TOOL</code> artifacts of the tools it provides</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="agent-data-and-feature-flags_registry"><a class="anchor" href="#agent-data-and-feature-flags_registry"></a>Agent data and feature flags</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The agent features are experimental. <code>apicurio.agents.enabled=true</code> enables all the discovery features: A2A, MCP tools, the MCP Registry API, the AI Catalog, ARD, and the web console&#8217;s <strong>Agents</strong> tab. Each one also has its own configuration property, such as <code>apicurio.a2a.enabled</code> or <code>apicurio.mcp-tools.enabled</code>, which takes precedence. Features that connect to other servers, such as importing tools from MCP servers, have their own properties and are not included. The flags control the feature endpoints only. They do not control how Apicurio Registry stores agent artifacts.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The AI and ML artifact types are always available. You can create, version, reference and search these artifacts through the core REST API, whether or not any agent feature is enabled.</p>
+</li>
+<li>
+<p>When you disable a feature, its endpoints stop responding: the <code>/.well-known</code> discovery endpoints and the MCP Registry API return <code>404</code>, and importing tools from an MCP server returns <code>409</code>. Apicurio Registry does not delete, hide or change any stored artifact, version, reference or label.</p>
+</li>
+<li>
+<p>Labels that a feature maintains, such as <code>apicurio.mcp-registry.<strong></code> and <code>apicurio.a2a.openapi-agent-card.</strong></code>, are kept when you update artifact metadata, even while the feature is disabled. The <code>apicurio.agent.visibility</code> label is a user label and is not changed.</p>
+</li>
+<li>
+<p>Artifacts that Apicurio Registry creates for you remain ordinary artifacts. For example, the input and output schemas embedded in a <code>MODEL_SCHEMA</code> or <code>PROMPT_TEMPLATE</code> artifact are registered as separate artifacts, such as <code>&lt;artifactId&gt;-input-schema</code>.</p>
+</li>
+<li>
+<p>If you enable a feature flag without setting <code>apicurio.features.experimental.enabled=true</code>, Apicurio Registry fails to start, rather than silently disabling the feature.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>When an experimental feature becomes supported, changes incompatibly or is removed, the release notes describe the change. Stored agent artifacts stay readable through the core REST API.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="starting-agent-registry-quickstart_registry"><a class="anchor" href="#starting-agent-registry-quickstart_registry"></a>Starting the agent registry quick start</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can start Apicurio Registry with the agent features enabled, the web console, and a demo catalog by using one Docker Compose command. The stack stores its data in PostgreSQL, so the catalog survives a restart.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+The quick start stack is for local evaluation only. It has no authentication, and its database password is a fixed demo value. The agent features are experimental, and the stack uses the <code>latest-snapshot</code> images, which contain the most recent development build.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>Docker with Docker Compose v2 is installed</p>
+</li>
+<li>
+<p><code>git</code> and <code>curl</code> are installed</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Clone the Apicurio Registry repository and change to its directory:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">git clone https://github.com/Apicurio/apicurio-registry.git
+cd apicurio-registry</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Start the stack:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">docker compose -f distro/docker-compose/ai-agent-registry/docker-compose.yml up -d</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The stack starts PostgreSQL, Apicurio Registry with the agent features enabled, the web console, and a demo MCP server for importing tools. A <code>seed</code> container then loads the demo catalog into the <code>demo</code> group and exits.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="olist arabic">
+<div class="title">Verification</div>
+<ol class="arabic">
+<li>
+<p>Check that the demo catalog is loaded:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">docker compose -f distro/docker-compose/ai-agent-registry/docker-compose.yml logs seed</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The output ends with <code>Demo catalog ready in group 'demo'.</code> The catalog contains the following artifacts:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>weather</code>: an <code>MCP_SERVER</code> that references its <code>get_forecast</code> tool</p>
+</li>
+<li>
+<p><code>weather.get_forecast</code>: an <code>MCP_TOOL</code> with a <code>BACKWARD</code> compatibility rule</p>
+</li>
+<li>
+<p><code>translator-agent</code> and <code>sentiment-agent</code>: <code>AGENT_CARD</code> artifacts</p>
+</li>
+<li>
+<p><code>support-reply</code>: a <code>PROMPT_TEMPLATE</code></p>
+<div class="paragraph">
+<p>The seed container loads only the artifacts that do not exist yet, so restarting the stack does not change the catalog.</p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Open the web console at <code><a href="http://localhost:8888" class="bare">http://localhost:8888</a></code> and browse the <code>demo</code> group. The <strong>Agents</strong> tab lists the two agent cards.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="exploring-demo-catalog_registry"><a class="anchor" href="#exploring-demo-catalog_registry"></a>Discovering agents and tools in the demo catalog</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>AI agents and orchestrators find agents and tools in Apicurio Registry through well-known discovery endpoints, without knowing the group or artifact ID in advance.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>The quick start stack is running</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Find the agents that have a translation skill:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl "http://localhost:8080/.well-known/agents?skill=translation"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The response lists the <code>translator-agent</code> agent card.</p>
+</div>
+</li>
+<li>
+<p>Retrieve the Agentic Resource Discovery (ARD) catalog, which lists every agent and tool that Apicurio Registry publishes:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl http://localhost:8080/.well-known/ard.json</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Search the catalog by name:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl -X POST http://localhost:8080/.well-known/ard/search \
+  -H "Content-Type: application/json" \
+  -d '{"query": {"text": "transla"}}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>results</code> list contains the <strong>Translation Agent</strong>.</p>
+</div>
+</li>
+<li>
+<p>List the tools that the <code>weather</code> MCP server provides:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl http://localhost:8080/apis/registry/v3/groups/demo/artifacts/weather/versions/1/references</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The server version references <code>weather.get_forecast</code> version <code>1</code>.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="connecting-ai-assistant-via-mcp_registry"><a class="anchor" href="#connecting-ai-assistant-via-mcp_registry"></a>Connecting an AI assistant by using MCP</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can connect an MCP client, such as Claude Desktop or an IDE assistant, to the Apicurio Registry MCP server. The MCP server runs as a container that the client starts and talks to over standard input and output, and it reaches Apicurio Registry through the Docker network of the quick start stack.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>The quick start stack is running</p>
+</li>
+<li>
+<p>An MCP client that can start a local command, such as Claude Desktop</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Add the Apicurio Registry MCP server to the MCP configuration of your client. In Claude Desktop, open <strong>Settings</strong> &gt; <strong>Developer</strong> &gt; <strong>Edit Config</strong>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "mcpServers": {
+    "apicurio-registry": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "--network", "ai-agent-registry_default",
+        "-e", "REGISTRY_URL=http://apicurio-registry:8080",
+        "-e", "QUARKUS_OIDC_TENANT_ENABLED=false",
+        "quay.io/apicurio/apicurio-registry-mcp-server:latest-snapshot"
+      ]
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Restart the client.</p>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>Ask the assistant a question about the catalog, for example: "Which agents in Apicurio Registry can translate?"</p>
+<div class="paragraph">
+<p>The assistant uses the MCP server tools, such as <code>search_artifacts</code>, and answers with the Translation Agent.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rejecting-incompatible-tool-change_registry"><a class="anchor" href="#rejecting-incompatible-tool-change_registry"></a>Seeing a compatibility rule reject an incompatible tool change</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>A registry is more than a catalog: rules decide which changes are accepted. The demo <code>weather.get_forecast</code> tool has a <code>BACKWARD</code> compatibility rule, so a new version must accept every call that the previous version accepted. In this procedure, you try to make a new parameter required, which would break existing callers.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>The quick start stack is running</p>
+</li>
+<li>
+<p>You are in the root directory of the Apicurio Registry repository</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Procedure</div>
+<ul>
+<li>
+<p>Try to create version <code>2</code> of the tool, which adds a required <code>units</code> parameter:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl -X POST http://localhost:8080/apis/registry/v3/groups/demo/artifacts/weather.get_forecast/versions \
+  -H "Content-Type: application/json" \
+  -d @distro/docker-compose/ai-agent-registry/test/get-forecast-v2-incompatible.json</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Verification</div>
+<ol class="arabic">
+<li>
+<p>Apicurio Registry rejects the version with HTTP status <code>400</code>. The response names each incompatible change, including <code>A property was made 'required'.</code> at <code>/inputSchema/required/1</code>.</p>
+</li>
+<li>
+<p>Check that the accepted version is unchanged:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl http://localhost:8080/apis/registry/v3/groups/demo/artifacts/weather.get_forecast/versions</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The tool has only version <code>1</code>. Agents that use this tool keep getting the definition that they were built against.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="importing-tools-from-running-mcp-server_registry"><a class="anchor" href="#importing-tools-from-running-mcp-server_registry"></a>Importing tools from a running MCP server</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Instead of writing <code>MCP_TOOL</code> artifacts by hand, you can import the tools of a running MCP server, and import them again when the server changes. The same compatibility rules apply, so an incompatible tool change is rejected on import.</p>
+</div>
+<div class="paragraph">
+<p>The stack includes a demo MCP server, <code>weather-mcp</code>, which only Apicurio Registry can reach. Its <code>/mcp</code> endpoint lists <code>get_forecast</code>, as registered in the demo catalog, and a new tool, <code>get_alerts</code>. Its <code>/mcp-v2</code> endpoint plays the same server after a breaking change: <code>get_forecast</code> now requires a <code>units</code> property.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Import the tools of the running server into the <code>weather</code> MCP server artifact:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl -X POST http://localhost:8080/apis/registry/v3/groups/demo/artifacts/weather/mcp-import \
+  -H "Content-Type: application/json" \
+  -d '{"url": "http://weather-mcp:8000/mcp"}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The report lists each tool. <code>get_alerts</code> is <code>CREATED</code> as the <code>weather.get_alerts</code> artifact. <code>get_forecast</code> is <code>UNCHANGED</code>, because version <code>1</code> already has the same definition. The <code>weather</code> server artifact gets version <code>2</code>, which references both tools.</p>
+</div>
+</li>
+<li>
+<p>Check what a redeployed server with a breaking change would do, without writing anything:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl -X POST http://localhost:8080/apis/registry/v3/groups/demo/artifacts/weather/mcp-import \
+  -H "Content-Type: application/json" \
+  -d '{"url": "http://weather-mcp:8000/mcp-v2", "dryRun": true}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>get_forecast</code> is <code>REJECTED</code> by the <code>BACKWARD</code> compatibility rule, and its causes include <code>A property was made 'required'.</code> Callers that send only <code>city</code> would break.</p>
+</div>
+</li>
+<li>
+<p>Import again from the unchanged server:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl -X POST http://localhost:8080/apis/registry/v3/groups/demo/artifacts/weather/mcp-import \
+  -H "Content-Type: application/json" \
+  -d '{"url": "http://weather-mcp:8000/mcp"}'</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>The report&#8217;s <code>status</code> and every tool&#8217;s <code>status</code> are <code>UNCHANGED</code>: importing again from the same server writes nothing.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The stack allows imports only from <code>weather-mcp</code>, over plain HTTP, because it runs on the stack&#8217;s private network. For the settings, the import results, importing in the background with <code>"async": true</code> for servers with many tools, and the outbound connection rules, see <a href="assembly-mcp-tool-features.html" class="page">MCP tool definition features</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Importing tools from a running MCP server is available from Apicurio Registry 3.4.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="stopping-agent-registry-quickstart_registry"><a class="anchor" href="#stopping-agent-registry-quickstart_registry"></a>Stopping the quick start stack</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>When you finish the quick start, stop the stack with Docker Compose.</p>
+</div>
+<div class="ulist">
+<div class="title">Procedure</div>
+<ul>
+<li>
+<p>Stop the stack and keep the catalog:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">docker compose -f distro/docker-compose/ai-agent-registry/docker-compose.yml down</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To also delete the catalog, add the <code>-v</code> option. The next <code>up</code> loads the demo catalog again.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="assembly-a2a-features.html" class="page">A2A agent features</a></p>
+</li>
+<li>
+<p><a href="assembly-llm-artifact-types-implementation.html" class="page">LLM artifact types</a></p>
+</li>
+<li>
+<p><a href="assembly-mcp-tool-features.html" class="page">MCP tool definition features</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Apicurio/apicurio-registry/tree/main/examples/agent-registry">AI agent registry demo</a>, which runs every agent registry feature with Docker Compose, together with Quarkus LangChain4j agents, and includes a step-by-step guide</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © 2024 Red Hat, Inc. All rights reserved.</p>
+</footer>
+<script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/vendor/lunr.js"></script>
+<script src="../../../assets/js/vendor/search.js" id="search-script" data-base-path="../../.." data-page-path="/apicurio-registry/3.5.x/getting-started/assembly-agent-registry-quickstart.html"></script>
+<script async src="../../../assets/../search-index.js"></script>
+<script async src="../../../assets/js/vendor/highlight.js"></script>
+  </body>
+</html>
