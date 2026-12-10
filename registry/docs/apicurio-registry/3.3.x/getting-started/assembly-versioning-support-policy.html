@@ -408,7 +408,7 @@
 <h2 id="versioning-scheme_registry"><a class="anchor" href="#versioning-scheme_registry"></a>Version numbering scheme</h2>
 <div class="sectionbody">
 <div class="paragraph _abstract">
-<p>Apicurio Registry follows <a href="https://semver.org/">Semantic Versioning</a> with a clear distinction between minor and patch releases.</p>
+<p>Apicurio Registry follows <a href="https://semver.org/">Semantic Versioning</a> and releases a new minor version every quarter. Some minor versions are long-term support (LTS) versions.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -420,25 +420,30 @@
 <tr>
 <th class="tableblock halign-left valign-top">Release type</th>
 <th class="tableblock halign-left valign-top">Contents</th>
-<th class="tableblock halign-left valign-top">Example</th>
+<th class="tableblock halign-left valign-top">Cadence</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Minor</strong> (for example, 3.3.0 to 3.4.0)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Minor</strong> (for example, 3.4.0 to 3.5.0)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">New features, enhancements, and bug fixes</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Scheduled development milestones</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One per quarter</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Patch</strong> (for example, 3.3.0 to 3.3.1)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">CVE and security fixes only</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Dependency upgrades, security patches</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>LTS minor</strong> (for example, 3.3 and 3.7)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A minor release that is supported for longer, see <a href="#support-window_registry">Support window</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">About one per year</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Patch</strong> (for example, 3.3.4 to 3.3.5)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security fixes (CVEs) and bug fixes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">As needed</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Patch releases do not contain new features or bug fixes.
-They are limited to changes that address known security vulnerabilities.</p>
+<p>Patch releases do not add features or change documented behavior, except to fix a bug.
+New features, enhancements, and dependency upgrades that are not needed for a fix are released only in minor versions.</p>
 </div>
 </div>
 </div>
@@ -446,10 +451,38 @@ They are limited to changes that address known security vulnerabilities.</p>
 <h2 id="support-window_registry"><a class="anchor" href="#support-window_registry"></a>Support window</h2>
 <div class="sectionbody">
 <div class="paragraph _abstract">
-<p>Apicurio Registry maintains the two most recent minor versions with security patches.</p>
+<p>How long Apicurio Registry supports a minor version depends on whether it is an LTS version.
+A supported minor version receives patch releases with security fixes and bug fixes.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Version type</th>
+<th class="tableblock halign-left valign-top">Supported until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LTS (3.3, then 3.7)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Six months after the next LTS version is released, about 18 months in total.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Other minor versions (3.4, 3.5, 3.6)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The next minor version is released.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Apicurio Registry 3.3 is the current LTS version and is supported until six months after 3.7 is released.
+Versions 3.2 and earlier are no longer supported. To continue receiving security fixes, upgrade to 3.3.</p>
 </div>
 <div class="paragraph">
-<p>When a new minor version is released, the oldest supported minor version reaches end-of-life and no longer receives updates.</p>
+<p>For production deployments that need a stable version for longer, use the current LTS version.
+Use the latest minor version to receive new features as soon as they are released, and plan to upgrade every quarter.</p>
 </div>
 <div class="paragraph">
 <p>The following example illustrates how the support window moves forward as new minor versions are released. Version numbers after the current release are illustrative, not announcements.</p>
@@ -465,19 +498,34 @@ They are limited to changes that address known security vulnerabilities.</p>
 <tr>
 <th class="tableblock halign-left valign-top">Event</th>
 <th class="tableblock halign-left valign-top">Supported versions</th>
-<th class="tableblock halign-left valign-top">End-of-life</th>
+<th class="tableblock halign-left valign-top">End of support</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">3.3.0 released</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">3.3.x, 3.2.x</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">3.1.x and older</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0 released</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.x, 3.3.x (LTS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.2.x and earlier</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Next minor release (a future 3.4.0)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.x, 3.3.x</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">3.2.x and older</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.5.0 released</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.5.x, 3.3.x (LTS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.x</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.6.0 released</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.6.x, 3.3.x (LTS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.5.x</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.7.0 released (next LTS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.7.x (LTS), 3.3.x (LTS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.6.x</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Six months after 3.7.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.7.x (LTS) and the latest minor version</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.3.x</p></td>
 </tr>
 </tbody>
 </table>
@@ -531,7 +579,7 @@ They are limited to changes that address known security vulnerabilities.</p>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Use the minor-series floating tag (for example, <code>3.3</code>) to automatically receive security patches without upgrading to a new minor version.</p>
+<p>Use the minor-series floating tag (for example, <code>3.3</code>) to automatically receive patch releases without upgrading to a new minor version. For the longest support, use the tag of the current LTS version, <code>3.3</code>.</p>
 </div>
 </div>
 </div>
@@ -564,7 +612,7 @@ They are limited to changes that address known security vulnerabilities.</p>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Subscribe to a minor-version channel (for example, <code>3.3.x</code>) for stability, or to the <code>3.x</code> rolling channel to always receive the latest features.</p>
+<p>Subscribe to a minor-version channel (for example, <code>3.3.x</code>) for stability, or to the <code>3.x</code> rolling channel to always receive the latest features. For the longest support, subscribe to the channel of the current LTS version, <code>3.3.x</code>.</p>
 </div>
 </div>
 </div>
@@ -603,7 +651,7 @@ Database schema migrations run automatically on startup and do not require manua
 <h2 id="patch-upgrades_registry"><a class="anchor" href="#patch-upgrades_registry"></a>Performing patch upgrades</h2>
 <div class="sectionbody">
 <div class="paragraph _abstract">
-<p>You can apply a patch upgrade (for example, 3.3.0 to 3.3.1) at any time. Patch releases contain only CVE fixes and do not introduce behavioral changes.</p>
+<p>You can apply a patch upgrade (for example, 3.3.4 to 3.3.5) at any time. Patch releases contain security fixes and bug fixes, and do not add features or change documented behavior, except to fix a bug.</p>
 </div>
 <div class="olist arabic">
 <div class="title">Procedure</div>
