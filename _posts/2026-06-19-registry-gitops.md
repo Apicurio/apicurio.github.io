@@ -6,6 +6,9 @@ author: jakub
 categories: registry gitops schemas
 ---
 
+**Update:** GitOps storage is supported as of [Apicurio Registry 3.4.0]({{ site.baseurl }}{% post_url 2026-12-10-registry-3.4.0-released %}) and no longer requires the experimental features gate. 3.4.0 also introduces the `v1` data format; repositories in the `v0` format used in this post still load, with deprecation warnings. See [Configuring GitOps storage](/registry/docs/apicurio-registry/3.4.x/getting-started/assembly-configuring-gitops-storage.html) and [Upgrading to 3.4](/registry/docs/apicurio-registry/3.4.x/getting-started/assembly-upgrading-to-3-4.html).
+{: .post-update}
+
 Schema registries are critical infrastructure in event-driven architectures. They store the contracts between producers and consumers. But managing schemas through API calls alone can be fragile and hard to audit. What if you could manage your schemas the same way you manage your code?
 
 In Apicurio Registry 3.3.0, we're introducing **GitOps storage**, an experimental feature that lets you manage registry data (schemas, artifacts, groups, rules) declaratively through Git repositories. The registry becomes read-only, Git becomes the source of truth, and your team's existing workflows (branches, pull requests, code review) become the way you manage schemas.
@@ -55,7 +58,7 @@ This also means GitOps mode doesn't need an external database at all. Git is the
 
 You can configure validation rules (**validity**, **compatibility**, and **integrity**) at the global, group, or artifact level, and they're enforced during loading. After all data is imported into the inactive database, a validation pass checks artifact versions against the effective rules (artifact rules override group rules, which override global rules). If any rule is violated, the load is rejected. The blue-green swap doesn't happen, and the previous data continues being served.
 
-For example, the production registry configuration in the [example repository](https://github.com/Apicurio/apicurio-registry-gitops-example) enforces `VALIDITY: FULL` and `COMPATIBILITY: BACKWARD` globally. If someone tries to push an Avro schema with a syntax error, or removes a required field in a new version, the registry will refuse to load the data and keep serving the previous valid state.
+For example, the production registry configuration in the [example repository](https://github.com/Apicurio/apicurio-registry-gitops-example) enforces `VALIDITY: FULL` and `COMPATIBILITY: BACKWARD` globally. If someone tries to push an Avro schema with a syntax error, or adds a field without a default value in a new version, the registry will refuse to load the data and keep serving the previous valid state.
 
 ### Controlling validation with `validatedUpTo`
 
@@ -611,6 +614,8 @@ For the full threat model and detailed security recommendations, see the [GitOps
 # Current Limitations and What's Next
 
 GitOps storage is an **experimental feature** in 3.3.0. As with all experimental features in Apicurio Registry, you need to set `apicurio.features.experimental.enabled=true` (or `APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true` as an environment variable) to enable it. The data format uses `v0` type identifiers (`registry-v0`, `group-v0`, `artifact-v0`) and may change in future releases. We recommend trying it out for non-critical workloads and giving us feedback. Your input will directly shape how this feature evolves.
+
+Since 3.4.0, GitOps storage is supported, the experimental features gate is no longer needed, and the data format moves to `v1`. See the update at the top of this post.
 
 Here's what we're planning next:
 
