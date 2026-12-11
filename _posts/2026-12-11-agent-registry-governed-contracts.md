@@ -22,6 +22,8 @@ It does **not** run agents, route their traffic or host their models. Agent fram
 
 That split keeps the registry doing what it already does well: versioning, compatibility rules, access control and storage on PostgreSQL, MySQL, SQL Server, Kafka, Git or Kubernetes.
 
+It also means agents don't get a registry of their own. Apicurio Registry already holds OpenAPI and AsyncAPI documents, Avro, Protobuf and JSON schemas, data contracts and your own custom types. Agent artifacts are the newest types in the same registry, under the same rules and the same access control. That matters because they don't live alone: an MCP tool usually wraps an API that is already in your registry, and that API emits events whose schemas are there too.
+
 # Contracts: agents, tools, prompts
 
 Each of these is an artifact type, with validation and compatibility rules:
@@ -111,3 +113,5 @@ The same reasoning applies to the registry itself: as a [CNCF project]({% post_u
 - Pick up an issue labelled `area/AI`, or join the [discussion on how far the registry should go into agent runtime identity](https://github.com/Apicurio/apicurio-registry/discussions/11416).
 
 Agent sprawl is coming either way. Versioned contracts, compatibility checks and standard discovery are how we kept microservices manageable, and they'll do the same for agents.
+
+The bigger picture is one registry for every kind of contract: APIs, events, data and AI, with the same versioning, rules and access control for all of them. Agents are the newest arrivals. You can follow that direction in the [general-purpose contract registry epic](https://github.com/Apicurio/apicurio-registry/issues/11710).
