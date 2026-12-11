@@ -519,6 +519,11 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>proto2</code>, <code>proto3</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SKILL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Agent Skill (<code>SKILL.md</code>): YAML frontmatter and Markdown instructions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://agentskills.io/specification">Agent Skills specification</a></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>THRIFT</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Apache Thrift interface definition language</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
@@ -731,6 +736,13 @@ the allowed artifact types. See
 <a href="assembly-a2a-features.html#a2a-artifact-references_registry" class="page">References between agents, MCP servers, and tools</a>.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SKILL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">References from a skill to its bundled files, and from agent cards to skills, are not supported yet.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>THRIFT</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
@@ -851,6 +863,46 @@ an MCP registry. Use this artifact type to:</p>
 </ul>
 </div>
 </dd>
+<dt class="hdlist1"><code>SKILL</code></dt>
+<dd>
+<p>Agent Skills, as defined by the <a href="https://agentskills.io/specification">Agent Skills specification</a>:
+a <code>SKILL.md</code> file whose YAML frontmatter names and describes the skill, followed by Markdown instructions.
+Use this artifact type to:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Store skills with version history</p>
+</li>
+<li>
+<p>Validate the frontmatter against the specification</p>
+</li>
+<li>
+<p>Stop a new version from silently removing, or adding, a pre-approved tool</p>
+</li>
+<li>
+<p>Find skills by the tools they may use, their <code>metadata</code> keys, or their license</p>
+<div class="paragraph">
+<p>Content types: <code>text/markdown</code></p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Skills are executable instructions for AI agents, and <code>allowed-tools</code> pre-approves the tools that an
+agent may run with them. Apicurio Registry checks the format of a skill and the compatibility of its versions, not its
+safety: it does not review what the instructions tell an agent to do. Review a skill before you let an agent use
+it, as you would review code.
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</dd>
 </dl>
 </div>
 <div class="ulist _additional-resources">
@@ -861,6 +913,181 @@ an MCP registry. Use this artifact type to:</p>
 </li>
 <li>
 <p><a href="https://github.com/carlesarnal/apicurio-registry-support-chat">Apicurio Registry Support Chat</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-skill-artifact-type_registry"><a class="anchor" href="#registry-skill-artifact-type_registry"></a>Agent Skill (<code>SKILL</code>) artifacts</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>A <code>SKILL</code> artifact is a single <code>SKILL.md</code> file. Apicurio Registry detects the type when the content type is
+<code>text/markdown</code> and the frontmatter declares both <code>name</code> and <code>description</code>, so other Markdown is not detected
+as a skill. Skill directories with scripts or other files are not supported yet.</p>
+</div>
+<div class="paragraph">
+<div class="title">Frontmatter</div>
+<p>The file must start with a line <code>---</code>. The frontmatter ends at the first later line <code>---</code>; everything after it
+is the body, so a <code>---</code> line in the body, such as a Markdown horizontal rule, does not end the frontmatter. A
+UTF-8 byte order mark and CRLF line endings are accepted.</p>
+</div>
+<div class="paragraph">
+<div class="title">Artifact ID</div>
+<p>The specification requires <code>name</code> to match the directory of the skill. In Apicurio Registry, the artifact ID plays that
+role:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>When you create a <code>SKILL</code> artifact without an artifact ID, the artifact ID is the <code>name</code> of the skill.</p>
+</li>
+<li>
+<p>When you create a <code>SKILL</code> artifact with an artifact ID that differs from <code>name</code>, the request fails with HTTP
+error <code>400</code>.</p>
+</li>
+<li>
+<p>When you add a version whose <code>name</code> differs from the artifact ID, the request fails with HTTP error <code>400</code>.</p>
+</li>
+<li>
+<p>When you update the content of a draft version, or publish a draft, whose <code>name</code> differs from the artifact ID,
+the request fails with HTTP error <code>400</code>.</p>
+</li>
+<li>
+<p>When the name cannot be determined, because the frontmatter is missing or cannot be parsed, uses YAML anchors
+or aliases, or has no <code>name</code> string, the request fails with HTTP error <code>400</code>. Apicurio Registry does not generate an
+artifact ID for such content, even when you set the artifact type to <code>SKILL</code> explicitly.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>These checks apply in the v3 REST API whether or not rules are configured. They do not apply to the v2 REST API,
+to imports, or to artifacts loaded by GitOps or polling storage; artifacts written that way can have an artifact
+ID that differs from <code>name</code>. Apicurio Registry does not set the name and
+description of the artifact from the content; set them in the request if you need them.</p>
+</div>
+<div class="paragraph">
+<div class="title">Validity rule</div>
+<p>With <code>SYNTAX_ONLY</code>, the frontmatter must be present, be a YAML mapping, and use no YAML anchors (<code>&amp;name</code>) or
+aliases (<code>*name</code>); each field that uses one is reported, or <code>/</code> for the whole frontmatter. With <code>FULL</code>, every field is checked
+too, and each problem is reported as its own violation, with the field as its context:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Required. 1-64 characters: lowercase letters <code>a</code>-<code>z</code>, digits and hyphens. It must not start or end with a
+hyphen, or contain two hyphens in a row.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/description</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Required. A string of 1-1024 characters that is not blank.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/license</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional. A string.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/compatibility</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional. A string of 1-500 characters.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/metadata</code>, <code>/metadata/&lt;key&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional. A map from string keys to string values. Quote values that YAML would read as numbers or booleans,
+for example <code>version: "1.0"</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/allowed-tools</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional. A string of tool names separated by spaces, for example <code>Bash(git:*) Read</code>. A YAML list is a
+violation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/&lt;field&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any other field is a violation, as in the <code>skills-ref</code> reference validator. Put your own properties in
+<code>metadata</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The body is free-form Markdown and is not validated.</p>
+</div>
+<div class="paragraph">
+<div class="title">Compatibility rule</div>
+<p>Apicurio Registry treats <code>allowed-tools</code> as a set of permissions and compares tool names exactly, so <code>Bash(git:*)</code> and
+<code>Bash(git:status)</code> are different tools.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Change</th>
+<th class="tableblock halign-left valign-top"><code>BACKWARD</code></th>
+<th class="tableblock halign-left valign-top"><code>FORWARD</code></th>
+<th class="tableblock halign-left valign-top"><code>FULL</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code> changes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Incompatible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Incompatible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Incompatible</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A tool is removed from <code>allowed-tools</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Incompatible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compatible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Incompatible</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A tool is added to <code>allowed-tools</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compatible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Incompatible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Incompatible</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The description, body, <code>license</code>, <code>compatibility</code> or <code>metadata</code> change</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compatible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compatible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compatible</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Use <code>BACKWARD</code> so that a new version keeps every tool that agents rely on. Use <code>FULL</code> to also require a review,
+outside the rule, before a skill gets a new tool. The <code>_TRANSITIVE</code> levels check every earlier version.</p>
+</div>
+<div class="paragraph">
+<div class="title">Canonical form</div>
+<p>To compare content, Apicurio Registry rewrites the frontmatter with LF line endings and the fields in this order:
+<code>name</code>, <code>description</code>, <code>license</code>, <code>compatibility</code>, <code>metadata</code> with its keys sorted, <code>allowed-tools</code> with one
+space between tools, then any other fields sorted. The body is kept exactly as it is.</p>
+</div>
+<div class="paragraph">
+<div class="title">Search</div>
+<p>For each skill, Apicurio Registry indexes each tool in <code>allowed-tools</code> (kind <code>tool</code>), each <code>metadata</code> key (kind
+<code>metadata-key</code>) and the <code>license</code> (kind <code>license</code>), as structured elements of type <code>skill</code>.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://github.com/Apicurio/apicurio-registry/tree/main/examples/agent-skills">Agent Skills example</a></p>
 </li>
 </ul>
 </div>
