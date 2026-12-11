@@ -1045,6 +1045,62 @@ $KAFKA_HOME/bin/kafka-server-start.sh $KAFKA_HOME/config/server.properties &amp;
 </div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="extending-minimal-container-images_registry"><a class="anchor" href="#extending-minimal-container-images_registry"></a>Extending the minimal container images</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Published Apicurio Registry container images are built on Red Hat UBI 10 Micro (<code>ubi10/ubi-micro</code>) to keep the installed package set and CVE surface minimal.
+As a result, package managers (<code>dnf</code>, <code>microdnf</code>, <code>rpm</code>) and utilities such as <code>curl</code> are not installed in the final image.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Container health checks:</strong> Use Kubernetes HTTP probes or a <code>bash</code> <code>/dev/tcp</code> probe in Docker Compose instead of <code>curl</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">healthcheck:
+  test: ["CMD-SHELL", "exec 3&lt;&gt;/dev/tcp/localhost/9000 &amp;&amp; printf 'GET /health/ready HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' &gt;&amp;3 &amp;&amp; head -n 1 &lt;&amp;3 | grep -q ' 200 '"]
+  interval: 5s
+  timeout: 5s
+  retries: 30</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Installing additional OS packages or CA certificates:</strong> Use a multi-stage build with a <code>ubi10/ubi</code> builder stage and copy the generated files into the Apicurio Registry image.
+For example, to add extra RPM packages:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-dockerfile hljs" data-lang="dockerfile">FROM registry.access.redhat.com/ubi10/ubi AS builder
+RUN mkdir -p /mnt/rootfs \
+    &amp;&amp; dnf install -y --installroot /mnt/rootfs --releasever 10 \
+        --setopt install_weak_deps=false --setopt tsflags=nodocs --nodocs \
+        &lt;package-name&gt; \
+    &amp;&amp; dnf clean all --installroot /mnt/rootfs \
+    &amp;&amp; rm -rf /mnt/rootfs/var/cache/* /mnt/rootfs/var/log/dnf* /mnt/rootfs/var/log/yum* \
+    &amp;&amp; rpm --root /mnt/rootfs -e --nodeps setup
+
+FROM apicurio/apicurio-registry:latest-release
+COPY --from=builder /mnt/rootfs /</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+Installing additional RPMs increases the attack surface of the container image. Prefer copying only the specific files you need from the builder stage (for example <code>/etc/pki</code> after running <code>update-ca-trust</code>).
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
 </article>
 <aside class="toc sidebar" data-title="Contents" data-levels="2">
   <div class="toc-menu"></div>
