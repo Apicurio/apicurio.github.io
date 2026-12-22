@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>AI Catalog and ARD discovery :: Apicurio Registry</title>
-    <link rel="canonical" href="https://www.apicur.io/registry/docs/apicurio-registry/3.3.x/getting-started/assembly-ai-catalog-ard.html">
+    <link rel="canonical" href="https://www.apicur.io/registry/docs/apicurio-registry/3.4.x/getting-started/assembly-ai-catalog-ard.html">
     <meta name="generator" content="Antora 2.3.4">
     <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Open+Sans" />
     <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -334,6 +334,9 @@
           <a href="../index.html">3.5.x</a>
         </li>
         <li class="version is-latest">
+          <a href="../../3.4.x/index.html">3.4.x</a>
+        </li>
+        <li class="version">
           <a href="../../3.3.x/index.html">3.3.x</a>
         </li>
         <li class="version">
@@ -390,7 +393,7 @@
 <main class="article">
 <div class="toolbar" role="navigation">
 <button class="nav-toggle"></button>
-  <a href="../../3.3.x/index.html" class="home-link"></a>
+  <a href="../../3.4.x/index.html" class="home-link"></a>
 <nav class="breadcrumbs" aria-label="breadcrumbs">
   <ul>
     <li><a href="../index.html">Apicurio Registry</a></li>
@@ -402,6 +405,7 @@
   <button class="version-menu-toggle" title="Show other versions of page">3.5.x</button>
   <div class="version-menu">
     <a class="version is-current" href="assembly-ai-catalog-ard.html">3.5.x</a>
+    <a class="version" href="../../3.4.x/getting-started/assembly-ai-catalog-ard.html">3.4.x</a>
     <a class="version" href="../../3.3.x/getting-started/assembly-ai-catalog-ard.html">3.3.x</a>
     <a class="version is-missing" href="../../3.2.x/index.html">3.2.x</a>
     <a class="version is-missing" href="../../3.1.x/index.html">3.1.x</a>
@@ -421,7 +425,7 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph _abstract">
-<p>With AI Catalog and Agentic Resource Discovery (ARD), you can discover registered <code>AGENT_CARD</code> and <code>MCP_TOOL</code> artifacts by using compatible clients.
+<p>With AI Catalog and Agentic Resource Discovery (ARD), you can discover registered <code>AGENT_CARD</code>, <code>MCP_TOOL</code> and <code>SKILL</code> artifacts by using compatible clients.
 Apicurio Registry publishes an AI Catalog document and provides an ARD search API in addition to its existing discovery endpoints.</p>
 </div>
 </div>
@@ -449,7 +453,7 @@ The standard path for publishing and retrieving an ARD catalog is <code>/.well-k
 </dl>
 </div>
 <div class="paragraph">
-<p>Apicurio Registry provides a read-only view of existing <code>AGENT_CARD</code> and <code>MCP_TOOL</code> artifacts in both formats.
+<p>Apicurio Registry provides a read-only view of existing <code>AGENT_CARD</code>, <code>MCP_TOOL</code> and <code>SKILL</code> artifacts in both formats.
 This view requires no schema migration or additional artifact types.</p>
 </div>
 <div class="ulist _additional-resources">
@@ -595,6 +599,16 @@ If you can serve only one path, use this path.</p>
       "capabilities": [],
       "version": "1.0.0",
       "updatedAt": "2026-08-28T08:00:00Z"
+    },
+    {
+      "identifier": "urn:air:registry.example.com:8080:ai-skills:pdf-processing",
+      "displayName": "pdf-processing",
+      "type": "application/agent-skills+md",
+      "url": "http://registry.example.com:8080/apis/registry/v3/groups/ai-skills/artifacts/pdf-processing/versions/branch=latest/content",
+      "description": "Extract text from PDF files",
+      "capabilities": [],
+      "updatedAt": "2026-09-02T09:30:00Z",
+      "tags": ["apicurio.agent.visibility=public", "allowed-tool=Bash(python3:*)", "allowed-tool=Read", "skill.license=Apache-2.0"]
     }
   ]
 }</code></pre>
@@ -606,8 +620,33 @@ If you can serve only one path, use this path.</p>
 <dd>
 <p>Each entry has an <code>identifier</code> in the <code>urn:air:&lt;publisher&gt;:&lt;namespace&gt;:&lt;name&gt;</code> form.
 Entries for <code>AGENT_CARD</code> artifacts use <code>application/a2a-agent-card+json</code>.
-Entries for <code>MCP_TOOL</code> artifacts use <code>application/mcp-server-card+json</code>.</p>
+Entries for <code>MCP_TOOL</code> artifacts use <code>application/mcp-server-card+json</code>.
+Entries for <code>SKILL</code> artifacts use <code>application/agent-skills+md</code>, the Markdown form of an Agent Skill defined by the ARD specification.
+Apicurio Registry stores a single <code>SKILL.md</code> file, so it does not emit the <code>+json</code>, <code>+zip</code> or <code>+gzip</code> variants.</p>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Skills are executable instructions for AI agents, and <code>allowed-tools</code> pre-approves the tools that an agent may run with them.
+Apicurio Registry checks the format of a skill and the compatibility of its versions, not its safety: it does not review what the instructions tell an agent to do.
+Review a skill before you let an agent use it, as you would review code.
+</td>
+</tr>
+</table>
+</div>
 </dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>For a <code>SKILL</code> entry, <code>capabilities</code> is empty.
+For an Agent Card, <code>capabilities</code> lists what the agent offers, namely its skill IDs.
+<code>allowed-tools</code> instead lists what a skill is allowed to call, so Apicurio Registry publishes each token as its own <code>allowed-tool=&lt;token&gt;</code> tag rather than mixing the two meanings in one field.</p>
+</div>
+<div class="dlist">
+<dl>
 <dt class="hdlist1">Registry entry</dt>
 <dd>
 <p>When <code>apicurio.ard.enabled=true</code>, the first entry in the catalog has the type <code>application/ai-registry+json</code> and identifies the registry.
@@ -635,27 +674,29 @@ A crawler that retrieves only the static catalog can discover the search API fro
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>displayName</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>name</code> field of the Agent Card, or the <code>title</code> and then <code>name</code> field of the MCP tool definition. Falls back to the artifact name.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>name</code> field of the Agent Card, the <code>title</code> and then <code>name</code> field of the MCP tool definition, or the <code>name</code> in the <code>SKILL.md</code> frontmatter. Falls back to the artifact name.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>type</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>application/a2a-agent-card+json</code> for <code>AGENT_CARD</code> artifacts and <code>application/mcp-server-card+json</code> for <code>MCP_TOOL</code> artifacts.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>application/a2a-agent-card+json</code> for <code>AGENT_CARD</code> artifacts, <code>application/mcp-server-card+json</code> for <code>MCP_TOOL</code> artifacts, and <code>application/agent-skills+md</code> for <code>SKILL</code> artifacts.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>url</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>/.well-known/agents/</code> or <code>/.well-known/mcp-tools/</code> endpoint that serves the artifact content.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>/.well-known/agents/</code> or <code>/.well-known/mcp-tools/</code> endpoint that serves the Agent Card or MCP tool content.
+For <code>SKILL</code> artifacts, the v3 content endpoint of the latest enabled version: <code>/apis/registry/v3/groups/&lt;groupId&gt;/artifacts/&lt;artifactId&gt;/versions/branch=latest/content</code>.
+A dedicated skills discovery endpoint is not implemented yet.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>description</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The artifact description.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The artifact description. For <code>SKILL</code> artifacts, the <code>description</code> in the <code>SKILL.md</code> frontmatter is used when the artifact has none.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>capabilities</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The skill IDs from the Agent Card <code>skills</code> array. Empty for MCP tool entries.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The skill IDs from the Agent Card <code>skills</code> array. Empty for MCP tool and <code>SKILL</code> entries.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>version</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>version</code> field of the artifact content, when present.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>version</code> field of the artifact content, when present. Omitted for <code>SKILL</code> artifacts, whose frontmatter has no version field.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>updatedAt</code></p></td>
@@ -663,21 +704,32 @@ A crawler that retrieves only the static catalog can discover the search API fro
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>tags</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The artifact labels as <code>key=value</code> strings. Omitted when the artifact has no labels.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The artifact labels as <code>key=value</code> strings, plus <code>allowed-tool=&lt;token&gt;</code> for each <code>allowed-tools</code> token and <code>skill.license=&lt;value&gt;</code> for a <code>SKILL</code> artifact whose frontmatter declares a license. Omitted when there is nothing to report.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>representativeQueries</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Up to five sample queries taken from the <code>examples</code> arrays of the Agent Card skills. Omitted when no skill declares examples, and never set for MCP tool entries.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Up to five sample queries taken from the <code>examples</code> arrays of the Agent Card skills. Omitted when no skill declares examples, and never set for MCP tool or <code>SKILL</code> entries.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="dlist">
 <dl>
+<dt class="hdlist1">Media type of a <code>SKILL</code> entry</dt>
+<dd>
+<p>The <code>type</code> of a <code>SKILL</code> entry is <code>application/agent-skills+md</code>, the ARD media type for an Agent Skill.
+Its <code>url</code> is the v3 content endpoint, which serves the stored <code>SKILL.md</code> with the content type it was stored with, normally <code>text/markdown</code>.
+The two values describe different things: the entry <code>type</code> identifies the resource, as described by section 3.3 of the ARD specification, while the URL serves the registry&#8217;s stored representation of that resource.
+Apicurio Registry stores a <code>SKILL.md</code> file as Markdown, so the content endpoint returns <code>text/markdown</code>.</p>
+</dd>
 <dt class="hdlist1">Artifact visibility</dt>
 <dd>
-<p>Apicurio Registry filters Agent Card entries by the <code>apicurio.agent.visibility</code> label with the same rules as <code>/.well-known/agents</code>.
-Apicurio Registry does not filter MCP tool entries by visibility, even when the artifact carries an <code>apicurio.agent.visibility</code> label: the visibility model applies only to Agent Cards.
+<p>Apicurio Registry filters Agent Card and <code>SKILL</code> entries by the <code>apicurio.agent.visibility</code> label with the same rules as <code>/.well-known/agents</code>.
+Apicurio Registry does not filter MCP tool entries by visibility, even when the artifact carries an <code>apicurio.agent.visibility</code> label: the visibility model applies only to Agent Cards and <code>SKILL</code> artifacts.
 When no authentication mechanism is configured, Apicurio Registry applies no visibility filtering.</p>
+<div class="paragraph">
+<p>The visibility label filters discovery listings only.
+It does not protect an entry&#8217;s <code>url</code>: fetching a <code>SKILL</code> content URL requires Read permission on the artifact, and the v3 content endpoint enforces that permission independently of the label.</p>
+</div>
 </dd>
 <dt class="hdlist1">Authorization</dt>
 <dd>
@@ -708,10 +760,12 @@ The supported filter keys are <code>type</code>, <code>tags</code>, <code>capabi
 Apicurio Registry matches the <code>text</code> value against artifact names and artifact IDs as a partial match.
 A value without <code><strong></code> matches anywhere, and you can use <code></strong></code> as a prefix or suffix wildcard.
 Values within a filter key use the OR operator; different keys use the AND operator.
-A <code>tags</code> value of the form <code>key=value</code> matches an artifact label exactly.
-A value without <code>=</code> matches any artifact that has a label with that key.
-A <code>capabilities</code> value matches a skill ID of an Agent Card entry.
-A <code>type</code> value must match, or be a substring of, one of the two media types that Apicurio Registry emits.
+A <code>tags</code> value of the form <code>key=value</code> matches an entry tag exactly.
+A value without <code>=</code> matches any entry that has a tag with that key.
+Entry tags are the artifact labels, plus <code>allowed-tool=&lt;token&gt;</code> and <code>skill.license=&lt;value&gt;</code> for <code>SKILL</code> artifacts.
+The <code>skill.license=</code> prefix keeps the SKILL.md license distinct from a user-defined <code>license</code> label, which stays <code>license=&lt;value&gt;</code>.
+A <code>capabilities</code> value matches a skill ID of an Agent Card entry; <code>SKILL</code> entries have no capabilities.
+A <code>type</code> value must match, or be a substring of, one of the media types that Apicurio Registry emits.
 <code>pageSize</code> defaults to 10, and Apicurio Registry clamps larger values to 100.
 To fetch the next page, pass the <code>pageToken</code> value from the previous response.
 The last page has no <code>pageToken</code>.</p>
@@ -772,7 +826,7 @@ It supports only <code>federation: none</code> semantics and accepts other <code
 It supports the same filter keys and matching rules as <code>POST /ard/search</code>.
 The endpoint also accepts <code>orderBy</code>, <code>pageSize</code>, and <code>pageToken</code> parameters.
 Apicurio Registry accepts <code>orderBy</code> for compatibility with ARD clients, but the parameter has no effect.
-Apicurio Registry returns Agent Card entries before MCP tool entries and orders each group newest first.
+Apicurio Registry returns Agent Card entries first, then MCP tool entries, then <code>SKILL</code> entries, and orders each group newest first.
 <code>pageSize</code> defaults to 20, and Apicurio Registry clamps larger values to 500.
 The response is an object with an <code>items</code> array and a <code>total</code> count.
 Each item has the same fields as an entry of the catalog document, and <code>total</code> counts all the entries that match the filter.
