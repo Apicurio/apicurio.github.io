@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Configuring your Apicurio Registry deployment :: Apicurio Registry</title>
+    <link rel="canonical" href="https://www.apicur.io/registry/docs/apicurio-registry/3.4.x/getting-started/assembly-configuring-the-registry.html">
+    <meta name="generator" content="Antora 2.3.4">
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Open+Sans" />
+    <link rel="stylesheet" href="../../../assets/css/site.css">
+    <link rel="stylesheet" href="https://www.apicur.io/css/rhbar.css">
+<link rel="stylesheet" href="../../../assets/css/search.css">
+    <link rel="shortcut icon" href="https://www.apicur.io/images/favicon.ico" type="image/x-icon" integrity="sha384-if9KH+NQ2dMhdrWu+INnJTcvG6riRakUAnbhecX5a7voubrapo7ouFGS+GYZ/N4P" crossorigin="anonymous"/>
+  </head>
+  <body class="article">
+<div class="masthead-wrapper">
+    <div class="search-box">
+        <input id="search-input" type="text" placeholder="Search docs">
+    </div>
+    <div class="masthead">
+        <div class="logo-wrapper">
+            <a href="/"><img src="https://www.apicur.io/images/apicurio_headerlogo.png" class="project-logo"
+                    title="Apicurio"></a>
+        </div>
+        <div class="menu-wrapper">
+            <ul id="menu" class="menu">
+                <li>
+                    <a href="/studio/" id="menu-item-studio">Studio</a>
+                </li>
+                <li>
+                    <a href="/registry/" id="menu-item-registry">Registry</a>
+                </li>
+                <li>
+                    <a href="/datamodels/">Data Models</a>
+                </li>
+                <li>
+                    <a href="/apicurito/">Apicurito</a>
+                </li>
+                <li>
+                    <a href="/blog/">Blog</a>
+                </li>
+                <li>
+                    <a href="/contact/">Contact</a>
+                </li>
+                <li>
+                    <a href="https://github.com/apicurio">Fork</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<script>
+    var currentURL = window.location.href;
+    var studioAnchor = document.getElementById("menu-item-studio");
+    var registryAnchor = document.getElementById("menu-item-registry");
+
+    if (currentURL.includes("studio")) {
+        studioAnchor.classList.add("active");
+    } else if (currentURL.includes("registry")) {
+        registryAnchor.classList.add("active");
+    }
+</script>
+<div class="body">
+<div class="nav-container" data-component="apicurio-registry" data-version="3.5.x">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Apicurio Registry</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Introduction</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-intro-to-the-registry.html">Introduction to Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-concepts-glossary.html">Apicurio Registry concepts and glossary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-intro-to-registry-rules.html">Apicurio Registry content rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-compatibility-modes.html">Apicurio Registry schema compatibility modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-data-contracts.html">Apicurio Registry data contracts</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Installation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-installing-registry-docker.html">Installing Apicurio Registry using Docker</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-installing-registry-openshift.html">Installing Apicurio Registry on OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-installing-registry-storage-openshift.html">Installing Apicurio Registry storage on OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-kubernetesops-storage.html">Configuring Apicurio Registry with KubernetesOps storage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-gitops-storage.html">Configuring Apicurio Registry with GitOps storage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-deploying-registry-operator.html">Deploying Apicurio Registry using the Operator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-deploying-registry-secured-kafka.html">Deploying Apicurio Registry with a secured Kafka instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-implementing-multitenancy.html">Implementing multitenancy with Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-high-availability.html">Deploying Apicurio Registry for high availability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-sizing-guide.html">Apicurio Registry capacity planning and sizing guide</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Versioning and support</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-versioning-support-policy.html">Versioning and support policy</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-upgrading-to-3-4.html">Upgrading to Apicurio Registry 3.4</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Migration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-migrating-registry-v2-v3.html">Migrating from Apicurio Registry 2.6.13.Final to Apicurio Registry 3.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="guide-exporting-gitops-format.html">Exporting Apicurio Registry data in GitOps format</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Configuration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-registry-security.html">Configuring Apicurio Registry security options</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-resource-authorization.html">Configuring per-resource authorization</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-the-registry.html">Configuring your Apicurio Registry deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-content-search.html">Configuring content and structure searches</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-custom-artifact-types.html">Configuring custom artifact types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-events.html">Apicurio Registry change events and the outbox pattern</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Client applications</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-ui.html">Managing Apicurio Registry content using the web console</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-api.html">Managing Apicurio Registry content using the REST API</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-cli.html">Managing Apicurio Registry content using the command-line interface</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-the-registry-client.html">Managing Apicurio Registry content using an SDK</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-schema-validation-library.html">Validating data with the Apicurio Registry schema validation library</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-maven.html">Managing Apicurio Registry content using the Maven plug-in</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Apache Flink integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-flink-catalog.html">Using Apicurio Registry with Apache Flink</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Apache Iceberg integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-iceberg-catalog.html">Using Apicurio Registry as an Apache Iceberg REST Catalog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Kafka client serializers/deserialisers</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-kafka-client-serdes.html">Validating Kafka messages using serializers/deserializers in Java clients</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-kafka-client-serdes.html">Configuring Kafka serializers/deserializers in Java clients</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Usage Telemetry and Lifecycle Governance</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-usage-telemetry.html">Usage Telemetry and API Lifecycle Governance</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Troubleshooting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="guide-exporting-registry-kafka-topic-data.html">Exporting Apicurio Registry Kafka topic data</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">AI Agent Integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-agent-registry-quickstart.html">Agent registry quick start</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-a2a-features.html">A2A protocol features in Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-mcp-tool-features.html">MCP tool definition features in Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-mcp-server-integration.html">MCP server integration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-mcp-registry-api.html">MCP Registry API (Developer Preview)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-agent-inventory-sync.html">Syncing agents and MCP servers from inventory sources</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-agent-discovery-patterns.html">Agent discovery and multi-agent orchestration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-ai-catalog-ard.html">AI Catalog and ARD discovery</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-llm-artifact-types-implementation.html">LLM artifact types implementation guide</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Confluent Schema Registry Compatibility</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-confluent-schema-registry-compatibility.html">Confluent Schema Registry compatibility API</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Best Practices Guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-schema-lifecycle-best-practices.html">Schema lifecycle best practices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Reference</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-artifact-reference.html">Apicurio Registry artifact reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-rule-reference.html">Apicurio Registry content rule reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-config-reference.html">Apicurio Registry configuration reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-operator-config-reference.html">Apicurio Registry Operator configuration reference</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Apicurio Registry</span>
+    <span class="version">3.5.x</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Apicurio Registry</span>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="../index.html">3.5.x</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../3.4.x/index.html">3.4.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.3.x/index.html">3.3.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.2.x/index.html">3.2.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.1.x/index.html">3.1.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.0.x/index.html">3.0.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.6.x/index.html">2.6.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.2.x/index.html">2.2.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.1.x/index.html">2.1.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.0.x/index.html">2.0.x</a>
+        </li>
+        <li class="version">
+          <a href="../../1.3.3.Final/index.html">1.3.3.Final</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <span class="title">Apicurio Registry Operator</span>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../apicurio-registry-operator/1.2.0-dev-v2.6.x/index.html">1.2.0-dev-v2.6.x</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/1.1.1-v2.5.9.final/index.html">1.1.1-v2.5.9.final</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/1.1.0-v2.4.12.final/index.html">1.1.0-v2.4.12.final</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/1.0.0/index.html">1.0.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/0.0.4/index.html">0.0.4</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../3.4.x/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Apicurio Registry</a></li>
+    <li>Configuration</li>
+    <li><a href="assembly-configuring-the-registry.html">Configuring your Apicurio Registry deployment</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">3.5.x</button>
+  <div class="version-menu">
+    <a class="version is-current" href="assembly-configuring-the-registry.html">3.5.x</a>
+    <a class="version" href="../../3.4.x/getting-started/assembly-configuring-the-registry.html">3.4.x</a>
+    <a class="version" href="../../3.3.x/getting-started/assembly-configuring-the-registry.html">3.3.x</a>
+    <a class="version" href="../../3.2.x/getting-started/assembly-configuring-the-registry.html">3.2.x</a>
+    <a class="version" href="../../3.1.x/getting-started/assembly-configuring-the-registry.html">3.1.x</a>
+    <a class="version" href="../../3.0.x/getting-started/assembly-configuring-the-registry.html">3.0.x</a>
+    <a class="version" href="../../2.6.x/getting-started/assembly-configuring-the-registry.html">2.6.x</a>
+    <a class="version" href="../../2.2.x/getting-started/assembly-configuring-the-registry.html">2.2.x</a>
+    <a class="version" href="../../2.1.x/getting-started/assembly-configuring-the-registry.html">2.1.x</a>
+    <a class="version" href="../../2.0.x/getting-started/assembly-configuring-the-registry.html">2.0.x</a>
+    <a class="version" href="../../1.3.3.Final/getting-started/assembly-configuring-the-registry.html">1.3.3.Final</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/Apicurio/apicurio-registry">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Configuring your Apicurio Registry deployment</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can configure your Apicurio Registry deployment, including file-based secrets, HTTP caching, HTTP compression, the web console, logging, health checks, observability, and the storage content cache.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+For a list of all available configuration options, see <a href="assembly-config-reference.html">Apicurio Registry configuration reference</a>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-experimental-features_registry"><a class="anchor" href="#registry-experimental-features_registry"></a>Experimental features</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>An experimental feature is disabled by default and can change incompatibly or be removed in a later release. To use one, enable the feature and set the <code>apicurio.features.experimental.enabled</code> property, which is the experimental features gate, to <code>true</code>. If you enable an experimental feature while the gate is <code>false</code>, Apicurio Registry does not start.</p>
+</div>
+<div class="paragraph">
+<p>The gate is <code>false</code> by default. It applies to every property whose description in the configuration reference ends with <em>(experimental)</em>, for example, <code>apicurio.agents.enabled</code> and <code>apicurio.iceberg.enabled</code>. It also applies to the KubernetesOps storage variant, <code>apicurio.storage.kind=kubernetesops</code>.</p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry checks the gate at startup, before it initializes storage. When the gate is <code>false</code>, startup fails if you set one of these properties to <code>true</code> or if the storage kind is <code>kubernetesops</code>. The error names each property that you set, with its description:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>The following experimental features are enabled but the experimental features gate ('apicurio.features.experimental.enabled') is not enabled. Either enable the experimental features gate or disable the following properties: apicurio.iceberg.enabled (Enable the Iceberg REST Catalog API)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To start Apicurio Registry, set <code>apicurio.features.experimental.enabled=true</code> or the <code>APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true</code> environment variable, or disable the features that the error names.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Apicurio Registry 3.2 and 3.3 define the gate but do not check it at startup. A deployment that enables an experimental feature without the gate starts on those versions and does not start on 3.4. Before you upgrade such a deployment, set the gate to <code>true</code> or disable the feature.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="assembly-config-reference.html">Apicurio Registry configuration reference</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-file-based-secrets_registry"><a class="anchor" href="#configuring-file-based-secrets_registry"></a>Loading configuration values from files</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can load a Apicurio Registry configuration value from a file, such as a mounted secret, to keep the value out of the deployment&#8217;s environment variables.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You can update and restart the Apicurio Registry deployment.</p>
+</li>
+<li>
+<p>The file contains the required configuration value and is readable by the Apicurio Registry process.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Mount the file in the Apicurio Registry container, for example, at <code>/run/secrets/db_password</code>.
+Use file permissions that restrict access to the processes that need the value.</p>
+</li>
+<li>
+<p>Set the environment variable for the configuration property with an additional <code>_FILE</code> suffix:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">APICURIO_DATASOURCE_PASSWORD_FILE=/run/secrets/db_password</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Alternatively, configure the property with a <code>.file</code> suffix in the server configuration:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">apicurio.datasource.password.file=/run/secrets/db_password</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The file value takes precedence over a directly configured value for <code>apicurio.datasource.password</code>.
+Apicurio Registry removes leading and trailing whitespace from the file contents.
+This mechanism applies to configuration properties resolved by the server, including properties other than passwords.</p>
+</div>
+</li>
+<li>
+<p>Restart the deployment to load the value.</p>
+<div class="paragraph">
+<p>Apicurio Registry caches the value after reading the file.
+Restart the deployment after changing the file or its configured path.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>Check the server log for a message that confirms the file was loaded for <code>apicurio.datasource.password</code>.
+The message identifies the property without displaying the secret value.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Troubleshooting</div>
+<ul>
+<li>
+<p>If the server reports that the file is missing or unreadable, check the mounted path and file permissions.
+A configured file that cannot be read causes configuration resolution to fail; the server does not fall back to the directly configured value.</p>
+</li>
+</ul>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="assembly-config-reference.html">Apicurio Registry configuration reference</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-registry-http-caching_registry"><a class="anchor" href="#configuring-registry-http-caching_registry"></a>Enabling HTTP caching for artifact content</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can enable HTTP cache headers for supported v3 content endpoints so that a reverse proxy can serve repeated requests from its cache.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You can update and restart the Apicurio Registry deployment.</p>
+</li>
+<li>
+<p>A reverse proxy cache is available in front of Apicurio Registry.</p>
+</li>
+<li>
+<p>An artifact version is available for testing content requests.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Enable HTTP caching in the server configuration:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">apicurio.http-caching.enabled=true</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The equivalent environment variable is <code>APICURIO_HTTP_CACHING_ENABLED=true</code>.</p>
+</div>
+</li>
+<li>
+<p>Set expiration times that match how long your clients can tolerate stale content.
+For example, the following configuration caches highly cacheable content for one hour and uses shorter periods for content that can change:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">apicurio.http-caching.high-cacheability.max-age-seconds=3600
+apicurio.http-caching.moderate-cacheability.max-age-seconds=30
+apicurio.http-caching.low-cacheability.max-age-seconds=10</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Configure the reverse proxy to use <code>Surrogate-Control</code>, <code>ETag</code>, and <code>Vary</code> response headers.</p>
+<div class="paragraph">
+<p>The default <code>Vary</code> headers are <code>Accept</code>, <code>Accept-Encoding</code>, and <code>Authorization</code>.
+Configure the proxy to keep responses for different credentials separate and to enforce your access policy when serving cached responses.
+Apicurio Registry does not invalidate proxy entries when content access or version state changes.</p>
+</div>
+</li>
+<li>
+<p>Restart the Apicurio Registry deployment to apply the configuration.</p>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>Request an existing artifact version through the proxy and inspect its response headers:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">curl --include \
+  "https://registry.example.com/apis/registry/v3/groups/my-group/artifacts/my-schema/versions/1.0.0/content"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace the URL and artifact coordinates with values from your deployment, and supply authentication if required.
+For a successful cacheable response, check for <code>ETag</code>, <code>Surrogate-Control</code>, and <code>Vary</code> headers.
+With the default diagnostic headers enabled, <code>X-Cache-Cacheability</code> identifies the selected cacheability level.
+Use the proxy&#8217;s cache-hit statistics or logs to verify that repeated requests use its cache.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#registry-http-cache-behavior_registry">HTTP cache behavior</a></p>
+</li>
+<li>
+<p><a href="assembly-config-reference.html">Apicurio Registry configuration reference</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Apicurio/apicurio-registry/tree/main/examples/http-caching">HTTP caching example with Varnish</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-http-cache-behavior_registry"><a class="anchor" href="#registry-http-cache-behavior_registry"></a>HTTP cache behavior</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Apicurio Registry assigns a cacheability level to supported v3 content responses based on the request, version state, and reference handling.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. HTTP cacheability levels</caption>
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Level</th>
+<th class="tableblock halign-left valign-top">Default expiration</th>
+<th class="tableblock halign-left valign-top">Typical behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>HIGH</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">864,000 seconds (10 days)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Content identified by an immutable identifier or a specific immutable version can use the longest expiration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MODERATE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30 seconds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Requests that use version expressions, such as a branch, or retrieve mutable draft content need a shorter expiration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LOW</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 seconds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Responses whose dependencies can change or whose content identity cannot be determined use the shortest expiration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NONE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not applicable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The response does not receive a <code>Surrogate-Control</code> caching policy.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Activation</dt>
+<dd>
+<p>HTTP caching is disabled by default.
+Set <code>apicurio.http-caching.enabled=true</code> and keep at least one cacheability expiration greater than zero to activate it.
+Setting an individual expiration to zero or a negative value suppresses the caching policy for that level.</p>
+</dd>
+<dt class="hdlist1">Scope</dt>
+<dd>
+<p>Cache headers apply to supported v3 content operations, including content retrieved by global ID and by group, artifact, and version.
+The server evaluates the request and can reduce its cacheability because of reference handling or version mutability.</p>
+</dd>
+<dt class="hdlist1">Response headers</dt>
+<dd>
+<p><code>Surrogate-Control</code> specifies the proxy expiration policy.
+<code>ETag</code> identifies the response representation, and <code>Vary</code> identifies request headers that distinguish cached representations.
+These headers do not enable browser caching; the API&#8217;s <code>Cache-Control</code> policy remains <code>no-cache, no-store</code>.</p>
+</dd>
+<dt class="hdlist1">Expiration and invalidation</dt>
+<dd>
+<p>Cached responses can remain available until the proxy refreshes or expires them.
+Automatic invalidation of reverse proxy entries is not available.
+Choose shorter expiration times when content changes or access changes must reach clients sooner.</p>
+</dd>
+</dl>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="assembly-config-reference.html">Apicurio Registry configuration reference</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-registry-ui_registry"><a class="anchor" href="#configuring-registry-ui_registry"></a>Configuring the Apicurio Registry web console</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can set optional environment variables to configure the Apicurio Registry web console specifically for your deployment environment or to customize its behavior.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have already installed Apicurio Registry.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Set the <code>REGISTRY_API_URL</code> environment variable to override the default REST API URL. For example, <code>https://registry-api.my-domain.com/apis/registry/v3</code>.</p>
+<div class="paragraph">
+<p>Typically the Apicurio Registry Operator automatically configures the UI component with the REST API v3 URL. Override this value only if your deployment requires a custom URL.</p>
+</div>
+</li>
+<li>
+<p>Set the <code>REGISTRY_FEATURE_READ_ONLY</code> environment variable to <code>true</code> to enable read-only mode. The default value is <code>false</code>.</p>
+<div class="paragraph">
+<p>In read-only mode, you cannot make changes to registered artifacts. For example, the following actions are unavailable:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Creating a group</p>
+</li>
+<li>
+<p>Creating an artifact</p>
+</li>
+<li>
+<p>Uploading a new artifact version</p>
+</li>
+<li>
+<p>Updating artifact metadata</p>
+</li>
+<li>
+<p>Deleting an artifact</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<code>REGISTRY_FEATURE_READ_ONLY</code> only hides these actions in the web console. The REST API still accepts them. To refuse every write, enable the storage read-only mode, <code>apicurio.storage.read-only.enabled</code>, as described in <a href="#registry-operational-guardrails_registry">Operational guardrails</a>.
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-operational-guardrails_registry"><a class="anchor" href="#registry-operational-guardrails_registry"></a>Operational guardrails</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Apicurio Registry has settings that bound what clients can do: size and count limits, disabled API paths, switches for destructive operations, and a read-only mode.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Operational guardrails</caption>
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 42.8571%;">
+<col style="width: 28.5715%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Setting</th>
+<th class="tableblock halign-left valign-top">Effect</th>
+<th class="tableblock halign-left valign-top">Changed at runtime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.limits.config.*</code>, for example <code>max-artifacts</code>, <code>max-versions-per-artifact</code>, <code>max-schema-size.bytes</code>, <code>max-artifact-labels</code>, <code>max-label-size.bytes</code>, <code>max-name-length</code>, <code>max-description-length</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Refuses a create or metadata update that would exceed the limit with HTTP 409 and a message that names the limit. Reads are never limited, and neither are imports or edits of draft version content. The default, <code>-1</code>, means no limit. The artifact and version counts are checked against counters that each replica reloads from storage every 30 seconds (<code>apicurio.storage.metrics.cache.check-period.ms</code>), so they are approximate: with several replicas, or concurrent requests, the registry can hold more than the limit.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.disable.apis</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A comma-separated list of regular expressions. A request whose path matches one of them gets HTTP 404, for example <code>/apis/ccompat/.*</code> disables the Confluent-compatible API.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.rest.deletion.group.enabled</code>, <code>apicurio.rest.deletion.artifact.enabled</code>, <code>apicurio.rest.deletion.artifact-version.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deleting groups, artifacts, or versions through the v2 and v3 REST APIs. Off by default: a delete gets HTTP 405. The Confluent-compatible API does not check these settings.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.storage.read-only.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Refuses every write from clients with HTTP 409, including other configuration changes. Reads work, and the web console shows the registry as read-only. The one exception is <code>apicurio.storage.read-only.enabled</code> itself, so read-only mode can be switched off through the API. Usage telemetry, when enabled, keeps recording.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Settings that can be changed at runtime are set with <code>PUT /apis/registry/v3/admin/config/properties/{name}</code>. They are stored in the database, so every replica applies them within <code>apicurio.config.refresh.every</code> (default <code>1m</code>).</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://github.com/Apicurio/apicurio-registry/tree/main/examples/operational-guardrails">Operational guardrails example</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-registry-observability_registry"><a class="anchor" href="#configuring-registry-observability_registry"></a>Apicurio Registry observability with OpenTelemetry</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can configure Apicurio Registry to export telemetry data using OpenTelemetry (OTel) for comprehensive observability. This includes distributed tracing, metrics export by using the OTLP protocol, and log correlation with trace context.</p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry is built with OpenTelemetry support and all telemetry signals (traces, metrics, logs) are enabled at build time. However, the OpenTelemetry SDK is disabled by default at runtime. When enabled, Apicurio Registry exports telemetry data to an OpenTelemetry-compatible collector such as Jaeger, Grafana Tempo, or the OpenTelemetry Collector.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+The individual signal properties (<code>QUARKUS_OTEL_TRACES_ENABLED</code>, <code>QUARKUS_OTEL_METRICS_ENABLED</code>, <code>QUARKUS_OTEL_LOGS_ENABLED</code>) are build-time properties and cannot be changed at runtime. All signals are already enabled in the Apicurio Registry build. Use <code>QUARKUS_OTEL_SDK_DISABLED=false</code> to enable telemetry at runtime.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Before you configure OpenTelemetry, ensure that you have installed Apicurio Registry and have an OpenTelemetry-compatible backend available, for example, Jaeger, Grafana Tempo, or OpenTelemetry Collector.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>To enable OpenTelemetry observability, configure the following environment variables:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 3. Environment variables for enabling OpenTelemetry</caption>
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Environment variable</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUARKUS_OTEL_SDK_DISABLED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set to <code>false</code> to enable the OpenTelemetry SDK and all telemetry signals. Default is <code>true</code> (disabled).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The endpoint URL of your OpenTelemetry collector. The port must match the exporter protocol: use <code><a href="http://jaeger:4317" class="bare">http://jaeger:4317</a></code> for the default <code>grpc</code> protocol, or <code><a href="http://jaeger:4318" class="bare">http://jaeger:4318</a></code> for the <code>http/protobuf</code> protocol.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUARKUS_OTEL_EXPORTER_OTLP_PROTOCOL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The protocol that the OTLP exporter uses. Default is <code>grpc</code>, which matches collector port 4317. Set to <code>http/protobuf</code> when the endpoint uses HTTP port 4318.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="title">Example: Enabling OpenTelemetry with Jaeger</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">environment:
+  QUARKUS_OTEL_SDK_DISABLED: "false"
+  QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When OpenTelemetry is enabled, Apicurio Registry samples 10% of traces by default to reduce processing overhead and control the volume of trace data. To change the sampling ratio, set the <code>QUARKUS_OTEL_TRACES_SAMPLER_ARG</code> environment variable:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 4. Environment variables for trace sampling</caption>
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Environment variable</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUARKUS_OTEL_TRACES_SAMPLER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The sampling strategy. This build-time property is set to <code>parentbased_traceidratio</code> in the Apicurio Registry build. You cannot change it at runtime.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUARKUS_OTEL_TRACES_SAMPLER_ARG</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The sampling ratio (0.0 to 1.0). Default is <code>0.1</code>, which samples 10% of traces.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="title">Example: Production sampling configuration (10% of traces)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">environment:
+  QUARKUS_OTEL_SDK_DISABLED: "false"
+  QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4317"
+  QUARKUS_OTEL_TRACES_SAMPLER: "parentbased_traceidratio"
+  QUARKUS_OTEL_TRACES_SAMPLER_ARG: "0.1"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If you deploy Apicurio Registry with the Apicurio Registry Operator, you can set the same values in the <code>spec.app.otel</code> section of the <code>ApicurioRegistry3</code> custom resource instead of environment variables. See <a href="assembly-operator-config-reference.html#otel-spec_registry" class="page">OTelSpec</a>.</p>
+</div>
+<div class="paragraph">
+<p>When you enable the OpenTelemetry SDK and use JSON logging format, Apicurio Registry automatically includes trace context (trace ID and span ID) in log entries. You can then correlate logs and traces.</p>
+</div>
+<div class="listingblock">
+<div class="title">Example: Enabling structured logging with trace context</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">environment:
+  QUARKUS_OTEL_SDK_DISABLED: "false"
+  QUARKUS_LOG_CONSOLE_JSON: "true"</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="otel-features_registry"><a class="anchor" href="#otel-features_registry"></a>OpenTelemetry features in Apicurio Registry</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>When OpenTelemetry is enabled, Apicurio Registry provides several observability features that are fully compatible with your existing monitoring setup.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Distributed tracing</strong>: All REST API requests are automatically traced with spans containing request details, path parameters, and Apicurio-specific attributes such as <code>groupId</code>, <code>artifactId</code>, and <code>version</code>.</p>
+</li>
+<li>
+<p><strong>Storage layer tracing</strong>: All storage operations create child spans. You can trace the complete request flow from REST API to database.</p>
+</li>
+<li>
+<p><strong>Kafka tracing</strong>: When using KafkaSQL storage, Kafka operations are automatically traced with context propagation.</p>
+</li>
+<li>
+<p><strong>Custom metrics</strong>: OpenTelemetry metrics for artifact operations, schema validations, and search requests are exported alongside existing Prometheus metrics.</p>
+</li>
+<li>
+<p><strong>Log correlation</strong>: When JSON logging is enabled, trace context is automatically injected into log entries for correlation.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Existing monitoring endpoints continue to function:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The Prometheus metrics endpoint is available at <code>/metrics</code> on the management port (default 9000).</p>
+</li>
+<li>
+<p>Health check endpoints (<code>/health/ready</code>, <code>/health/live</code>) are served on the management port (default 9000).</p>
+</li>
+<li>
+<p>All existing Micrometer-based metrics continue to function.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For a running example that traces requests from Kafka producers, consumers and Debezium through Apicurio Registry, and checks the traces in Jaeger, see the <a href="https://github.com/Apicurio/apicurio-registry/tree/main/examples/otel-tracing">OpenTelemetry tracing example</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="otel-performance_registry"><a class="anchor" href="#otel-performance_registry"></a>OpenTelemetry performance impact</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>OpenTelemetry instrumentation adds a small performance overhead. The following table shows the measured impact when all telemetry signals are enabled with 100% sampling:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 5. Performance impact with OpenTelemetry enabled (100% sampling)</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Operation</th>
+<th class="tableblock halign-left valign-top">Latency increase</th>
+<th class="tableblock halign-left valign-top">Throughput decrease</th>
+<th class="tableblock halign-left valign-top">Impact level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">System Info</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+9% (+0.35ms)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-7%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Low</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Create Artifact</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+4% (+0.13ms)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimal</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Get Artifact</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+5% (+0.05ms)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-6%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimal</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Search Artifacts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1% (+0.04ms)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimal</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">List Groups</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+6% (+0.16ms)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-5%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Low</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Key findings:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Average overhead is approximately 4-6% in throughput with 100% trace sampling.</p>
+</li>
+<li>
+<p>With the recommended 10% sampling ratio (<code>QUARKUS_OTEL_TRACES_SAMPLER_ARG=0.1</code>), the overhead drops to less than 1%.</p>
+</li>
+<li>
+<p>OpenTelemetry signals are disabled by default to avoid any overhead for users who do not require observability features.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To reproduce these benchmarks, run the following commands from the project root:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell"># Build the project
+./mvnw clean install -DskipTests
+
+# Run benchmark with OTEL disabled (baseline)
+./mvnw test -pl app -Dtest=OpenTelemetryPerformanceTest \
+    -DOpenTelemetryPerformanceTest=enabled
+
+# Run benchmark with OTEL enabled
+./mvnw test -pl app -Dtest=OpenTelemetryPerformanceEnabledTest \
+    -DOpenTelemetryPerformanceTest=enabled</code></pre>
+</div>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://opentelemetry.io/docs/">OpenTelemetry Documentation</a></p>
+</li>
+<li>
+<p><a href="https://quarkus.io/guides/opentelemetry">Quarkus OpenTelemetry Guide</a></p>
+</li>
+<li>
+<p><a href="https://www.jaegertracing.io/docs/">Jaeger Documentation</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-dynamic-log-level_registry"><a class="anchor" href="#configuring-dynamic-log-level_registry"></a>Changing the Apicurio Registry log level at runtime</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can change the log level of a running Apicurio Registry instance without restarting it by setting the dynamic <code>apicurio.log.level</code> configuration property. The setting applies to the Apicurio Registry loggers in the <code>io.apicurio</code> category.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have administrator access to the Apicurio Registry instance.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Set the log level with the admin configuration REST endpoint. Valid values are <code>TRACE</code>, <code>DEBUG</code>, <code>INFO</code>, <code>WARN</code>, <code>ERROR</code>, <code>OFF</code>, and <code>ALL</code>. The default value is <code>INFO</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl -X PUT -H "Content-Type: application/json" \
+  -d '{"value": "DEBUG"}' \
+  http://localhost:8080/apis/registry/v3/admin/config/properties/apicurio.log.level</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Alternatively, use the CLI:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ acr server-config set apicurio.log.level DEBUG</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The registry applies the change within a few seconds. The value is stored in the registry storage, so it persists across restarts.</p>
+</div>
+</li>
+<li>
+<p>To revert to the original log level, remove the dynamic property. The registry restores the log level that was active at startup:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ acr server-config reset apicurio.log.level</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-http-compression_registry"><a class="anchor" href="#registry-http-compression_registry"></a>HTTP compression in Apicurio Registry</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Apicurio Registry 3.3.2 and later gzip-compresses REST API responses for clients that accept gzip, and decompresses gzip-encoded request bodies. Compression reduces the bandwidth that large schemas and search results consume.</p>
+</div>
+<div class="paragraph">
+<p><strong>Response compression</strong></p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry compresses a REST API response only when all of the following conditions are true:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The request includes an <code>Accept-Encoding</code> header that accepts gzip. The header accepts gzip when it lists <code>gzip</code> with a quality value greater than <code>0</code>. If the header does not list <code>gzip</code>, the wildcard <code>*</code> with a quality value greater than <code>0</code> also accepts it. The check is case-insensitive.</p>
+</li>
+<li>
+<p>The response does not already carry a <code>Content-Encoding</code> header.</p>
+</li>
+<li>
+<p>The media type of the response is in the <code>quarkus.http.compress-media-types</code> list. The list covers text-based content such as JSON, XML, YAML, GraphQL, and Protobuf schema definitions, but not opaque binary content such as <code>application/zip</code> or <code>application/octet-stream</code>.</p>
+</li>
+<li>
+<p>The dynamic <code>apicurio.rest.compression.enabled</code> property is <code>true</code>, which is the default.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry does not apply a minimum size threshold. It compresses every response that meets the preceding conditions, including small ones.</p>
+</div>
+<div class="paragraph">
+<p>When Apicurio Registry compresses a response, it sets the <code>Content-Encoding: gzip</code> header, removes the <code>Content-Length</code> header that described the uncompressed body, and adds <code>Vary: Accept-Encoding</code> so that caches and content delivery networks store the compressed and uncompressed variants separately.</p>
+</div>
+<div class="paragraph">
+<p><strong>Request decompression</strong></p>
+</div>
+<div class="paragraph">
+<p>The Quarkus HTTP layer decompresses request bodies that carry the <code>Content-Encoding: gzip</code> header before Apicurio Registry processes them. Request decompression is always on. The <code>apicurio.rest.compression.enabled</code> property does not affect it. The <code>quarkus.http.limits.max-body-size</code> limit of 50 MB applies to the decompressed payload, so Apicurio Registry rejects a small gzip payload that expands beyond the limit with an HTTP <code>400</code> or <code>413</code> status code.</p>
+</div>
+<div class="paragraph">
+<p>The TypeScript SDK and the Go SDK gzip-compress request bodies by default. Web browsers send the <code>Accept-Encoding</code> header automatically, and command-line tools such as <code>curl</code> send it when you use the <code>--compressed</code> option.</p>
+</div>
+<div class="paragraph">
+<p><strong>Apicurio Registry property and Quarkus HTTP settings</strong></p>
+</div>
+<div class="paragraph">
+<p>Two configuration layers control compression:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Apicurio Registry defines the <code>apicurio.rest.compression.enabled</code> property. The property is dynamic, so you can change it at runtime without a restart by using the admin configuration REST API, the CLI, or the <strong>Settings</strong> tab of the web console. It turns response compression on or off and does not affect request decompression.</p>
+</li>
+<li>
+<p>The <code>quarkus.http.enable-compression</code>, <code>quarkus.http.enable-decompression</code>, and <code>quarkus.http.compress-media-types</code> properties are Quarkus HTTP settings. Quarkus fixes them at build time, so you cannot change the values in the Apicurio Registry image by setting environment variables on a running instance. The Apicurio Registry build sets <code>quarkus.http.enable-compression</code> to <code>false</code> and <code>quarkus.http.enable-decompression</code> to <code>true</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry serves its REST API through RESTEasy Classic, which writes responses outside the Quarkus HTTP route chain that <code>quarkus.http.enable-compression</code> acts on. For this reason, a writer interceptor in Apicurio Registry performs the response compression, and it reads the <code>quarkus.http.compress-media-types</code> list to decide which media types to compress.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#registry-http-compression-properties_registry">HTTP compression configuration properties</a></p>
+</li>
+<li>
+<p><a href="#disabling-http-response-compression_registry">Disabling HTTP response compression at runtime</a></p>
+</li>
+<li>
+<p><a href="#verifying-http-compression_registry">Verifying HTTP compression with curl</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-http-compression-properties_registry"><a class="anchor" href="#registry-http-compression-properties_registry"></a>HTTP compression configuration properties</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The following tables list the Apicurio Registry and Quarkus properties that control HTTP compression, the media types that Apicurio Registry compresses, the HTTP headers involved, and how Apicurio Registry interprets common <code>Accept-Encoding</code> values.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 6. Apicurio Registry REST compression property</caption>
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 21.4285%;">
+<col style="width: 14.2857%;">
+<col style="width: 35.7144%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Environment variable</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.rest.compression.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>APICURIO_REST_COMPRESSION_ENABLED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enables gzip compression of REST API responses. This property is dynamic. You can change it at runtime by using the admin configuration REST API, the CLI, or the web console. Available since 3.3.2.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>To set the default for a deployment, set the <code>APICURIO_REST_COMPRESSION_ENABLED</code> environment variable to <code>false</code> on the Apicurio Registry container, for example in the <code>env</code> block of the custom resource that the Apicurio Registry Operator manages. A value that you set at runtime takes precedence over the environment variable.</p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry exposes a dynamic property for runtime changes only when the matching <code>.dynamic.allow</code> property is <code>true</code>. For this property, <code>apicurio.rest.compression.enabled.dynamic.allow</code> defaults to the value of <code>apicurio.config.dynamic.allow-all</code>, which is <code>true</code>. Replicas that did not make a runtime change pick it up within the configuration refresh interval, which is one minute by default.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 7. Quarkus HTTP compression properties</caption>
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 21.4285%;">
+<col style="width: 14.2857%;">
+<col style="width: 35.7144%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Environment variable</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>quarkus.http.enable-compression</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUARKUS_HTTP_ENABLE_COMPRESSION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enables response compression in the Quarkus HTTP layer. Fixed at build time. The Apicurio Registry writer interceptor, not this setting, compresses REST API responses.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>quarkus.http.enable-decompression</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUARKUS_HTTP_ENABLE_DECOMPRESSION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Decompresses request bodies that carry a <code>Content-Encoding: gzip</code> header. Fixed at build time.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>quarkus.http.compress-media-types</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUARKUS_HTTP_COMPRESS_MEDIA_TYPES</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See the following list</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comma-separated list of response media types that are eligible for compression. Fixed at build time. Setting this property replaces the Quarkus default list rather than extending it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>quarkus.http.limits.max-body-size</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>QUARKUS_HTTP_LIMITS_MAX_BODY_SIZE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>52428800</code> (50 MB)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum request body size. For gzip-encoded requests, the limit applies to the decompressed payload.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Apicurio Registry compresses REST API responses with the following media types:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>text/html</code>, <code>text/plain</code>, <code>text/xml</code>, <code>text/css</code>, <code>text/javascript</code>, and <code>text/x-prompt-template</code></p>
+</li>
+<li>
+<p><code>application/javascript</code>, <code>application/json</code>, <code>application/graphql+json</code>, <code>application/graphql</code>, <code>application/xhtml+xml</code>, <code>application/xml</code>, and <code>application/x-yaml</code></p>
+</li>
+<li>
+<p><code>application/x-protobuf</code> and <code>application/x-thrift</code></p>
+</li>
+<li>
+<p><code>application/vnd.schemaregistry.v1+json</code> and <code>application/vnd.schemaregistry+json</code>, which the Confluent-compatible API can return</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Binary media types, such as the <code>application/zip</code> that the admin export endpoint returns and <code>application/octet-stream</code>, are not in the list, so Apicurio Registry never compresses them.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 8. HTTP headers that compression uses</caption>
+<colgroup>
+<col style="width: 27.2727%;">
+<col style="width: 18.1818%;">
+<col style="width: 54.5455%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Header</th>
+<th class="tableblock halign-left valign-top">Direction</th>
+<th class="tableblock halign-left valign-top">Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Accept-Encoding</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tells Apicurio Registry which content codings the client accepts. Apicurio Registry compresses the response only when this header accepts gzip.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Content-Encoding</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set <code>Content-Encoding: gzip</code> to send a gzip-compressed request body. Apicurio Registry decompresses the body before it processes the request.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Content-Encoding</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Apicurio Registry sets <code>Content-Encoding: gzip</code> on every compressed response. A response without this header is uncompressed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Vary</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Apicurio Registry adds <code>Vary: Accept-Encoding</code> to every compressed response so that caches store the compressed and uncompressed variants separately.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Content-Length</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Apicurio Registry removes the <code>Content-Length</code> header of the uncompressed body from a compressed response.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 9. Accept-Encoding values and the resulting response</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><code>Accept-Encoding</code> value</th>
+<th class="tableblock halign-left valign-top">Compressed</th>
+<th class="tableblock halign-left valign-top">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gzip</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Explicit gzip acceptance.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gzip, deflate</code> or <code>deflate, gzip;q=0.8</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gzip is listed with a quality value greater than <code>0</code>. The order and the other codings do not matter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GZIP</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Token matching is case-insensitive.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>*</code> or <code>br, *</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The wildcard accepts any coding that the header does not list explicitly, including gzip.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gzip;q=0</code> or <code>gzip;q=0, *;q=0.5</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An explicit <code>gzip;q=0</code> refuses gzip and takes precedence over the wildcard.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>*;q=0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The wildcard refuses every coding that the header does not list explicitly.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>deflate</code>, <code>br</code>, or <code>identity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gzip is not listed and there is no wildcard.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Header absent</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Apicurio Registry never compresses a response when the client does not send <code>Accept-Encoding</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#registry-http-compression_registry">HTTP compression in Apicurio Registry</a></p>
+</li>
+<li>
+<p><a href="assembly-config-reference.html">Apicurio Registry configuration reference</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="disabling-http-response-compression_registry"><a class="anchor" href="#disabling-http-response-compression_registry"></a>Disabling HTTP response compression at runtime</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can turn gzip compression of REST API responses off and on without restarting Apicurio Registry by changing the dynamic <code>apicurio.rest.compression.enabled</code> property. Disable it when a proxy in front of Apicurio Registry already compresses responses, or when you need to inspect uncompressed responses.</p>
+</div>
+<div class="paragraph">
+<p>Request decompression stays active regardless of this setting.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have administrator access to the Apicurio Registry instance.</p>
+</li>
+<li>
+<p>The Apicurio Registry version is 3.3.2 or later.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Check the current value of the property:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl http://localhost:8080/apis/registry/v3/admin/config/properties/apicurio.rest.compression.enabled</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The response is a JSON object with <code>name</code>, <code>value</code>, <code>type</code>, <code>label</code>, and <code>description</code> fields. The default <code>value</code> is <code>"true"</code>.</p>
+</div>
+</li>
+<li>
+<p>Set the property to <code>false</code> by using the admin configuration REST API:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl -X PUT -H "Content-Type: application/json" \
+  -d '{"value": "false"}' \
+  http://localhost:8080/apis/registry/v3/admin/config/properties/apicurio.rest.compression.enabled</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Alternatively, use the CLI:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ acr server-config set apicurio.rest.compression.enabled false</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To use the Apicurio Registry web console instead, click the <strong>Settings</strong> tab, and in the <strong>Additional properties</strong> section, set the <strong>Compression</strong> switch to <strong>Off</strong>.</p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry stores the value in its storage, so the setting persists across restarts. Other replicas apply the change within the configuration refresh interval, which is one minute by default.</p>
+</div>
+</li>
+<li>
+<p>To restore the default, reset the property:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ acr server-config reset apicurio.rest.compression.enabled</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The equivalent REST API call is <code>DELETE /apis/registry/v3/admin/config/properties/apicurio.rest.compression.enabled</code>.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>A request that includes the <code>Accept-Encoding: gzip</code> header returns a response without a <code>Content-Encoding</code> header while the property is <code>false</code>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#verifying-http-compression_registry">Verifying HTTP compression with curl</a></p>
+</li>
+<li>
+<p><a href="assembly-managing-registry-artifacts-ui.html">Managing Apicurio Registry content using the web console</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="verifying-http-compression_registry"><a class="anchor" href="#verifying-http-compression_registry"></a>Verifying HTTP compression with curl</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can confirm that Apicurio Registry compresses responses and decompresses request bodies by inspecting the HTTP headers that <code>curl</code> sends and receives. Run these checks after you deploy Apicurio Registry behind a new proxy or ingress controller, or when a client reports garbled or oversized responses.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>The Apicurio Registry version is 3.3.2 or later, and the instance is reachable, for example at <code>http://localhost:8080</code>.</p>
+</li>
+<li>
+<p>The <code>curl</code> and <code>gzip</code> commands are installed.</p>
+</li>
+<li>
+<p>You have write access to a group in Apicurio Registry to test request decompression.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Request a JSON resource with the <code>Accept-Encoding: gzip</code> header and print only the response headers:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl -sS -o /dev/null -D - -H "Accept-Encoding: gzip" \
+  http://localhost:8080/apis/registry/v3/system/info</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A compressed response includes the following headers:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-http hljs" data-lang="http">Content-Encoding: gzip
+Vary: Accept-Encoding</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Repeat the request without the <code>Accept-Encoding</code> header and confirm that the response has no <code>Content-Encoding</code> header:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl -sS -o /dev/null -D - http://localhost:8080/apis/registry/v3/system/info</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>To read a compressed response body on the command line, add the <code>--compressed</code> option, which sends <code>Accept-Encoding</code> and decodes the body:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl -sS --compressed http://localhost:8080/apis/registry/v3/system/info</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Create a gzip-compressed request body that creates an artifact:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ cat &gt; create-artifact.json &lt;&lt;'EOF'
+{
+  "artifactId": "compression-test",
+  "artifactType": "JSON",
+  "firstVersion": {
+    "content": {
+      "content": "{\"type\": \"object\"}",
+      "contentType": "application/json"
+    }
+  }
+}
+EOF
+$ gzip create-artifact.json</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Send the compressed body with the <code>Content-Encoding: gzip</code> header:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl -sS -X POST -H "Content-Type: application/json" \
+  -H "Content-Encoding: gzip" \
+  --data-binary @create-artifact.json.gz \
+  http://localhost:8080/apis/registry/v3/groups/default/artifacts</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry decompresses the body and returns an HTTP <code>200</code> response that describes the new artifact.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>The first request returns <code>Content-Encoding: gzip</code> and <code>Vary: Accept-Encoding</code>, and the second request returns neither header.</p>
+</li>
+<li>
+<p>The <code>POST</code> request returns a JSON response whose <code>artifact.artifactId</code> value is <code>compression-test</code>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#registry-http-compression-troubleshooting_registry">HTTP compression troubleshooting</a></p>
+</li>
+<li>
+<p><a href="#disabling-http-response-compression_registry">Disabling HTTP response compression at runtime</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-http-compression-troubleshooting_registry"><a class="anchor" href="#registry-http-compression-troubleshooting_registry"></a>HTTP compression troubleshooting</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The following table lists common symptoms that clients and proxies produce when HTTP compression does not behave as expected, with the cause and the action to take.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 10. HTTP compression symptoms, causes, and actions</caption>
+<colgroup>
+<col style="width: 30.7692%;">
+<col style="width: 30.7692%;">
+<col style="width: 38.4616%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Symptom</th>
+<th class="tableblock halign-left valign-top">Cause</th>
+<th class="tableblock halign-left valign-top">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The client sends <code>Accept-Encoding: gzip</code>, but the response has no <code>Content-Encoding</code> header.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>One of the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>apicurio.rest.compression.enabled</code> property is <code>false</code>.</p>
+</li>
+<li>
+<p>The response media type is not in the <code>quarkus.http.compress-media-types</code> list, for example the <code>application/zip</code> that the admin export endpoint returns.</p>
+</li>
+<li>
+<p>The header refuses gzip, for example <code>gzip;q=0</code> or <code>*;q=0</code>.</p>
+</li>
+<li>
+<p>A proxy between the client and Apicurio Registry removed or rewrote the <code>Accept-Encoding</code> header, or decompressed the response before forwarding it.</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check the property value with <code>GET /apis/registry/v3/admin/config/properties/apicurio.rest.compression.enabled</code>. Send the same request directly to the Apicurio Registry service, bypassing the proxy, and compare the headers. Configure the proxy to forward <code>Accept-Encoding</code> unchanged.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>curl</code> prints binary characters instead of JSON.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The response is gzip-compressed, and <code>curl</code> does not decode it unless you ask it to.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add the <code>--compressed</code> option to <code>curl</code>, or pipe the output through <code>gunzip</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A client receives a response that is gzip-compressed twice, or a client library reports a decoding error.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A reverse proxy, ingress controller, or content delivery network in front of Apicurio Registry compresses responses that already carry <code>Content-Encoding: gzip</code>. Apicurio Registry itself never compresses a response that already has a <code>Content-Encoding</code> header.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configure the proxy to skip responses that already have a <code>Content-Encoding</code> header, or set <code>apicurio.rest.compression.enabled</code> to <code>false</code> and let the proxy compress.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A cache or content delivery network serves a compressed response to a client that did not accept gzip, or the reverse.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cache ignores the <code>Vary: Accept-Encoding</code> header that Apicurio Registry sets on compressed responses.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configure the cache to key stored responses on the <code>Accept-Encoding</code> header, or set <code>apicurio.rest.compression.enabled</code> to <code>false</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A gzip-compressed request body fails with an HTTP <code>400</code> status code, or Apicurio Registry closes the connection without sending a response.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>One of the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The client sets <code>Content-Encoding: gzip</code> but sends an uncompressed body.</p>
+</li>
+<li>
+<p>A proxy decompressed the body but forwarded the <code>Content-Encoding: gzip</code> header, or removed the header but forwarded the compressed bytes.</p>
+</li>
+<li>
+<p>A version of Apicurio Registry earlier than 3.3.2 received the request. Earlier versions do not decompress request bodies.</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Confirm that the <code>Content-Encoding</code> header matches the body encoding at the point where the request reaches Apicurio Registry. For versions of Apicurio Registry earlier than 3.3.2, disable request compression in the client. For example, the TypeScript SDK accepts <code>useDefaultMiddlewares = false</code> as the fourth argument of <code>RegistryClientFactory.createRegistryClient()</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A gzip-compressed request body fails with an HTTP <code>400</code> or <code>413</code> status code although the compressed payload is small.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The decompressed payload exceeds the <code>quarkus.http.limits.max-body-size</code> limit of 50 MB. Apicurio Registry applies the limit to the decompressed size to prevent decompression-bomb attacks.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reduce the size of the request body.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Setting <code>QUARKUS_HTTP_ENABLE_COMPRESSION</code>, <code>QUARKUS_HTTP_ENABLE_DECOMPRESSION</code>, or <code>QUARKUS_HTTP_COMPRESS_MEDIA_TYPES</code> on a running instance has no effect.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quarkus fixes these properties at build time, so the values in the Apicurio Registry image cannot change at runtime.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use the dynamic <code>apicurio.rest.compression.enabled</code> property to control response compression at runtime.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#verifying-http-compression_registry">Verifying HTTP compression with curl</a></p>
+</li>
+<li>
+<p><a href="#registry-http-compression-properties_registry">HTTP compression configuration properties</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-rest-metrics-distribution_registry"><a class="anchor" href="#registry-rest-metrics-distribution_registry"></a>REST request metrics distribution configuration</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can control how Apicurio Registry publishes distribution statistics for its REST request timer metrics. Change the distribution type when your monitoring system computes percentiles poorly from histogram buckets, for example, Datadog.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 11. REST metrics distribution properties</caption>
+<colgroup>
+<col style="width: 36.3636%;">
+<col style="width: 27.2727%;">
+<col style="width: 36.3637%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.metrics.rest.distribution.type</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>histogram</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Distribution type for REST request timers. The <code>histogram</code> type publishes bucket histograms with service level objective boundaries, and the <code>summary</code> type publishes pre-computed percentiles only. An invalid value prevents the application from starting.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.metrics.rest.distribution.percentiles</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0.5,0.95,0.99,0.9995</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Percentiles to pre-compute. Each value must be between 0.0 and 1.0.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.metrics.rest.distribution.slo</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0.1,0.25,0.5,1.0,2.0,5.0,10.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service level objective boundaries in seconds for the histogram buckets. Only used when the distribution type is <code>histogram</code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-storage-content-cache_registry"><a class="anchor" href="#registry-storage-content-cache_registry"></a>Storage content cache</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Apicurio Registry keeps an in-memory, byte-weighted cache of immutable artifact content in front of the storage layer. The cache reduces storage round trips for reads that look up content by content ID or content hash, such as the Confluent-compatible schema lookup by ID that Kafka clients use.</p>
+</div>
+<div class="paragraph">
+<p>The cache is enabled by default and applies to every storage variant because Apicurio Registry adds it as a storage decorator. The storage content cache is separate from HTTP caching, which sets response headers so that a reverse proxy or CDN can cache REST responses outside Apicurio Registry. The content cache works inside the Apicurio Registry process and also serves requests that HTTP caching does not cover, such as Confluent-compatible requests, which Apicurio Registry returns without cache headers.</p>
+</div>
+<div class="paragraph">
+<p><strong>Cached reads</strong></p>
+</div>
+<div class="paragraph">
+<p>A cache entry holds the content bytes, the artifact type, and the parsed references for one piece of content. Apicurio Registry caches only reads whose result depends solely on an immutable content identifier:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Content by content ID, for example, <code>GET /apis/registry/v3/ids/contentIds/{contentId}</code> and its <code>/references</code> variant.</p>
+</li>
+<li>
+<p>Content by SHA-256 content hash, for example, <code>GET /apis/registry/v3/ids/contentHashes/{contentHash}</code> and its <code>/references</code> variant.</p>
+</li>
+<li>
+<p>Content and artifact type by content ID, which serves the Confluent-compatible <code>GET /apis/ccompat/v7/schemas/ids/{id}</code> and <code>GET /apis/ccompat/v7/schemas/ids/{id}/schema</code> requests when legacy ID mode is disabled, which is the default.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry does not cache reads that resolve content through a group, artifact, and version coordinate, or through a global ID, because that mapping can change over time.</p>
+</div>
+<div class="paragraph">
+<p>Content bytes never change for a given content ID or content hash, so the content-by-ID and content-by-hash entries have no expiry. Apicurio Registry evicts them only when a cache exceeds its size limit. The content-and-type entry also depends on whether an artifact version still references the content, so it has a bounded staleness window.</p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry coalesces concurrent misses for the same key into a single storage call. It never caches failed lookups, so a request for content that does not exist always reaches storage.</p>
+</div>
+<div class="paragraph">
+<p><strong>Bounded staleness window</strong></p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry returns <code>404 Not Found</code> for a content-and-type lookup when the content is orphaned, that is, when no artifact version references it. Orphan status can change after Apicurio Registry caches the entry, most commonly when you delete the last version that references the content. To keep the hot path fast, Apicurio Registry accepts a short window during which a cached content-and-type entry can be stale:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Each content-and-type entry expires <code>apicurio.storage.content-cache.hot-path.ttl-seconds</code> after Apicurio Registry writes it. The default is 30 seconds.</p>
+</li>
+<li>
+<p>When you delete a single artifact version, Apicurio Registry resolves the content ID of that version before the delete and invalidates the matching content-and-type entry after the delete. If the lookup fails, the delete still completes and the entry expires through the TTL instead.</p>
+</li>
+<li>
+<p>Other operations that can orphan content, such as deleting a whole artifact or group, importing data, or restoring a snapshot, do not invalidate entries. The TTL bounds the staleness for these cases.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>As a result, a Confluent-compatible schema lookup by ID can still succeed for up to the TTL after a bulk operation removes the last referencing version. Set the TTL to <code>0</code> to disable the content-and-type cache and remove the window at the cost of a storage query on every lookup.</p>
+</div>
+<div class="paragraph">
+<p>The scheduled orphaned content cleanup job, configured by <code>apicurio.storage.orphan-cleanup.every</code>, later removes orphaned content rows from storage. Content-by-ID and content-by-hash entries never expire, so a cached copy of removed content remains readable by content ID or content hash until Apicurio Registry evicts it or restarts.</p>
+</div>
+<div class="paragraph">
+<p><strong>Memory sizing</strong></p>
+</div>
+<div class="paragraph">
+<p><code>apicurio.storage.content-cache.max-size</code> sets the maximum weight, in bytes, of each of the three caches separately, not of all caches together. The default is 64 MiB (<code>67108864</code> bytes) for each cache, so the caches can hold up to about 192 MiB of content in total. The same content can be present in more than one cache, for example, when clients request it by content ID and by content hash.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The configuration reference describes this property as a maximum total weight. The limit applies to each cache separately, so the total memory bound is the configured value multiplied by the number of caches.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry weighs each entry as the size of the content bytes plus 64 bytes of overhead and 128 bytes for each reference. The weight estimates the payload, not the JVM objects that hold it. When you plan the JVM heap and the container memory limit, count up to three times the configured <code>max-size</code> toward the memory that Apicurio Registry uses under sustained load, in addition to the baseline memory that your capacity planning requires.</p>
+</div>
+<div class="paragraph">
+<p>To size the cache for your workload, compare the total size of the schemas that clients read most often with the per-cache limit. Use the cache metrics to confirm the result after a change.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#configuring-storage-content-cache_registry">Configuring the storage content cache</a></p>
+</li>
+<li>
+<p><a href="#storage-content-cache-reference_registry">Storage content cache properties and metrics</a></p>
+</li>
+<li>
+<p><a href="assembly-registry-sizing-guide.html" class="page">Apicurio Registry capacity planning and sizing guide</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-storage-content-cache_registry"><a class="anchor" href="#configuring-storage-content-cache_registry"></a>Configuring the storage content cache</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can disable the storage content cache, change its size limit, or tune the staleness window for the content-and-type entry. Apicurio Registry reads these settings at startup, so you apply them by restarting Apicurio Registry with updated configuration properties or environment variables.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>Apicurio Registry is installed and you can change its configuration properties or environment variables.</p>
+</li>
+<li>
+<p>You can reach the Apicurio Registry management port, <code>9000</code> by default, to read metrics.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Decide whether to keep the cache enabled. To disable it entirely, set <code>apicurio.storage.content-cache.enabled</code> to <code>false</code>. The default value is <code>true</code>.</p>
+</li>
+<li>
+<p>Set the per-cache size limit in bytes with <code>apicurio.storage.content-cache.max-size</code>. The default value is <code>67108864</code> (64 MiB). For example, set <code>134217728</code> to allow 128 MiB in each of the three caches.</p>
+</li>
+<li>
+<p>Set the staleness window for the content-and-type entry with <code>apicurio.storage.content-cache.hot-path.ttl-seconds</code>. The default value is <code>30</code>. Set <code>0</code> to disable that cache and query storage on every Confluent-compatible schema lookup by ID.</p>
+</li>
+<li>
+<p>Apply the settings and restart Apicurio Registry. Use configuration properties or the equivalent environment variables:</p>
+<div class="listingblock">
+<div class="title">Example: Configuration properties</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">apicurio.storage.content-cache.enabled=true
+apicurio.storage.content-cache.max-size=134217728
+apicurio.storage.content-cache.hot-path.ttl-seconds=10</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Example: Environment variables in a container deployment</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">environment:
+  APICURIO_STORAGE_CONTENT_CACHE_ENABLED: "true"
+  APICURIO_STORAGE_CONTENT_CACHE_MAX_SIZE: "134217728"
+  APICURIO_STORAGE_CONTENT_CACHE_HOT_PATH_TTL_SECONDS: "10"</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<div class="title">Verification</div>
+<p>These steps assume the default setting <code>apicurio.ccompat.legacy-id-mode.enabled=false</code>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Request the same content twice by content ID. Replace <code>1</code> with a content ID that exists in your registry:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl -s http://localhost:8080/apis/registry/v3/ids/contentIds/1 &gt; /dev/null
+$ curl -s http://localhost:8080/apis/registry/v3/ids/contentIds/1 &gt; /dev/null</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Read the cache metrics from the management port and filter for the content caches:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl -s http://localhost:9000/metrics | grep 'cache="content'</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Confirm the behavior that matches your configuration:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>When the cache is enabled, <code>cache_gets_total{cache="contentById",result="hit"}</code> increases on the second request and <code>cache_size{cache="contentById"}</code> is at least <code>1</code>.</p>
+</li>
+<li>
+<p>When the cache is disabled, the output contains no series with a <code>cache="contentById"</code>, <code>cache="contentByHash"</code>, or <code>cache="contentAndTypeById"</code> tag.</p>
+</li>
+<li>
+<p>When the TTL is <code>0</code>, the <code>cache="contentAndTypeById"</code> series are absent while the other two caches still report metrics.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#registry-storage-content-cache_registry">Storage content cache</a></p>
+</li>
+<li>
+<p><a href="#storage-content-cache-reference_registry">Storage content cache properties and metrics</a></p>
+</li>
+<li>
+<p><a href="assembly-config-reference.html">Apicurio Registry configuration reference</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="storage-content-cache-reference_registry"><a class="anchor" href="#storage-content-cache-reference_registry"></a>Storage content cache properties and metrics</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The storage content cache has three configuration properties, three named caches, and five Micrometer meters for each cache, exposed at <code>/metrics</code> on the management port. When <code>apicurio.storage.content-cache.hot-path.ttl-seconds</code> is <code>0</code>, Apicurio Registry does not create the <code>contentAndTypeById</code> cache and does not register its meters. The properties are available since Apicurio Registry 3.3.3.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 12. Storage content cache configuration properties</caption>
+<colgroup>
+<col style="width: 26.6666%;">
+<col style="width: 26.6666%;">
+<col style="width: 13.3333%;">
+<col style="width: 33.3335%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Environment variable</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.storage.content-cache.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>APICURIO_STORAGE_CONTENT_CACHE_ENABLED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enables the storage content cache. When <code>false</code>, Apicurio Registry does not create the caches and every content read goes to storage.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.storage.content-cache.max-size</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>APICURIO_STORAGE_CONTENT_CACHE_MAX_SIZE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>67108864</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum weight, in bytes, of each of the three caches. The limit applies to each cache separately, so the caches can hold up to three times this value in total.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.storage.content-cache.hot-path.ttl-seconds</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>APICURIO_STORAGE_CONTENT_CACHE_HOT_PATH_TTL_SECONDS</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>30</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of seconds after which a content-and-type entry expires. Set <code>0</code> to disable the content-and-type cache. The other two caches are not affected.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 13. Caches and the reads that they serve</caption>
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 26.6666%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Cache name (<code>cache</code> tag)</th>
+<th class="tableblock halign-left valign-top">Key</th>
+<th class="tableblock halign-left valign-top">Expiry</th>
+<th class="tableblock halign-left valign-top">Serves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>contentById</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Content ID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None. Apicurio Registry evicts entries only when the cache exceeds its size limit.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Content and stored reference metadata by content ID, including the REST API <code>/ids/contentIds/{contentId}</code> requests.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>contentByHash</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SHA-256 content hash</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None. Apicurio Registry evicts entries only when the cache exceeds its size limit.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Content and references by content hash, including the REST API <code>/ids/contentHashes/{contentHash}</code> requests.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>contentAndTypeById</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Content ID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hot-path.ttl-seconds</code> after Apicurio Registry writes the entry, plus invalidation when you delete a single artifact version.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Confluent-compatible <code>GET /schemas/ids/{id}</code> and <code>GET /schemas/ids/{id}/schema</code> requests when <code>apicurio.ccompat.legacy-id-mode.enabled</code> is <code>false</code>, which is the default.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 14. Storage content cache metrics</caption>
+<colgroup>
+<col style="width: 21.4285%;">
+<col style="width: 21.4285%;">
+<col style="width: 21.4285%;">
+<col style="width: 35.7145%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Micrometer meter</th>
+<th class="tableblock halign-left valign-top">Prometheus name</th>
+<th class="tableblock halign-left valign-top">Tags</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache.size</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache_size</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Approximate number of entries currently in the cache.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache.gets</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache_gets_total</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache</code>, <code>result</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of lookups that returned a cached value (<code>result="hit"</code>) or loaded a new value from storage (<code>result="miss"</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache.puts</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache_puts_total</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of loads from storage, including lookups that failed because the content does not exist. A failed load does not add an entry.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache.evictions</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache_evictions_total</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of entries removed by size-based eviction or expiry. The count excludes invalidations after a version delete.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache.eviction.weight</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache_eviction_weight_total</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cache</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Total weight, in bytes, of the evicted entries. The count excludes invalidations after a version delete.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Reading the metrics</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The hit ratio for a cache is <code>hit / (hit + miss)</code> from <code>cache_gets_total</code>. A high ratio means that most reads avoid a storage round trip.</p>
+</li>
+<li>
+<p>For <code>contentById</code> and <code>contentByHash</code>, steadily increasing evictions and misses can indicate that the working set exceeds the per-cache limit. Consider increasing <code>apicurio.storage.content-cache.max-size</code> if memory allows.</p>
+</li>
+<li>
+<p>For <code>contentAndTypeById</code>, TTL expirations also count as evictions and cause misses on subsequent requests. Confirm that the size limit causes the evictions before increasing <code>max-size</code>; more capacity does not prevent TTL expiry.</p>
+</li>
+<li>
+<p>When the hit ratio stays high with few evictions, a smaller limit reclaims memory without affecting throughput.</p>
+</li>
+<li>
+<p>When the cache is disabled, or when the TTL is <code>0</code> for the <code>contentAndTypeById</code> cache, Apicurio Registry does not register the corresponding series.</p>
+</li>
+</ul>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#registry-storage-content-cache_registry">Storage content cache</a></p>
+</li>
+<li>
+<p><a href="#configuring-storage-content-cache_registry">Configuring the storage content cache</a></p>
+</li>
+<li>
+<p><a href="assembly-config-reference.html">Apicurio Registry configuration reference</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-liveness-readiness-probes_registry"><a class="anchor" href="#configuring-liveness-readiness-probes_registry"></a>Configuring Apicurio Registry health checks on OpenShift</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Health check endpoints are served on the management interface (port 9000 by default), separate from the main application port (8080). Configure liveness and readiness probes to target port 9000.</p>
+</div>
+<div class="paragraph">
+<p>You can configure optional environment variables for liveness and readiness probes to monitor the health of the Apicurio Registry server on OpenShift:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Liveness probes</em> test if the application can make progress. If the application cannot make progress, OpenShift automatically restarts the failing Pod.</p>
+</li>
+<li>
+<p><em>Readiness probes</em> test if the application is ready to process requests. If the application is not ready, it can become overwhelmed by requests, and OpenShift stops sending requests for the time that the probe fails. If other Pods are OK, they continue to receive requests.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+The default values of the liveness and readiness environment variables are designed for most cases. Change these values only if required by your environment. Any changes to the defaults depend on your hardware, network, and amount of data stored. Keep these values as low as possible to avoid unnecessary processing overhead.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You must have an OpenShift cluster with cluster administrator access.</p>
+</li>
+<li>
+<p>You must have already installed Apicurio Registry on OpenShift.</p>
+</li>
+<li>
+<p>You must have already installed and configured your chosen Apicurio Registry storage in either Strimzi or PostgreSQL.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the OpenShift Container Platform web console, log in using an account with cluster administrator privileges.</p>
+</li>
+<li>
+<p>Click <strong>Installed Operators</strong> &gt; <strong>Apicurio Registry</strong>.</p>
+</li>
+<li>
+<p>On the <strong>ApicurioRegistry</strong> tab, click the Operator custom resource for your deployment, for example, <strong>example-apicurioregistry</strong>.</p>
+</li>
+<li>
+<p>In the main overview page, find the <strong>Deployment Name</strong> section and the corresponding <code>DeploymentConfig</code> name for your Apicurio Registry deployment, for example, <strong>example-apicurioregistry</strong>.</p>
+</li>
+<li>
+<p>In the left navigation menu, click <strong>Workloads</strong> &gt; <strong>Deployment Configs</strong>, and select your <code>DeploymentConfig</code> name.</p>
+</li>
+<li>
+<p>Click the <strong>Environment</strong> tab, and enter your environment variables in the <strong>Single values env</strong> section, for example:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>NAME</strong>: <code>LIVENESS_STATUS_RESET</code></p>
+</li>
+<li>
+<p><strong>VALUE</strong>: <code>350</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Save</strong> at the bottom.</p>
+<div class="paragraph">
+<p>Alternatively, you can complete these steps by using the OpenShift <code>oc</code> command. For more details, see the <a href="https://docs.openshift.com/container-platform/4.14/cli_reference/openshift_cli/getting-started-cli.html">OpenShift CLI documentation</a>.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#registry-liveness-env-vars_registry">Environment variables for Apicurio Registry health checks</a></p>
+</li>
+<li>
+<p><a href="https://docs.openshift.com/container-platform/4.14/applications/application-health.html">OpenShift documentation on monitoring application health</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="registry-liveness-env-vars_registry"><a class="anchor" href="#registry-liveness-env-vars_registry"></a>Environment variables for Apicurio Registry health checks</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can use the following environment variables to configure Apicurio Registry health checks on OpenShift. These variables control liveness and readiness probes that monitor the health of the Apicurio Registry server.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+The following environment variables are provided for reference only. The default values are designed for most cases. Change these values only if required by your environment. Any changes to the defaults depend on your hardware, network, and amount of data stored. Keep these values as low as possible to avoid unnecessary processing overhead.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 15. Environment variables for Apicurio Registry liveness probes</caption>
+<colgroup>
+<col style="width: 29.4117%;">
+<col style="width: 29.4117%;">
+<col style="width: 11.7647%;">
+<col style="width: 29.4119%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LIVENESS_ERROR_THRESHOLD</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of liveness issues or errors that can occur before the liveness probe fails.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LIVENESS_COUNTER_RESET</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Period in which the threshold number of errors must occur. For example, if this value is 60 and the threshold is 1, the check fails after two errors occur in 1 minute.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Seconds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>60</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LIVENESS_STATUS_RESET</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of seconds that must elapse without any more errors for the liveness probe to reset to OK status.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Seconds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>300</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LIVENESS_ERRORS_IGNORED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comma-separated list of ignored liveness exceptions.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>io.grpc.StatusRuntimeException,org.apache.kafka.streams.errors.InvalidStateStoreException</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Because OpenShift automatically restarts a Pod that fails a liveness check, the liveness settings, unlike readiness settings, do not directly affect behavior of Apicurio Registry on OpenShift.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch table-expandable">
+<caption class="title">Table 16. Environment variables for Apicurio Registry readiness probes</caption>
+<colgroup>
+<col style="width: 30.7692%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>READINESS_ERROR_THRESHOLD</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of readiness issues or errors that can occur before the readiness probe fails.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>READINESS_COUNTER_RESET</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Period in which the threshold number of errors must occur. For example, if this value is 60 and the threshold is 1, the check fails after two errors occur in 1 minute.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Seconds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>60</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>READINESS_STATUS_RESET</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of seconds that must elapse without any more errors for the readiness probe to reset to OK status. This value determines how long the Pod remains not ready before it returns to normal operation.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Seconds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>300</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>READINESS_TIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Readiness tracks the timeout of two operations:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>How long it takes for storage requests to complete</p>
+</li>
+<li>
+<p>How long it takes for HTTP REST API requests to return a response</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If either operation exceeds the configured timeout, Apicurio Registry reports a readiness issue or error. This value controls the timeouts for both operations.</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Seconds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="#configuring-liveness-readiness-probes_registry">Configuring Apicurio Registry health checks on OpenShift</a></p>
+</li>
+<li>
+<p><a href="https://docs.openshift.com/container-platform/4.14/applications/application-health.html">OpenShift documentation on monitoring application health</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © 2024 Red Hat, Inc. All rights reserved.</p>
+</footer>
+<script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/vendor/lunr.js"></script>
+<script src="../../../assets/js/vendor/search.js" id="search-script" data-base-path="../../.." data-page-path="/apicurio-registry/3.5.x/getting-started/assembly-configuring-the-registry.html"></script>
+<script async src="../../../assets/../search-index.js"></script>
+<script async src="../../../assets/js/vendor/highlight.js"></script>
+  </body>
+</html>

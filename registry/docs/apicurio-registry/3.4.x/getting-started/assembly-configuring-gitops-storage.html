@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Configuring Apicurio Registry with GitOps storage :: Apicurio Registry</title>
-    <link rel="canonical" href="https://www.apicur.io/registry/docs/apicurio-registry/3.3.x/getting-started/assembly-configuring-gitops-storage.html">
+    <link rel="canonical" href="https://www.apicur.io/registry/docs/apicurio-registry/3.4.x/getting-started/assembly-configuring-gitops-storage.html">
     <meta name="generator" content="Antora 2.3.4">
     <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Open+Sans" />
     <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -144,7 +144,7 @@
     <span class="nav-text">Migration</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="assembly-migrating-registry-v2-v3.html">Migrating from Apicurio Registry 2.6.3 to Apicurio Registry 3.x</a>
+    <a class="nav-link" href="assembly-migrating-registry-v2-v3.html">Migrating from Apicurio Registry 2.6.13.Final to Apicurio Registry 3.x</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="guide-exporting-gitops-format.html">Exporting Apicurio Registry data in GitOps format</a>
@@ -330,10 +330,13 @@
     <li class="component is-current">
       <span class="title">Apicurio Registry</span>
       <ul class="versions">
-        <li class="version is-current">
+        <li class="version">
+          <a href="../../3.5.x/index.html">3.5.x</a>
+        </li>
+        <li class="version is-current is-latest">
           <a href="../index.html">3.4.x</a>
         </li>
-        <li class="version is-latest">
+        <li class="version">
           <a href="../../3.3.x/index.html">3.3.x</a>
         </li>
         <li class="version">
@@ -390,7 +393,7 @@
 <main class="article">
 <div class="toolbar" role="navigation">
 <button class="nav-toggle"></button>
-  <a href="../../3.3.x/index.html" class="home-link"></a>
+  <a href="../index.html" class="home-link"></a>
 <nav class="breadcrumbs" aria-label="breadcrumbs">
   <ul>
     <li><a href="../index.html">Apicurio Registry</a></li>
@@ -401,6 +404,7 @@
 <div class="page-versions">
   <button class="version-menu-toggle" title="Show other versions of page">3.4.x</button>
   <div class="version-menu">
+    <a class="version" href="../../3.5.x/getting-started/assembly-configuring-gitops-storage.html">3.5.x</a>
     <a class="version is-current" href="assembly-configuring-gitops-storage.html">3.4.x</a>
     <a class="version" href="../../3.3.x/getting-started/assembly-configuring-gitops-storage.html">3.3.x</a>
     <a class="version is-missing" href="../../3.2.x/index.html">3.2.x</a>
@@ -445,18 +449,6 @@
 <div class="sectionbody">
 <div class="paragraph _abstract">
 <p>GitOps storage is a read-only storage variant that loads registry data from a Git repository. You declare the desired state of the registry in files, and the registry serves that state, so all changes flow through your Git workflow with reviews, history, and rollbacks.</p>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-GitOps storage is an <strong>experimental</strong> feature. You must enable the experimental features gate (<code>APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true</code>) to use it.
-</td>
-</tr>
-</table>
 </div>
 <div class="paragraph">
 <p><strong>Architecture</strong></p>
@@ -555,11 +547,11 @@ GitOps storage is an <strong>experimental</strong> feature. You must enable the 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>group-v1</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">An artifact group. Fields: <code>registryIds</code> (list), <code>groupId</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>artifactsType</code>, <code>rules</code>, <code>createdOn</code>, and <code>modifiedOn</code>. Every group that an artifact references must be declared by a <code>group-v1</code> file; the registry does not create groups automatically.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An artifact group. Fields: <code>registryIds</code> (list), <code>groupId</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>artifactsType</code>, <code>rules</code>, <code>createdOn</code>, and <code>modifiedOn</code>. Non-default groups referenced by an artifact must be declared in a <code>group-v1</code> file; no group file is allowed for the default group (rules that apply to the default group must be configured as global rules in the registry configuration file).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>artifact-v1</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">An artifact with its versions declared inline. Fields: <code>registryIds</code>, <code>groupId</code>, <code>artifactId</code>, <code>artifactType</code> (optional), <code>name</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>createdOn</code>, <code>modifiedOn</code>, <code>rules</code>, <code>validatedUpTo</code>, and <code>versions</code>. Each version has <code>version</code>, <code>state</code>, and <code>content</code>, where <code>content</code> is a relative path to a schema file. A version can also have <code>name</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>globalId</code>, <code>createdOn</code>, <code>modifiedOn</code>, and <code>contentMetadata</code>, which is a relative path to a <code>content-v1</code> file.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An artifact with its versions declared inline. Fields: <code>registryIds</code>, <code>groupId</code> (optional; defaults to <code>default</code>), <code>artifactId</code>, <code>artifactType</code> (required when <code>versions</code> is omitted or empty), <code>name</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>createdOn</code>, <code>modifiedOn</code>, <code>rules</code>, <code>validatedUpTo</code>, and <code>versions</code> (optional). Each version has <code>version</code>, <code>state</code>, and <code>content</code>, where <code>content</code> is a relative path to a schema file. A version can also have <code>name</code>, <code>description</code>, <code>labels</code>, <code>owner</code>, <code>globalId</code>, <code>createdOn</code>, <code>modifiedOn</code>, and <code>contentMetadata</code>, which is a relative path to a <code>content-v1</code> file.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>content-v1</code></p></td>
@@ -571,7 +563,7 @@ GitOps storage is an <strong>experimental</strong> feature. You must enable the 
 <p>GitOps storage and KubernetesOps storage share one data format. The KubernetesOps field reference lists the type and description of each field except <code>createdOn</code>, <code>modifiedOn</code>, and <code>validatedUpTo</code>. The rules later in this section describe those three fields.</p>
 </div>
 <div class="paragraph">
-<p>The following example declares a registry configuration, a group, and an artifact. All three files are required: a load that references an undeclared group fails, and the registry does not become ready.</p>
+<p>The following example declares a registry configuration, a group, and an artifact. Non-default groups must be declared in a <code>group-v1</code> file: a load that references an undeclared non-default group fails, and the registry does not become ready.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -718,6 +710,72 @@ versions:
 </div>
 </div>
 <div class="sect1">
+<h2 id="gitops-pinning-deterministic-ids_registry"><a class="anchor" href="#gitops-pinning-deterministic-ids_registry"></a>Pinning deterministic content and global IDs</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>When a <code>content-v1</code> file omits <code>contentId</code>, or an <code>artifact-v1</code> version omits <code>globalId</code>, the registry generates one deterministically from the content or from the artifact&#8217;s coordinates, as long as <code>apicurio.polling-storage.deterministic-ids-enabled</code> (the default) is <code>true</code>. The same input always generates the same ID, so this is reproducible across registries and restarts. This is a convenience: it saves you from assigning and tracking IDs yourself for every version, which is why it&#8217;s the default.</p>
+</div>
+<div class="paragraph">
+<p>It matters once a client has actually used a generated ID. The default serializer configuration embeds <code>contentId</code>/<code>globalId</code> into every message it produces, so a message that exists with one of these IDs inside it has to keep resolving to the same content indefinitely. (Serializers that use the group/artifact/version coordinates instead, through the <code>GAV</code> ID handling strategy, don&#8217;t depend on the generated IDs at all, and aren&#8217;t affected by anything in this section.) The generator&#8217;s algorithm is a compatibility contract for that reason, and while we take care to keep it stable and will document any changes in release notes, we can&#8217;t guarantee that an unintended change our tests miss wouldn&#8217;t occur. <code>contentId</code> specifically is generated from the content <strong>as stored</strong>, which for some schema files means after an internal YAML-to-JSON conversion step, not from your file&#8217;s bytes as committed (see "Which files this affects" below)&#8201;&#8212;&#8201;a dependency upgrade that changes that conversion&#8217;s output could regenerate different IDs for the same logical content without us intending it to.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If the generator&#8217;s output for existing content ever changes, every message already produced with the old ID would need to keep resolving using that old value, and pinning IDs explicitly, as described below, is the only way to make a given version&#8217;s ID permanently independent of the generator. Read the release notes carefully before every upgrade for anything affecting generated IDs, and make pinning a regular practice, at least before you upgrade to a new version, rather than something you only do when a change is called out.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_which_files_this_affects"><a class="anchor" href="#_which_files_this_affects"></a>Which files this affects</h3>
+<div class="paragraph">
+<p>The risk above only applies to content stored as genuine YAML syntax that isn&#8217;t already a JSON object or XML document. Most schema files (<code>.avsc</code>, <code>.json</code>, and <code>.yaml</code>/<code>.yml</code> files that already contain a JSON object) are unaffected, since the registry hashes them as committed. To check whether a specific version is affected, look at its content as stored in the repository: if it starts with <code>{</code> or <code>&lt;</code>, it&#8217;s unaffected; if it&#8217;s written in plain YAML key-value syntax with no such starting character, the registry converts it before hashing, and you should treat that version&#8217;s <code>contentId</code> as part of what you pin. If you&#8217;re unsure, pinning costs little, so when in doubt, pin it.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_pinning_procedure"><a class="anchor" href="#_pinning_procedure"></a>Pinning procedure</h3>
+<div class="paragraph">
+<p>It&#8217;s good practice to pin a version&#8217;s IDs explicitly once you&#8217;ve started relying on them, even when release notes don&#8217;t call out a change to the generator&#8201;&#8212;&#8201;not because we expect to change it carelessly, but because pinning removes the dependency entirely, for good, with little effort. Consider doing it in particular before a minor-version upgrade.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>For each artifact version that doesn&#8217;t already have an explicit ID, look up its current <code>contentId</code> and <code>globalId</code>. The version metadata endpoint returns both:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ curl http://localhost:8080/apis/registry/v3/groups/my-schemas/artifacts/order-event/versions/1.0.0</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>or use the CLI:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">$ acr version get 1.0.0 -g my-schemas -a order-event</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Add the returned values to the corresponding files in your GitOps repository: <code>contentId</code> in the version&#8217;s <code>content-v1</code> file (create one if the version doesn&#8217;t have one yet, and point the artifact version&#8217;s <code>contentMetadata</code> field at it), and <code>globalId</code> directly on the artifact version entry in its <code>artifact-v1</code> file.</p>
+</li>
+<li>
+<p>Commit and push. On the next load, the registry uses your explicit values instead of generating them, so they&#8217;re fixed from that point on regardless of any future change to the generator.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>This is a one-time, per-version action: once an ID is explicit in the repository, it no longer depends on the generator at all.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="gitops-data-format-versions_registry"><a class="anchor" href="#gitops-data-format-versions_registry"></a>GitOps data format versions</h2>
 <div class="sectionbody">
 <div class="paragraph _abstract">
@@ -811,6 +869,145 @@ instead, since JSON quotes the field and its value.</p>
 </div>
 </div>
 <div class="sect1">
+<h2 id="gitops-accepted-repository-states_registry"><a class="anchor" href="#gitops-accepted-repository-states_registry"></a>Accepted repository states and validation rules</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The GitOps loader enforces strict validation rules before committing changes to the registry. Understanding these rules ensures that repository states are accepted without causing synchronization errors.</p>
+</div>
+<div class="sect2">
+<h3 id="_core_acceptance_rule"><a class="anchor" href="#_core_acceptance_rule"></a>Core acceptance rule</h3>
+<div class="paragraph">
+<p>The fundamental principle governing the GitOps loader is:</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The loader accepts a repository state if a user could produce the same registry state deliberately through the REST API. It rejects anything that the REST API would not allow a user to produce.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>When a repository state fails validation:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The entire load operation is aborted.</p>
+</li>
+<li>
+<p>No changes are made to the live registry state (the atomic blue-green database swap does not occur).</p>
+</li>
+<li>
+<p>The registry continues serving the last known-good state.</p>
+</li>
+<li>
+<p>The error details are reported through the <code>/admin/gitops/status</code> endpoint (and reflected in the <code>syncState: ERROR</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_specific_acceptance_and_rejection_rules"><a class="anchor" href="#_specific_acceptance_and_rejection_rules"></a>Specific acceptance and rejection rules</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Implicit default group</dt>
+<dd>
+<p>The <code>default</code> group is built-in and implicit:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Artifacts that omit <code>groupId</code> or specify <code>groupId: default</code> automatically belong to the default group without requiring any group metadata file.</p>
+</li>
+<li>
+<p>You cannot define a <code>group-v1</code> (or <code>group-v0</code>) file for <code>groupId: default</code>. Any group file configuring the default group is rejected because the REST API does not allow creating or configuring the default group.</p>
+</li>
+<li>
+<p>To configure rules that apply to artifacts in the default group, define them as <code>globalRules</code> in the registry configuration file (<code>registry-v1</code>).</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Artifacts without versions</dt>
+<dd>
+<p>Artifacts can be declared without versions (metadata-only artifacts):</p>
+<div class="ulist">
+<ul>
+<li>
+<p>If <code>versions</code> is omitted or empty, the artifact <strong>must</strong> specify <code>artifactType</code> explicitly (for example, <code>artifactType: OPENAPI</code>).</p>
+</li>
+<li>
+<p>Metadata-only artifacts without <code>artifactType</code> are rejected because content-based type inference is impossible without versions.</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Empty content files</dt>
+<dd>
+<p>Empty (zero-byte) content files are not allowed for any artifact version:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>A schema file referenced by a version cannot be empty. If a version references a zero-byte file, the load fails with an error.</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Dangling references and integrity rules</dt>
+<dd>
+<p>Reference resolution depends on whether an integrity rule is active:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>When an <code>INTEGRITY</code> rule is configured (at the global level, the group level, or at the artifact level) with <code>FULL</code> integrity, the rule requires references to resolve to valid target artifacts and versions.</p>
+</li>
+<li>
+<p>If no <code>INTEGRITY</code> rule applies (or if configured with levels that permit dangling references, such as <code>NO_DUPLICATES</code>), references to non-existent artifacts are permitted (matching REST API semantics).</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Custom branches</dt>
+<dd>
+<p>The <code>v1</code> (and <code>v0</code>) repository data format does not support custom branch declarations:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The loader automatically maintains the system-defined <code>latest</code> branch for each artifact, pointing to the highest non-draft version.</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">Duplicate artifact coordinates</dt>
+<dd>
+<p>When multiple repositories are configured for a single registry instance, each artifact (<code>groupId:artifactId</code>) must be defined in exactly one repository. Defining the same artifact coordinates across multiple repositories causes the load to fail. Within a single repository, each artifact must be defined in a single metadata file.</p>
+</dd>
+<dt class="hdlist1">Rule validation and <code>validatedUpTo</code></dt>
+<dd>
+<p>When rules (<code>VALIDITY</code>, <code>COMPATIBILITY</code>, <code>INTEGRITY</code>) are configured, the loader evaluates them before switching to the new data:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Rules are applied to versions at write time, not retroactively across historical versions. By default, the loader validates only the latest version of an artifact against its predecessors.</p>
+</li>
+<li>
+<p>You can set <code>validatedUpTo</code> to a version identifier on an artifact to indicate that versions up to and including that version have already passed rule validation. The loader then validates only subsequent versions. If <code>validatedUpTo</code> does not match any declared version, all versions are validated.</p>
+</li>
+</ul>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="configuring-gitops-storage-single-repository_registry"><a class="anchor" href="#configuring-gitops-storage-single-repository_registry"></a>Configuring GitOps storage with a single repository</h2>
 <div class="sectionbody">
 <div class="paragraph _abstract">
@@ -838,8 +1035,7 @@ instead, since JSON quotes the field and its value.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">APICURIO_STORAGE_KIND=gitops
-APICURIO_POLLING_STORAGE_ID=main
-APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true</code></pre>
+APICURIO_POLLING_STORAGE_ID=main</code></pre>
 </div>
 </div>
 </li>
@@ -869,7 +1065,7 @@ APICURIO_FEATURES_EXPERIMENTAL_ENABLED=true</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The registry reports not ready on its readiness probe until the first load succeeds. After the first successful load, it stays ready even if a later load fails, and it keeps serving the last successfully loaded data. With the default poll and debounce settings, expect a new commit to become visible after roughly 20 to 30 seconds.</p>
+<p>The registry reports not ready on its readiness probe until the first load succeeds. After the first successful load, it stays ready as long as the sync source keeps being pollable at all, even if a later load fails on bad data (that&#8217;s surfaced through <code>/admin/gitops/status&#8217;s errors instead, since the previously loaded data is still valid and still served) or if nothing has changed to load in a while (normal when the source is simply idle). If the sync source itself stops responding to polls for longer than `apicurio.polling-storage.stale-after-duration</code> (three times the sum of the poll period and the debounce max-wait period, by default)&#8201;&#8212;&#8201;for example a dead sync sidecar, or an unreachable Git remote&#8201;&#8212;&#8201;the registry reports not ready again, so a Kubernetes readiness probe stops routing traffic to it until syncing recovers. This does not affect liveness: a stale sync source doesn&#8217;t restart the pod, since a restart wouldn&#8217;t fix an external problem like a dead sidecar. Set <code>apicurio.polling-storage.stale-readiness-enabled</code> to <code>false</code> to disable this check entirely and always report ready once the initial load has completed, if you&#8217;d rather keep serving the last successfully loaded data regardless of how long ago it synced. With the default poll and debounce settings, expect a new commit to become visible after roughly 20 to 30 seconds.</p>
 </div>
 </li>
 </ol>
@@ -1209,9 +1405,6 @@ APICURIO_GITOPS_REPOS_1_BRANCH=fulfillment</code></pre>
 <div class="paragraph _abstract">
 <p>You configure GitOps storage with Apicurio Registry configuration properties for the registry and with environment variables for the GitOps sync container.</p>
 </div>
-<div class="paragraph">
-<p>All GitOps storage properties are experimental and require <code>apicurio.features.experimental.enabled=true</code>.</p>
-</div>
 <table class="tableblock frame-all grid-all stretch">
 <caption class="title">Table 5. Registry configuration properties</caption>
 <colgroup>
@@ -1301,6 +1494,16 @@ APICURIO_GITOPS_REPOS_1_BRANCH=fulfillment</code></pre>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.debounce.max-wait-period</code> (<code>APICURIO_POLLING_STORAGE_DEBOUNCE_MAX_WAIT_PERIOD</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>PT90S</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maximum time to wait for changes to settle before a load is forced. <code>PT0S</code> means no maximum.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.stale-after-duration</code> (<code>APICURIO_POLLING_STORAGE_STALE_AFTER_DURATION</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 times the sum of <code>poll-period</code> and <code>debounce.max-wait-period</code> (<code>PT5M</code> under the other stock defaults)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How long the registry may go without a successful poll of the sync source before its readiness probe reports not ready. Scales automatically with the poll period and debounce max-wait period unless set explicitly.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.stale-readiness-enabled</code> (<code>APICURIO_POLLING_STORAGE_STALE_READINESS_ENABLED</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether <code>apicurio.polling-storage.stale-after-duration</code> affects the readiness probe at all. Set to <code>false</code> to always report ready once the initial load has completed, and keep serving the last successfully loaded data indefinitely, regardless of how long ago the sync source was last reachable.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.polling-storage.file-suffixes</code> (<code>APICURIO_POLLING_STORAGE_FILE_SUFFIXES</code>)</p></td>
@@ -1428,6 +1631,9 @@ APICURIO_GITOPS_REPOS_1_BRANCH=fulfillment</code></pre>
 <div class="sectionbody">
 <div class="paragraph _abstract">
 <p>The registry provides administrative REST endpoints for GitOps storage under the <code>/apis/registry/v3/admin/gitops</code> path. The endpoints return an HTTP <code>409</code> response when a different storage variant is active.</p>
+</div>
+<div class="paragraph">
+<p>When role-based authorization is enabled, <code>GET /admin/gitops/status</code> requires read access, and all other GitOps endpoints require the <code>sr-admin</code> role. In Apicurio Registry 3.3, listing validation tasks and reading a validation task required only read access.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <caption class="title">Table 7. GitOps management endpoints</caption>
@@ -1613,7 +1819,7 @@ APICURIO_GITOPS_REPOS_1_BRANCH=fulfillment</code></pre>
 <dd>
 <p>In push mode, CI runs <code>git push</code> to an SSH server in the sidecar, reached through a Service. A Service sends each connection to one of its pods, so the push lands in one pod&#8217;s volume and the other replicas never receive it. Their data silently diverges. For this reason, <strong>push mode supports a single replica only</strong>.</p>
 <div class="paragraph">
-<p>Because push mode uses an <code>emptyDir</code> volume and the sidecar has no remote repository to clone from, a pod replacement (by a rollout, node drain, or eviction) starts with an empty repository. The registry has no data until CI pushes again, and with a single replica nothing serves in the meantime. To mitigate this, CI should push on a schedule as well as on change. Operator support for a persistent volume in this case is tracked in <a href="https://github.com/Apicurio/apicurio-registry/issues/11132">#11132</a>.</p>
+<p>Because push mode uses an <code>emptyDir</code> volume by default and the sidecar has no remote repository to clone from, a pod replacement (by a rollout, node drain, or eviction) starts with an empty repository. The registry has no data until CI pushes again, and with a single replica nothing serves in the meantime. Set <code>spec.app.storage.gitops.persistence</code> to use a <code>PersistentVolumeClaim</code> instead, so the repository survives the pod being replaced; see <a href="#gitops-persistent-volume_registry">Persistent volume for the GitOps repository</a>, below. Without it, mitigate the gap by having CI push on a schedule as well as on change.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1637,10 +1843,92 @@ An <code>emptyDir</code> survives container restarts within the same pod. Only a
 <i class="fa icon-important" title="Important"></i>
 </td>
 <td class="content">
-Do not configure <code>replicas &gt; 1</code> with push mode. Running push mode with multiple replicas causes silent data divergence across replicas. In push mode, the Apicurio Registry Operator always runs one replica with the <code>Recreate</code> deployment strategy, and creates no HorizontalPodAutoscaler or PodDisruptionBudget. <code>Recreate</code> matters even with a single replica: every rollout has a short outage while the old pod terminates and the new one starts. If <code>replicas &gt; 1</code> or autoscaling is set, the Apicurio Registry Operator also records a <code>ValidationError</code> condition on the CR explaining that the setting is ignored.
+Do not configure <code>replicas &gt; 1</code> with push mode, or with <code>persistence</code> set. Running push mode with multiple replicas causes silent data divergence across replicas; a <code>PersistentVolumeClaim</code> with the common <code>ReadWriteOnce</code> access mode can only be mounted by one pod at a time. For either case, the Apicurio Registry Operator always runs one replica with the <code>Recreate</code> deployment strategy, and creates no HorizontalPodAutoscaler or PodDisruptionBudget. <code>Recreate</code> matters even with a single replica: every rollout has a short outage while the old pod terminates and the new one starts. If <code>replicas &gt; 1</code> or autoscaling is set, the Apicurio Registry Operator also records a <code>ValidationError</code> condition on the CR explaining that the setting is ignored.
 </td>
 </tr>
 </table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="gitops-persistent-volume_registry"><a class="anchor" href="#gitops-persistent-volume_registry"></a>Persistent volume for the GitOps repository</h3>
+<div class="paragraph _abstract">
+<p>By default, the GitOps repository volume is an <code>emptyDir</code>, which is deleted when the pod is replaced. Set <code>spec.app.storage.gitops.persistence</code> to use a <code>PersistentVolumeClaim</code> instead, so the data survives a rollout, a node drain, or an eviction. This matters most for push mode, whose single replica has no other replica to serve from while the data is missing; pull mode&#8217;s replicas clone the repository again from the remote, so persistence there is only about avoiding a redundant clone.</p>
+</div>
+<div class="paragraph">
+<p>Point at an existing claim, or let the Apicurio Registry Operator create one:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">spec:
+  app:
+    storage:
+      gitops:
+        persistence:
+          existingClaim: my-gitops-pvc   # use an existing PersistentVolumeClaim</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">spec:
+  app:
+    storage:
+      gitops:
+        persistence:
+          size: 2Gi                      # let the operator create and manage the claim
+          storageClassName: standard     # optional; the cluster default is used if unset</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>existingClaim</code> takes precedence: if set, <code>size</code> and <code>storageClassName</code> are ignored, and the Apicurio Registry Operator does not create or manage a claim itself. The claim, existing or operator-managed, must support the <code>ReadWriteOnce</code> access mode the Apicurio Registry Operator requests.</p>
+</div>
+<div class="paragraph">
+<p><code>persistence</code> is only valid with a single replica and without autoscaling, for the same reason push mode is: see the <code>IMPORTANT</code> note above.</p>
+</div>
+<div class="paragraph">
+<p>The Apicurio Registry Operator never deletes an operator-managed claim on its own, including when you remove <code>persistence</code> from the spec: the claim holds real data, and deleting it could lose it depending on the storage class&#8217;s reclaim policy. Removing <code>persistence</code> leaves the claim in place, unused; delete it yourself once you&#8217;ve confirmed it&#8217;s no longer needed. Deleting the <code>ApicurioRegistry3</code> resource itself still deletes the claim, since the Apicurio Registry Operator owns it.</p>
+</div>
+<div class="sect3">
+<h4 id="gitops-persistent-volume-permissions_registry"><a class="anchor" href="#gitops-persistent-volume-permissions_registry"></a>Filesystem ownership on a fresh claim</h4>
+<div class="paragraph _abstract">
+<p>A freshly provisioned <code>PersistentVolumeClaim</code> is typically owned by <code>root</code> with mode <code>0755</code>, set by the CSI driver at mount time. The GitOps sync sidecar runs as a non-root user, so without any further action it cannot create its Git repository on that volume. The default <code>emptyDir</code> volume does not have this problem, because the image itself creates that directory with group <code>0</code> and group-write permissions.</p>
+</div>
+<div class="paragraph">
+<p>To fix this, the Apicurio Registry Operator sets <code>fsGroup: 0</code> on the pod&#8217;s <code>securityContext</code> whenever <code>persistence</code> is configured, matching the group ownership the app and sidecar images already use for their own directories. On a CSI driver that supports <code>fsGroup</code>, Kubernetes recursively changes the volume&#8217;s group ownership to match after mounting it, making it writable by the sidecar.</p>
+</div>
+<div class="paragraph">
+<p>This is automatic and needs no configuration. Disable it with <code>managePermissions: false</code> if your CSI driver does not support <code>fsGroup</code> (some network or legacy drivers silently ignore it) or if it otherwise conflicts with your own security policy:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">spec:
+  app:
+    storage:
+      gitops:
+        persistence:
+          size: 2Gi
+          managePermissions: false   # opt out of the operator's automatic fsGroup</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With <code>managePermissions: false</code>, apply an equivalent fix yourself through <code>spec.app.podTemplateSpec</code>, for example a root <code>initContainer</code> that fixes ownership before the main containers start:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">spec:
+  app:
+    podTemplateSpec:
+      spec:
+        initContainers:
+          - name: fix-gitops-volume-permissions
+            image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+            command: ["sh", "-c", "chown -R :0 /repos &amp;&amp; chmod -R g+rwX /repos"]
+            securityContext:
+              runAsUser: 0
+            volumeMounts:
+              - name: gitops-repos
+                mountPath: /repos</code></pre>
+</div>
+</div>
 </div>
 </div>
 <div class="sect2">
@@ -1694,26 +1982,7 @@ Do not configure <code>replicas &gt; 1</code> with push mode. Running push mode 
 </div>
 </div>
 <div class="paragraph">
-<p>With the Apicurio Registry Operator, place the same <code>env</code> entry under <code>spec.app.env</code> in the ApicurioRegistry CR:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: registry.apicur.io/v1
-kind: ApicurioRegistry3
-metadata:
-  name: my-registry
-spec:
-  app:
-    env:
-      - name: APICURIO_GITOPS_VALIDATE_HMAC_KEY
-        valueFrom:
-          secretKeyRef:
-            name: registry-gitops-hmac
-            key: hmac-key</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Operator-managed HMAC key distribution is tracked in <a href="https://github.com/Apicurio/apicurio-registry/issues/11189">#11189</a>.</p>
+<p>With the Apicurio Registry Operator, you do not need to supply the key. For every ApicurioRegistry3 custom resource that uses GitOps storage, the Apicurio Registry Operator creates a Secret named <code>&lt;custom_resource_name&gt;-gitops-validate-hmac</code> that holds a random 32-byte key under the <code>hmac-key</code> key, and sets <code>APICURIO_GITOPS_VALIDATE_HMAC_KEY</code> from that Secret. The Apicurio Registry Operator generates the key once and reuses it on later reconciliations, so existing task IDs stay valid. To use your own key instead, add the <code>env</code> entry from the previous example under <code>spec.app.env</code>. A value in <code>spec.app.env</code> takes precedence over the Secret that the Apicurio Registry Operator creates.</p>
 </div>
 <div class="paragraph">
 <p><strong>Grace period</strong></p>

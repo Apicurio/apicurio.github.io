@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Configuring per-resource authorization :: Apicurio Registry</title>
+    <link rel="canonical" href="https://www.apicur.io/registry/docs/apicurio-registry/3.4.x/getting-started/assembly-configuring-resource-authorization.html">
+    <meta name="generator" content="Antora 2.3.4">
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Open+Sans" />
+    <link rel="stylesheet" href="../../../assets/css/site.css">
+    <link rel="stylesheet" href="https://www.apicur.io/css/rhbar.css">
+<link rel="stylesheet" href="../../../assets/css/search.css">
+    <link rel="shortcut icon" href="https://www.apicur.io/images/favicon.ico" type="image/x-icon" integrity="sha384-if9KH+NQ2dMhdrWu+INnJTcvG6riRakUAnbhecX5a7voubrapo7ouFGS+GYZ/N4P" crossorigin="anonymous"/>
+  </head>
+  <body class="article">
+<div class="masthead-wrapper">
+    <div class="search-box">
+        <input id="search-input" type="text" placeholder="Search docs">
+    </div>
+    <div class="masthead">
+        <div class="logo-wrapper">
+            <a href="/"><img src="https://www.apicur.io/images/apicurio_headerlogo.png" class="project-logo"
+                    title="Apicurio"></a>
+        </div>
+        <div class="menu-wrapper">
+            <ul id="menu" class="menu">
+                <li>
+                    <a href="/studio/" id="menu-item-studio">Studio</a>
+                </li>
+                <li>
+                    <a href="/registry/" id="menu-item-registry">Registry</a>
+                </li>
+                <li>
+                    <a href="/datamodels/">Data Models</a>
+                </li>
+                <li>
+                    <a href="/apicurito/">Apicurito</a>
+                </li>
+                <li>
+                    <a href="/blog/">Blog</a>
+                </li>
+                <li>
+                    <a href="/contact/">Contact</a>
+                </li>
+                <li>
+                    <a href="https://github.com/apicurio">Fork</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<script>
+    var currentURL = window.location.href;
+    var studioAnchor = document.getElementById("menu-item-studio");
+    var registryAnchor = document.getElementById("menu-item-registry");
+
+    if (currentURL.includes("studio")) {
+        studioAnchor.classList.add("active");
+    } else if (currentURL.includes("registry")) {
+        registryAnchor.classList.add("active");
+    }
+</script>
+<div class="body">
+<div class="nav-container" data-component="apicurio-registry" data-version="3.5.x">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Apicurio Registry</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Introduction</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-intro-to-the-registry.html">Introduction to Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-concepts-glossary.html">Apicurio Registry concepts and glossary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-intro-to-registry-rules.html">Apicurio Registry content rules</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-compatibility-modes.html">Apicurio Registry schema compatibility modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-data-contracts.html">Apicurio Registry data contracts</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Installation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-installing-registry-docker.html">Installing Apicurio Registry using Docker</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-installing-registry-openshift.html">Installing Apicurio Registry on OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-installing-registry-storage-openshift.html">Installing Apicurio Registry storage on OpenShift</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-kubernetesops-storage.html">Configuring Apicurio Registry with KubernetesOps storage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-gitops-storage.html">Configuring Apicurio Registry with GitOps storage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-deploying-registry-operator.html">Deploying Apicurio Registry using the Operator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-deploying-registry-secured-kafka.html">Deploying Apicurio Registry with a secured Kafka instance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-implementing-multitenancy.html">Implementing multitenancy with Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-high-availability.html">Deploying Apicurio Registry for high availability</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-sizing-guide.html">Apicurio Registry capacity planning and sizing guide</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Versioning and support</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-versioning-support-policy.html">Versioning and support policy</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-upgrading-to-3-4.html">Upgrading to Apicurio Registry 3.4</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Migration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-migrating-registry-v2-v3.html">Migrating from Apicurio Registry 2.6.13.Final to Apicurio Registry 3.x</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="guide-exporting-gitops-format.html">Exporting Apicurio Registry data in GitOps format</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Configuration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-registry-security.html">Configuring Apicurio Registry security options</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-resource-authorization.html">Configuring per-resource authorization</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-the-registry.html">Configuring your Apicurio Registry deployment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-content-search.html">Configuring content and structure searches</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-custom-artifact-types.html">Configuring custom artifact types</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-registry-events.html">Apicurio Registry change events and the outbox pattern</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Client applications</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-ui.html">Managing Apicurio Registry content using the web console</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-api.html">Managing Apicurio Registry content using the REST API</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-cli.html">Managing Apicurio Registry content using the command-line interface</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-the-registry-client.html">Managing Apicurio Registry content using an SDK</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-schema-validation-library.html">Validating data with the Apicurio Registry schema validation library</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-managing-registry-artifacts-maven.html">Managing Apicurio Registry content using the Maven plug-in</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Apache Flink integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-flink-catalog.html">Using Apicurio Registry with Apache Flink</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Apache Iceberg integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-iceberg-catalog.html">Using Apicurio Registry as an Apache Iceberg REST Catalog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Kafka client serializers/deserialisers</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-using-kafka-client-serdes.html">Validating Kafka messages using serializers/deserializers in Java clients</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-configuring-kafka-client-serdes.html">Configuring Kafka serializers/deserializers in Java clients</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Usage Telemetry and Lifecycle Governance</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-usage-telemetry.html">Usage Telemetry and API Lifecycle Governance</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Troubleshooting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="guide-exporting-registry-kafka-topic-data.html">Exporting Apicurio Registry Kafka topic data</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">AI Agent Integration</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-agent-registry-quickstart.html">Agent registry quick start</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-a2a-features.html">A2A protocol features in Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-mcp-tool-features.html">MCP tool definition features in Apicurio Registry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-mcp-server-integration.html">MCP server integration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-mcp-registry-api.html">MCP Registry API (Developer Preview)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-agent-inventory-sync.html">Syncing agents and MCP servers from inventory sources</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-agent-discovery-patterns.html">Agent discovery and multi-agent orchestration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-ai-catalog-ard.html">AI Catalog and ARD discovery</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-llm-artifact-types-implementation.html">LLM artifact types implementation guide</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Confluent Schema Registry Compatibility</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-confluent-schema-registry-compatibility.html">Confluent Schema Registry compatibility API</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Best Practices Guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-schema-lifecycle-best-practices.html">Schema lifecycle best practices</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Reference</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-artifact-reference.html">Apicurio Registry artifact reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-rule-reference.html">Apicurio Registry content rule reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-config-reference.html">Apicurio Registry configuration reference</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="assembly-operator-config-reference.html">Apicurio Registry Operator configuration reference</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Apicurio Registry</span>
+    <span class="version">3.5.x</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Apicurio Registry</span>
+      <ul class="versions">
+        <li class="version is-current">
+          <a href="../index.html">3.5.x</a>
+        </li>
+        <li class="version is-latest">
+          <a href="../../3.4.x/index.html">3.4.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.3.x/index.html">3.3.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.2.x/index.html">3.2.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.1.x/index.html">3.1.x</a>
+        </li>
+        <li class="version">
+          <a href="../../3.0.x/index.html">3.0.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.6.x/index.html">2.6.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.2.x/index.html">2.2.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.1.x/index.html">2.1.x</a>
+        </li>
+        <li class="version">
+          <a href="../../2.0.x/index.html">2.0.x</a>
+        </li>
+        <li class="version">
+          <a href="../../1.3.3.Final/index.html">1.3.3.Final</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <span class="title">Apicurio Registry Operator</span>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../../apicurio-registry-operator/1.2.0-dev-v2.6.x/index.html">1.2.0-dev-v2.6.x</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/1.1.1-v2.5.9.final/index.html">1.1.1-v2.5.9.final</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/1.1.0-v2.4.12.final/index.html">1.1.0-v2.4.12.final</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/1.0.0/index.html">1.0.0</a>
+        </li>
+        <li class="version">
+          <a href="../../../apicurio-registry-operator/0.0.4/index.html">0.0.4</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../3.4.x/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Apicurio Registry</a></li>
+    <li>Configuration</li>
+    <li><a href="assembly-configuring-resource-authorization.html">Configuring per-resource authorization</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">3.5.x</button>
+  <div class="version-menu">
+    <a class="version is-current" href="assembly-configuring-resource-authorization.html">3.5.x</a>
+    <a class="version" href="../../3.4.x/getting-started/assembly-configuring-resource-authorization.html">3.4.x</a>
+    <a class="version is-missing" href="../../3.3.x/index.html">3.3.x</a>
+    <a class="version is-missing" href="../../3.2.x/index.html">3.2.x</a>
+    <a class="version is-missing" href="../../3.1.x/index.html">3.1.x</a>
+    <a class="version is-missing" href="../../3.0.x/index.html">3.0.x</a>
+    <a class="version is-missing" href="../../2.6.x/index.html">2.6.x</a>
+    <a class="version is-missing" href="../../2.2.x/index.html">2.2.x</a>
+    <a class="version is-missing" href="../../2.1.x/index.html">2.1.x</a>
+    <a class="version is-missing" href="../../2.0.x/index.html">2.0.x</a>
+    <a class="version is-missing" href="../../1.3.3.Final/index.html">1.3.3.Final</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/Apicurio/apicurio-registry">Edit this Page</a></div>
+  </div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Configuring per-resource authorization</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Per-resource authorization controls access to individual groups and artifacts. For example, you can allow Alice to write artifacts in <code>team-a</code> and read artifacts in <code>shared</code>, without granting access to <code>team-b</code>. You define access rules in a file. Apicurio Registry combines these rules with configured role and ownership checks, and filters search and list results. Administrator and owner bypasses affect the outcome, as described in this guide.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-authorization-overview_registry"><a class="anchor" href="#resource-authorization-overview_registry"></a>Per-resource authorization overview</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Per-resource authorization restricts which groups and artifacts each user or role can read, write, or administer. It can be used with optional role-based access control (RBAC) and owner-only authorization (OBAC).</p>
+</div>
+<div class="paragraph">
+<p>The following checks have distinct purposes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Role-based access control (RBAC):</strong> coarse-grained global roles (<code>sr-readonly</code>, <code>sr-developer</code>, <code>sr-admin</code>), typically assigned by an identity provider such as Keycloak.</p>
+</li>
+<li>
+<p><strong>Owner-only authorization (OBAC):</strong> when enabled, restricts writes to owned or unowned resources. Group ownership restrictions require a separate setting.</p>
+</li>
+<li>
+<p><strong>Per-resource authorization:</strong> fine-grained access to individual groups and artifacts, defined in an access rules file and evaluated after enabled RBAC and OBAC checks, unless an administrator or owner bypass applies.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A request must pass every applicable check. With RBAC enabled, an access rule cannot override a role denial. RBAC is disabled by default (<code>apicurio.auth.role-based-authorization=false</code>) and is not a prerequisite for access rules. Authentication must be enabled separately.</p>
+</div>
+<div class="paragraph">
+<p>The access rules file uses the Kroxylicious ACL rules format, which Kroxylicious and StreamsHub also use. Apicurio Registry reads the file with the Kroxylicious rules parser and evaluates it itself, with the semantics described in this guide.</p>
+</div>
+<div class="paragraph">
+<p><strong>How it works</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Point access</strong> (reading, writing, or deleting a specific group or artifact): Apicurio Registry matches the identity and roles of the user against the rules for the addressed resource.</p>
+</li>
+<li>
+<p><strong>Search and lists:</strong> for paginated searches, Apicurio Registry translates supported access rules into the storage query before selecting and counting the page. Counts and offsets apply to the filtered result set. Regular-expression rules and indexed searches have the limitations described below; results from separate requests are not a shared snapshot.</p>
+</li>
+</ul>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="assembly-configuring-registry-security.html#registry-security-settings_registry" class="page">Apicurio Registry authentication and authorization configuration options</a></p>
+</li>
+<li>
+<p><a href="assembly-deploying-registry-operator.html#configuring-env-vars_registry" class="page">Environment variable configuration</a></p>
+</li>
+<li>
+<p><a href="assembly-deploying-registry-operator.html#using-podtemplatespec_registry" class="page">PodTemplateSpec advanced customization</a></p>
+</li>
+<li>
+<p><a href="https://github.com/kroxylicious/design/blob/main/proposals/009-authorizer.md">Kroxylicious ACL rules format (proposal 009)</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="enabling-resource-authorization_registry"><a class="anchor" href="#enabling-resource-authorization_registry"></a>Enabling per-resource authorization</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You enable per-resource authorization by pointing Apicurio Registry at an access rules file. Protected resource operations then use the rules alongside other enabled checks. Administrator and owner bypasses still apply.</p>
+</div>
+<div class="paragraph">
+<p>To try per-resource authorization before configuring your own deployment, use the <a href="https://github.com/Apicurio/apicurio-registry/tree/main/examples/per-resource-authorization">per-resource authorization example</a> in the Apicurio Registry source repository. It runs Apicurio Registry, its web console and Keycloak with Docker Compose, and includes a step-by-step guide that walks through each feature in the REST API and the web console.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have enabled authentication in Apicurio Registry, for example with OpenID Connect (OIDC), HTTP basic authentication, or proxy header authentication. The authentication check also recognizes Kubernetes and form authentication when configured.</p>
+</li>
+<li>
+<p>You have an access rules file in the Kroxylicious ACL rules format that ends with <code>otherwise deny;</code>.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Make the access rules file available to Apicurio Registry.</p>
+<div class="paragraph">
+<p>In Kubernetes, store the access rules file in a ConfigMap and mount it as a volume. Mount the ConfigMap as a directory rather than with <code>subPath</code>, because <code>subPath</code> mounts do not receive ConfigMap updates.</p>
+</div>
+</li>
+<li>
+<p>Set <code>apicurio.auth.resource-based-authorization.enabled</code> to <code>true</code>, and set <code>apicurio.auth.resource-based-authorization.rules.path</code> to the path of the file:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">environment:
+  APICURIO_AUTH_RESOURCE_BASED_AUTHORIZATION_ENABLED: "true"
+  APICURIO_AUTH_RESOURCE_BASED_AUTHORIZATION_RULES_PATH: "/opt/apicurio/authz/access.rules"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>These environment variables configure the feature and file path only; they do not enable authentication. If authentication is disabled, Apicurio Registry warns at startup and bypasses authorization even when resource-based authorization is enabled.</p>
+</div>
+</li>
+<li>
+<p>If you deploy Apicurio Registry with the Apicurio Registry Operator, configure the <code>ApicurioRegistry3</code> custom resource instead. Set the properties as environment variables in <code>spec.app.env</code>, and mount the ConfigMap through <code>spec.app.podTemplateSpec</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: registry-access-rules
+data:
+  access.rules: |
+    from io.apicurio.authz import Artifact, Group, Role;
+    allow Role with name = "sr-developer" to READ Artifact with name like "public/*";
+    otherwise deny;
+---
+apiVersion: registry.apicur.io/v1
+kind: ApicurioRegistry3
+metadata:
+  name: example-registry
+spec:
+  app:
+    env:
+      - name: APICURIO_AUTH_RESOURCE_BASED_AUTHORIZATION_ENABLED
+        value: "true"
+      - name: APICURIO_AUTH_RESOURCE_BASED_AUTHORIZATION_RULES_PATH
+        value: /opt/apicurio/authz/access.rules
+    podTemplateSpec:
+      spec:
+        volumes:
+          - name: access-rules
+            configMap:
+              name: registry-access-rules
+        containers:
+          - name: apicurio-registry-app
+            volumeMounts:
+              - name: access-rules
+                mountPath: /opt/apicurio/authz
+                readOnly: true</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Keep your existing <code>spec.app.auth</code> configuration, because per-resource authorization has no effect without authentication. Set the environment variables in <code>spec.app.env</code>, not in the <code>podTemplateSpec</code> container. If a <code>podTemplateSpec</code> container sets <code>env</code>, the Apicurio Registry Operator records a validation error condition in the <code>ApicurioRegistry3</code> status.</p>
+</div>
+</li>
+<li>
+<p>Start or restart Apicurio Registry.</p>
+<div class="paragraph">
+<p>Apicurio Registry fails to start if the access rules file is missing or not valid.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>Use an authenticated caller whose role permits the operation, who is not an administrator, and who does not own the target. Confirm an allowed read succeeds and a denied read returns <code>403</code> with an <code>authz.denied</code> entry in <code>io.apicurio.registry.audit.authz</code>. If an earlier RBAC or OBAC check rejects the request, there might be no ACL audit entry.</p>
+</li>
+<li>
+<p>Search as the same caller and check both the visible artifact IDs and the filtered count. Use exact or prefix rules for this check.</p>
+</li>
+<li>
+<p>If testing anonymous access, enable anonymous reads and add an explicit <code>$anonymous</code> role rule. An anonymous point read denied by the interceptor returns <code>401</code>, not <code>403</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-authorization-configuration_registry"><a class="anchor" href="#resource-authorization-configuration_registry"></a>Per-resource authorization configuration properties</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The following properties control per-resource authorization. Authentication is configured independently; enabling the feature does not enable an authentication mechanism or RBAC.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Per-resource authorization properties</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.auth.resource-based-authorization.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enables per-resource authorization.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.auth.resource-based-authorization.rules.path</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>(none)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path to the access rules file. Required when per-resource authorization is enabled. Apicurio Registry fails to start if the file is missing or not valid.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.auth.resource-based-authorization.rules.reload-every</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5s</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How often to check the access rules file for changes. Must be a duration, for example <code>5s</code> or <code>1m</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.auth.resource-based-authorization.rules.reload-enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reloads the access rules file when it changes. Set to <code>false</code> to load it only at startup.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.auth.resource-based-authorization.owner-bypass.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lets an authenticated recorded owner bypass access rules for the owned artifact or group. Earlier RBAC checks still apply.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Automatic reloading</strong></p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry checks the file&#8217;s modification time at the interval set by <code>apicurio.auth.resource-based-authorization.rules.reload-every</code>. A valid changed file is applied without restart. If loading a changed file fails, Apicurio Registry keeps the last successfully loaded rules and logs the failure once for that modification time. Correcting the file must also update its modification time. A missing or non-regular file during polling leaves the last rules active without a reload-error message; deleting the file does not revoke access.</p>
+</div>
+<div class="paragraph">
+<p>Each replica loads and polls its own file. All replicas must receive the update, and polling plus volume-projection delays can postpone its effect. The interval is not a guaranteed cluster-wide revocation deadline, and a request making several authorization checks can overlap a reload. The polling job is registered only when the feature and reload are both enabled.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-authorization-grants_registry"><a class="anchor" href="#resource-authorization-grants_registry"></a>Access rules file format</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The access rules file lists who can do what as semicolon-terminated rules in the Kroxylicious ACL rules format. Rules can span lines. Apicurio Registry validates the file as a whole and rejects it if any rule is not valid.</p>
+</div>
+<div class="paragraph">
+<p>The following example is a complete access rules file. The file ends with <code>otherwise deny;</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>from io.apicurio.authz import Artifact, Group, Role;
+
+deny User with name = "bob" to * Artifact with name = "team-a/secret-schema";
+allow User with name = "alice" to WRITE Artifact with name like "team-a/*";
+allow User with name = "alice" to WRITE Group with name = "team-a";
+allow Role with name = "sr-developer" to READ Artifact with name like "public/*";
+otherwise deny;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The format is the Kroxylicious ACL rules format, described in <a href="https://github.com/kroxylicious/design/blob/main/proposals/009-authorizer.md">Kroxylicious proposal 009</a>. In Apicurio Registry:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>from io.apicurio.authz import Artifact, Group, Role;</code> imports the Apicurio Registry resource types <code>Artifact</code> and <code>Group</code>, and the <code>Role</code> principal. <code>User</code> does not need to be imported.</p>
+</li>
+<li>
+<p><code>User with name &#8230;&#8203;</code> matches the authenticated user name. <code>Role with name &#8230;&#8203;</code> matches a role of the user, for example a role from the identity provider.</p>
+</li>
+<li>
+<p><code>deny</code> rules must come before <code>allow</code> rules, and the file must end with <code>otherwise deny;</code>. Lines starting with <code>//</code> and blocks between <code>/*</code> and <code>*/</code> are comments.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>User and role principals are different types: a user named <code>ops</code> does not match a role named <code>ops</code>. ACL role principals come from the authenticated security identity&#8217;s roles. RBAC can use a different role source (token, application, header, or Kubernetes), so verify both mappings when using a non-default RBAC role source. The Kroxylicious parser does not support the proposal&#8217;s <code>anonymous User</code> syntax: use the <code>$anonymous</code> role instead.</p>
+</div>
+<div class="paragraph">
+<p>You select names with the following selectors:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Name selectors</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Selector</th>
+<th class="tableblock halign-left valign-top">Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>with name = "x"</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">exactly <code>x</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>with name in {"x", "y"}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">any of the listed names</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>with name like "team-a/*"</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">names starting with <code>team-a/</code>. <code>*</code> is only allowed at the end; <code>like "*"</code> matches every name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>with name *</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">every name</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>with name matching /regex/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">names that fully match the regular expression (RE2 syntax). Resources only. Inside the expression, <code>\/</code> is a slash and <code>\\</code> is a backslash. Any other backslash stays part of the expression, so <code>/a\.b/</code> matches only <code>a.b</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Apicurio Registry validates the file as a whole. A syntax error, an unknown type, principal, or operation, an invalid regular expression, or a rule for a resource type that Apicurio Registry does not enforce (such as a Kroxylicious <code>Topic</code>) rejects the file: Apicurio Registry does not start, or keeps the previous rules on reload.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The JSON grants format, its <code>config.admin_roles</code> setting, and the <code>grants.path</code>/<code>grants.reload-<strong></code> properties belong to superseded development versions. Use ACL rules and <code>rules.</strong></code> properties instead. Allowing a role every operation with <code>allow Role with name = "ops" to * Artifact with name *;</code> and the equivalent <code>Group</code> rule allows the ACL layer only; it does not bypass enabled RBAC or OBAC. A shared rules format also does not mean an arbitrary mixed-system file can be loaded: Apicurio Registry rejects rules for resource types it does not enforce.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>Resource names</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Artifacts:</strong> <code>{groupId}/{artifactId}</code>, for example <code>team-a/my-schema</code>. Artifacts in the default group are named <code>default/{artifactId}</code>.</p>
+</li>
+<li>
+<p><strong>Groups:</strong> the group ID, for example <code>team-a</code>. The default group is named <code>default</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In artifact names, the characters <code>%</code> and <code>/</code> in the group ID are written as <code>%25</code> and <code>%2F</code>, so the first <code>/</code> always separates the group from the artifact ID. For example, artifact <code>x</code> in group <code>team-a/sub</code> is named <code>team-a%2Fsub/x</code>, while artifact <code>sub/x</code> in group <code>team-a</code> is named <code>team-a/sub/x</code>. Artifact IDs and group names are not escaped.</p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry matches names in full. For example, <code>like "team-a/*"</code> matches every artifact in group <code>team-a</code> (but not in group <code>team-a/sub</code>), and <code>like "team-a/internal-*"</code> matches only the artifacts in <code>team-a</code> whose ID starts with <code>internal-</code>.</p>
+</div>
+<div class="paragraph">
+<p>Matching is case-sensitive on every storage variant, in direct access and in search results. Some databases, such as MySQL and SQL Server, look up group and artifact IDs case-insensitively, so a request for <code>TEAM-A/My-Schema</code> can address the stored artifact <code>team-a/my-schema</code>. Apicurio Registry authorizes such a request against the stored IDs, so changing the case of an ID never gets around a rule.</p>
+</div>
+<div class="paragraph">
+<p><strong>Operations</strong></p>
+</div>
+<div class="paragraph">
+<p><code>ADMIN</code> implies <code>WRITE</code>, and <code>WRITE</code> implies <code>READ</code>; <code>*</code> means all three. The operation required by each API operation matches its RBAC level: reads require <code>READ</code>, and changes, including deletes, require <code>WRITE</code>. A few operations require <code>ADMIN</code>, such as dropping Iceberg namespaces, tables, and views.</p>
+</div>
+<div class="paragraph">
+<p>Versions, branches, and comments normally use their artifact&#8217;s access rules. Ownership transfer has additional checks and is not simply an <code>ADMIN</code> operation in core v3. A dry run can relax the role check on supported endpoints but does not universally reduce the required access-rule operation to <code>READ</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Group rules and artifact rules</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Group rules</strong> control operations on the group itself: reading group metadata, listing artifacts in it, and creating, updating, or deleting the group.</p>
+</li>
+<li>
+<p><strong>Artifact rules</strong> control operations on artifacts and their versions, content, comments, and references.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Some operations need both:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Creating an artifact requires <code>WRITE</code> on the group and on the name of the new artifact, so a deny on an artifact name also prevents creating it. This applies to every API that creates artifacts, including registering a new subject with the Confluent compatibility API, publishing a new MCP server, and renaming an Iceberg table.</p>
+</li>
+<li>
+<p>Deleting a group, or all artifacts in a group, requires <code>WRITE</code> on the group and on every artifact in it.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Most deployments need both. For example, to give a user full access to <code>team-a</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>allow User with name = "alice" to * Group with name = "team-a";
+allow User with name = "alice" to * Artifact with name like "team-a/*";</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>These rules allow the ACL layer; enabled RBAC and OBAC can still restrict the user. Group rules do not cascade to artifacts. A group deny does not hide its artifacts from global artifact search. Conversely, listing artifacts within a group requires group read access even if individual artifacts can be read directly.</p>
+</div>
+<div class="paragraph">
+<p><strong>Deny rules</strong></p>
+</div>
+<div class="paragraph">
+<p>Within ACL evaluation, a matching deny takes precedence over an allow. Deny selectors also apply to search queries. Administrator bypasses and the enabled owner bypass can skip the ACL restriction, including its denies.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>deny User with name = "alice" to * Artifact with name = "team-a/secret-schema";
+allow User with name = "alice" to WRITE Artifact with name like "team-a/*";</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Assuming Alice has no administrator or owner bypass and her enabled RBAC/OBAC checks permit it, she can read and write all artifacts in <code>team-a</code> except <code>team-a/secret-schema</code>.</p>
+</div>
+<div class="paragraph">
+<p>A deny rule denies its operations and the operations they imply:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Denying <code>*</code> (or <code>ADMIN</code>, which implies the other two) blocks all access, and hides the resource from search results. Use it to hide a resource.</p>
+</li>
+<li>
+<p>Denying <code>WRITE</code> also denies <code>READ</code>, which <code>WRITE</code> implies, but not <code>ADMIN</code>: a rule that allows <code>ADMIN</code> or <code>*</code> still allows <code>ADMIN</code> operations. You cannot make a resource read-only with a deny rule; allow only <code>READ</code> on it instead.</p>
+</li>
+<li>
+<p>Denying <code>READ</code> blocks reads but not writes: <code>WRITE</code> implies <code>READ</code>, but <code>READ</code> does not imply <code>WRITE</code>. Use <code>*</code> to hide a resource.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>These results describe the access rules themselves. To ensure a deny applies to an owner, disable <code>apicurio.auth.resource-based-authorization.owner-bypass.enabled</code>. A read-only allow must not overlap another allow granting the same caller write or admin access if the intention is to make the resource read-only.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-authorization-coverage_registry"><a class="anchor" href="#resource-authorization-coverage_registry"></a>APIs and operations covered by per-resource authorization</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Per-resource authorization applies to every API that addresses or lists groups and artifacts, and to operations that read or write artifacts other than the one addressed by the request.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Covered APIs</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">API</th>
+<th class="tableblock halign-left valign-top">Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Core REST API v3 and v2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Group and artifact operations are checked against the addressed resource. Searches and lists, including group lists, artifact and version searches, and inbound references, return only readable resources. Creating a group requires <code>write</code> on that group.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Content and global IDs (<code>/ids/&#8230;&#8203;</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A global ID resolves to its artifact. Content can be shared by several artifacts, so a content ID or hash is readable if at least one artifact that uses it is readable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Confluent Schema Registry compatibility API</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A subject is an artifact in the group given by the <code>X-Registry-GroupId</code> header (or, with <code>apicurio.ccompat.group-concat.enabled</code>, in the group encoded in the subject name). Schema IDs resolve as content IDs, or as global IDs in legacy ID mode. Subject and schema lists, and <code>referencedby</code> lists, contain only readable subjects. Registering a schema under a new subject also requires <code>write</code> on its group.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Iceberg REST catalog</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A namespace is a group and a table or view is an artifact in it. The catalog prefix in the URL does not affect authorization. Renaming requires <code>write</code> on the source, on the destination, and on the destination namespace.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MCP Registry API</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A server name <code>namespace/server</code> is the artifact <code>namespace/server</code>. Publishing requires <code>write</code> on it, and publishing a new server also requires <code>write</code> on the <code>namespace</code> group. Server lists contain only readable servers.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Discovery endpoints (<code>/.well-known/&#8230;&#8203;</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Agent, AI catalog, and MCP tool listings contain only readable artifacts.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>References and generated artifacts</strong></p>
+</div>
+<div class="paragraph">
+<p>Some operations read or write artifacts other than the one addressed by the request. Apicurio Registry authorizes these artifacts as if the caller accessed them directly:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Resolving references:</strong> dereferencing content (<code>references=DEREFERENCE</code>, or <code>dereference=true</code> in the v2 API), returning canonical content, exporting a Protobuf version as a ZIP file, and the Confluent <code>format=resolved</code> option all include the content of referenced artifacts. They require <code>read</code> on every referenced artifact, including references of references; otherwise the request fails with 403. Without these options, Apicurio Registry returns content as stored, with its references unresolved.</p>
+</li>
+<li>
+<p><strong>Registering references:</strong> creating an artifact or version whose content references other artifacts requires <code>read</code> on every referenced artifact, through any API, including draft versions.</p>
+</li>
+<li>
+<p><strong>Listing references:</strong> inbound reference lists, including the Confluent <code>referencedby</code> endpoint, contain only readable artifacts. The outbound reference graph shows that a reference exists but hides the metadata of unreadable targets.</p>
+</li>
+<li>
+<p><strong>Generated artifacts:</strong> some artifact types make Apicurio Registry write additional artifacts in the same group. Embedded schemas of <code>MODEL_SCHEMA</code> and <code>PROMPT_TEMPLATE</code> artifacts are registered as <code>{artifactId}-input-schema</code> and <code>{artifactId}-output-schema</code>, and an OpenAPI artifact with an <code>x-agent-card</code> extension generates <code>{artifactId}-agent-card</code>. Writing the artifact requires <code>write</code> on each artifact it would generate and, if a generated artifact does not exist yet, <code>write</code> on the group, as for any artifact creation. Embedded schemas are also subject to owner-only authorization. These checks, and the preceding reference checks, run before anything is written, so a request rejected with 403 leaves no generated artifacts or versions behind.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Built-in embedded-schema extraction plans its content and coordinates before writing. It exposes the planned content to rule evaluation and commits only after rules and pre-publication checks pass, outside dry runs. A concurrent write that takes a planned coordinate is rejected rather than silently changing the reference. This is not a transaction guarantee for arbitrary third-party write hooks.</p>
+</div>
+<div class="paragraph">
+<p>Raw content can contain reference names, and an outbound graph can show the coordinates of an unreadable target. Resource authorization does not promise to conceal every mention of a resource name. A root artifact&#8217;s read permission does not grant read access to the content of its dependencies.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-authorization-permissions_registry"><a class="anchor" href="#resource-authorization-permissions_registry"></a>Caller permissions in v3 search and list results</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>With resource-based authorization enabled, each <code>SearchedArtifact</code>, <code>SearchedVersion</code>, and <code>SearchedGroup</code> returned by v3 search and list operations includes a <code>permissions</code> object. For example, an item can include:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "permissions": {
+    "read": true,
+    "write": false,
+    "admin": false
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The flags describe whether the caller passes authorization at the corresponding level for that resource:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>read</code>: read-level access.</p>
+</li>
+<li>
+<p><code>write</code>: write-level access, which core artifact deletes normally require as well as metadata changes.</p>
+</li>
+<li>
+<p><code>admin</code>: admin-level access, for example an Iceberg drop. It does not mean "can transfer ownership" or "can perform every deletion".</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This field is included in artifact, group, version, content-based, and contract searches returning these types, and in group, artifact, version, and branch-version lists. It is omitted when resource-based authorization is disabled and is not added to v2 results. A version reports its artifact&#8217;s permissions, using the artifact owner rather than the version creator. A page is evaluated with at most one access-rules call for permission reporting; empty or bypassed pages need none.</p>
+</div>
+<div class="paragraph">
+<p>The flags are advisory. They do not replace filtering or authorize a subsequent request. Ownership transfers, rules, state, mutability settings, referenced/generated artifacts, and bulk operations can impose additional checks. For example, <code>write: true</code> on a group does not guarantee permission to delete every artifact in it. Policy or ownership can also change after a result is returned. Clients must handle failed operations even when a flag is <code>true</code>.</p>
+</div>
+<div class="paragraph">
+<p>An owning developer with RBAC enabled can receive <code>read: true</code>, <code>write: true</code>, and <code>admin: false</code>. With RBAC disabled, an eligible owner bypass can permit admin-level access too. Do not infer permission flags from a role name alone.</p>
+</div>
+<div class="paragraph">
+<p>When the <code>write</code> flag is <code>false</code> for a group, an artifact, or a version, the Apicurio Registry web console hides actions on that resource such as <strong>Edit</strong>, <strong>Create artifact</strong>, <strong>Create version</strong>, and <strong>Delete version</strong>. When a result has no <code>permissions</code> object, the web console does not hide actions on this basis. Apicurio Registry decides whether to allow an action when you perform it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-authorization-use-cases_registry"><a class="anchor" href="#resource-authorization-use-cases_registry"></a>Access rules examples for common use cases</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The following examples show access rules for common deployment patterns. Each example is a complete rules file, or the rules to add before <code>otherwise deny;</code>.</p>
+</div>
+<div class="paragraph">
+<p>For rule fragments, import the used types with <code>from io.apicurio.authz import Artifact, Group, Role;</code>, put all denies before all allows, and end the combined file with <code>otherwise deny;</code>. The examples describe ACL decisions: enabled RBAC/OBAC may restrict them and administrator/owner bypasses may permit additional access. To use the file as the sole resource-level authority for non-administrators, disable owner bypass. With RBAC enabled, users requiring writes also need an appropriate Registry role.</p>
+</div>
+<div class="paragraph">
+<p><strong>Multi-team isolation</strong></p>
+</div>
+<div class="paragraph">
+<p>Each team sees and modifies only its own schemas:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>from io.apicurio.authz import Artifact, Group, Role;
+
+allow Role with name = "team-a-developers" to WRITE Artifact with name like "team-a/*";
+allow Role with name = "team-a-developers" to WRITE Group with name = "team-a";
+allow Role with name = "team-b-developers" to WRITE Artifact with name like "team-b/*";
+allow Role with name = "team-b-developers" to WRITE Group with name = "team-b";
+otherwise deny;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Shared schemas with selective write access</strong></p>
+</div>
+<div class="paragraph">
+<p>All developers can read the <code>shared</code> group; only the platform team can change it:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>allow Role with name = "sr-developer" to READ Artifact with name like "shared/*";
+allow Role with name = "sr-developer" to READ Group with name = "shared";
+allow Role with name = "platform-team" to WRITE Artifact with name like "shared/*";
+allow Role with name = "platform-team" to WRITE Group with name = "shared";</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Read-only service account</strong></p>
+</div>
+<div class="paragraph">
+<p>A service account can read every artifact and group but cannot change anything:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>allow User with name = "monitoring-service" to READ Artifact with name *;
+allow User with name = "monitoring-service" to READ Group with name *;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>CI/CD pipeline with scoped write access</strong></p>
+</div>
+<div class="paragraph">
+<p>A pipeline user can write only to the <code>production</code> group:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>allow User with name = "ci-pipeline" to WRITE Artifact with name like "production/*";
+allow User with name = "ci-pipeline" to WRITE Group with name = "production";</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Group access with excluded artifacts</strong></p>
+</div>
+<div class="paragraph">
+<p>A contractor can read the <code>team-a</code> group, except for artifacts whose ID starts with <code>internal-</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>deny User with name = "contractor" to * Artifact with name like "team-a/internal-*";
+allow User with name = "contractor" to READ Artifact with name like "team-a/*";
+allow User with name = "contractor" to READ Group with name = "team-a";</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Search and regular expressions</strong></p>
+</div>
+<div class="paragraph">
+<p><code>matching</code> rules work for direct access, but SQL and Elasticsearch search cannot evaluate them. If a restricted caller&#8217;s relevant read scope contains a <code>matching</code> selector, the rules contribute no search results for that resource type, including resources matched by other exact or prefix allows. Eligible owned resources can still appear through owner bypass; without that bypass, the result is empty. Administrator bypasses are unaffected. Use <code>=</code>, <code>in</code>, or <code>like</code> for resources that must be searchable.</p>
+</div>
+<div class="paragraph">
+<p>For supported scopes, authorization filtering takes place before pagination. Indexed searches additionally depend on index freshness and the ownership cap described below. Separate queries do not share a policy/data snapshot, so a direct read and a search issued at different times can disagree after an update.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-authorization-interactions_registry"><a class="anchor" href="#resource-authorization-interactions_registry"></a>Interaction with other authorization features</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Per-resource authorization is one of several authorization features in Apicurio Registry. The order in which Apicurio Registry evaluates them determines which callers bypass the access rules, and how owner access, anonymous access, and administrator access interact with the rules.</p>
+</div>
+<div class="paragraph">
+<p>For authenticated protected requests, the main checks are:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>Authentication
+  → Trusted proxy authorization        (only a proxy-header-authenticated request, when enabled)
+  → Admin override                     (bypasses everything below)
+  → RBAC                                (when enabled; authenticated read access skips the read-role check)
+  → Owner-only authorization (OBAC)     (when enabled)
+  → Per-resource authorization          (RBAC admins, and by default resource owners, bypass it)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Anonymous callers have a separate path: unprotected operations are permitted, and protected reads require anonymous-read access plus applicable access rules. Other anonymous operations are rejected. If no authentication backend is enabled, authorization is bypassed. Application-managed role-mapping endpoints also have a configuration guard requiring application-managed RBAC before the general bypasses.</p>
+</div>
+<div class="paragraph">
+<p><strong>RBAC</strong></p>
+</div>
+<div class="paragraph">
+<p>With RBAC enabled, RBAC administrators bypass per-resource authorization, and a user whose only Registry role is <code>sr-readonly</code> cannot write regardless of an ACL allow. Give users requiring writes the <code>sr-developer</code> role and use rules to choose the resources. With RBAC disabled, the <code>sr-admin</code> role name alone does not grant a bypass: configure admin override if that is intended. RBAC role names are configurable.</p>
+</div>
+<div class="paragraph">
+<p><strong>Resource owners</strong></p>
+</div>
+<div class="paragraph">
+<p>By default, an authenticated recorded owner bypasses access rules for the owned artifact or group, independently of owner-only authorization (<code>apicurio.auth.owner-only-authorization</code>). Earlier role checks still apply: owning a resource does not make a read-only role writable when RBAC is enabled. Set <code>apicurio.auth.resource-based-authorization.owner-bypass.enabled</code> to <code>false</code> to require an ACL allow from owners too. Missing resources, anonymous callers, and resources without an owner do not qualify for this bypass.</p>
+</div>
+<div class="paragraph">
+<p>Owners can see owned resources in search and read content used by owned artifacts. With Elasticsearch, the query receives at most 1000 owned artifact names resolved from primary storage, in addition to the names the rules permit. Owned artifacts outside that set can be omitted unless the rules also allow them. Index freshness can also affect results. Versions use their artifact&#8217;s owner for access checks.</p>
+</div>
+<div class="paragraph">
+<p>Owner-only authorization is a separate write restriction, also applied to body-addressed targets such as Iceberg rename targets and published MCP servers. It permits missing or unowned resources, and exempts RBAC administrators. Groups are restricted by ownership only when <code>apicurio.auth.owner-only-authorization.limit-group-access=true</code>. Disabling owner bypass does not disable owner-only authorization, or vice versa.</p>
+</div>
+<div class="paragraph">
+<p>The creator of an artifact becomes its owner, but creating it requires <code>write</code> on both the group and the artifact name, so the owner bypass cannot be used to get around a deny on that name.</p>
+</div>
+<div class="paragraph">
+<p><strong>Anonymous and authenticated read access</strong></p>
+</div>
+<div class="paragraph">
+<p>These settings skip the RBAC check for reads; per-resource authorization still applies:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>With <code>apicurio.auth.authenticated-read-access.enabled</code>, authenticated callers skip the read-role check, even without a Registry role. Resource rules and their applicable bypasses still decide access; write/admin role checks are unchanged.</p>
+</li>
+<li>
+<p>With <code>apicurio.auth.anonymous-read-access.enabled</code>, unauthenticated callers get the role <code>$anonymous</code>. They can read only what the rules allow to that role, for example:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>allow Role with name = "$anonymous" to READ Artifact with name like "public/*";</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An anonymous point read denied by the interceptor returns <code>401</code>. Indirect checks after that gate, such as a denied referenced artifact while dereferencing, can return <code>403</code>. This artifact rule alone does not allow reading or listing the <code>public</code> group itself; add a <code>READ Group</code> rule if that is required.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Registry-wide reports</strong></p>
+</div>
+<div class="paragraph">
+<p>When resource-based authorization is enforced, reports that cannot be filtered per resource, such as GitOps status and validation tasks, require a caller-wide bypass, such as an administrator. An ACL rule allowing every artifact does not itself grant that bypass. The endpoint&#8217;s other authentication and role checks also apply.</p>
+</div>
+<div class="paragraph">
+<p><strong>Admin override and trusted proxy authorization</strong></p>
+</div>
+<div class="paragraph">
+<p>Users identified as administrators by the admin override (<code>apicurio.auth.admin-override.*</code>) bypass per-resource authorization. When <code>apicurio.authn.proxy-header.trust-proxy-authorization</code> is <code>true</code>, requests authenticated by proxy headers bypass all local authorization, including the access rules.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-authorization-monitoring_registry"><a class="anchor" href="#resource-authorization-monitoring_registry"></a>Per-resource authorization metrics and audit log</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>When OpenTelemetry metrics are enabled, Apicurio Registry counts per-resource authorization decisions in a metric. Apicurio Registry also logs denied point-access decisions to a dedicated audit logger.</p>
+</div>
+<div class="paragraph">
+<p><strong>Metrics</strong></p>
+</div>
+<div class="paragraph">
+<p>When OpenTelemetry metrics are enabled, Apicurio Registry exports the counter <code>apicurio.authz.decisions</code>, with the following attributes:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 4. Attributes of the <code>apicurio.authz.decisions</code> counter</caption>
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Attribute</th>
+<th class="tableblock halign-left valign-top">Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.registry.result</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>allow</code> or <code>deny</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.registry.entity_type</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>artifact</code>, <code>group</code>, or <code>content</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apicurio.registry.operation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The lowercased authorization level: <code>read</code>, <code>write</code>, <code>admin</code>, or <code>adminorowner</code> where used</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The counter measures recorded ACL decisions, not HTTP requests. A request can check several resources, while administrator/owner bypasses and rejections by earlier role checks need not record any ACL decision. Search permission reporting does not record ACL-decision metrics or denial audit entries because it is not an access attempt.</p>
+</div>
+<div class="paragraph">
+<p><strong>Audit log</strong></p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry logs denied point-access decisions at <code>INFO</code> level to the <code>io.apicurio.registry.audit.authz</code> logger:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code>authz.denied user="alice" operation="write" resource_type="artifact" resource="team-b/secret-schema"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To disable these messages, set <code>quarkus.log.category."io.apicurio.registry.audit.authz".level=OFF</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="resource-authorization-troubleshooting_registry"><a class="anchor" href="#resource-authorization-troubleshooting_registry"></a>Common per-resource authorization problems</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Use the following checks to diagnose unexpected access decisions, startup failures, and access rules changes that do not take effect.</p>
+</div>
+<div class="paragraph">
+<p><strong>A user is denied access although a rule matches</strong></p>
+</div>
+<div class="paragraph">
+<p>Check the following conditions, in order:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>RBAC:</strong> if enabled, does the role provider allow the operation? A read-only Registry role alone cannot authorize a write.</p>
+</li>
+<li>
+<p><strong>Owner-only authorization:</strong> is the caller permitted to write this owned resource? For a group, check <code>owner-only-authorization.limit-group-access</code> too.</p>
+</li>
+<li>
+<p><strong>Operation:</strong> does the operation of the rule cover the request? Changes and deletes require <code>WRITE</code>.</p>
+</li>
+<li>
+<p><strong>Resource type:</strong> operations on a group itself, such as listing its artifacts or creating an artifact in it, need a <code>Group</code> rule.</p>
+</li>
+<li>
+<p><strong>Deny rules:</strong> does a deny rule match? Deny rules take precedence, and denying <code>WRITE</code> also denies <code>READ</code>.</p>
+</li>
+<li>
+<p><strong>Referenced and generated artifacts:</strong> dereferencing, or registering content with references, requires <code>READ</code> on every referenced artifact; writing an artifact that generates other artifacts requires <code>WRITE</code> on them.</p>
+</li>
+<li>
+<p><strong>Resource name and principal:</strong> artifacts are named <code>{groupId}/{artifactId}</code>; the default group is <code>default</code>. For the Confluent compatibility API, check which group the request addresses. Roles are matched with <code>Role</code>, user names with <code>User</code>.</p>
+</li>
+<li>
+<p><strong>Audit log:</strong> the <code>authz.denied</code> message shows the exact resource name and operation that Apicurio Registry evaluated.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>A user can see more than expected</strong></p>
+</div>
+<div class="paragraph">
+<p>Check the following conditions:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Whether the user is an RBAC administrator, or has a role to which the rules allow every operation.</p>
+</li>
+<li>
+<p>Whether authentication is enabled, admin override applies, or a trusted proxy-header request bypasses local authorization.</p>
+</li>
+<li>
+<p>Whether the user owns the resources. See <code>apicurio.auth.resource-based-authorization.owner-bypass.enabled</code>.</p>
+</li>
+<li>
+<p>For unauthenticated callers, what the rules allow the <code>$anonymous</code> role.</p>
+</li>
+<li>
+<p>Whether a <code>READ</code> deny is expected to hide the resource. A <code>READ</code> deny does not block writes; use <code>*</code> to hide a resource.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Apicurio Registry does not start</strong></p>
+</div>
+<div class="paragraph">
+<p>Apicurio Registry fails to start when per-resource authorization is enabled and the access rules file path is not set, the file does not exist, or the file is not a valid rules file, including when it has rules for resource types that Apicurio Registry does not enforce. The startup error names the file, and the line and problem of each error.</p>
+</div>
+<div class="paragraph">
+<p><strong>Access rules file changes do not take effect</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Check that <code>apicurio.auth.resource-based-authorization.rules.reload-enabled</code> is not <code>false</code>.</p>
+</li>
+<li>
+<p>Check the logs for <code>Access rules reloaded successfully</code> or for a reload error. If the new file is not valid, the previous rules stay in effect.</p>
+</li>
+<li>
+<p>Check that the file exists, is a regular file, and has a new modification time. Removing it does not clear previously loaded rules.</p>
+</li>
+<li>
+<p>In Kubernetes, check that the ConfigMap is not mounted with <code>subPath</code>.</p>
+</li>
+<li>
+<p>Check every replica&#8217;s mounted file and reload logs; replicas do not share one in-memory rules instance.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>A resource is readable directly but missing from a list</strong></p>
+</div>
+<div class="paragraph">
+<p>Check whether the list requires a group grant in addition to an artifact grant, whether the relevant scope contains a <code>matching</code> selector, and whether an indexed query is affected by index freshness or the owned-artifact cap. Also check the ordinary search filters and pagination parameters.</p>
+</div>
+<div class="paragraph">
+<p><strong>A permission flag is true but an operation fails</strong></p>
+</div>
+<div class="paragraph">
+<p>Check the exact operation&#8217;s authorization level and any additional checks, including ownership transfer, writes to other artifacts, state, rules, and mutability settings. A permission flag reflects the result when the page was generated, not a guarantee for a later request.</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © 2024 Red Hat, Inc. All rights reserved.</p>
+</footer>
+<script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/vendor/lunr.js"></script>
+<script src="../../../assets/js/vendor/search.js" id="search-script" data-base-path="../../.." data-page-path="/apicurio-registry/3.5.x/getting-started/assembly-configuring-resource-authorization.html"></script>
+<script async src="../../../assets/../search-index.js"></script>
+<script async src="../../../assets/js/vendor/highlight.js"></script>
+  </body>
+</html>

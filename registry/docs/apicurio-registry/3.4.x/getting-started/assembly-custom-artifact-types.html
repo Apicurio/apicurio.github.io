@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Configuring custom artifact types :: Apicurio Registry</title>
-    <link rel="canonical" href="https://www.apicur.io/registry/docs/apicurio-registry/3.3.x/getting-started/assembly-custom-artifact-types.html">
+    <link rel="canonical" href="https://www.apicur.io/registry/docs/apicurio-registry/3.4.x/getting-started/assembly-custom-artifact-types.html">
     <meta name="generator" content="Antora 2.3.4">
     <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Open+Sans" />
     <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -144,7 +144,7 @@
     <span class="nav-text">Migration</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="assembly-migrating-registry-v2-v3.html">Migrating from Apicurio Registry 2.6.3 to Apicurio Registry 3.x</a>
+    <a class="nav-link" href="assembly-migrating-registry-v2-v3.html">Migrating from Apicurio Registry 2.6.13.Final to Apicurio Registry 3.x</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="guide-exporting-gitops-format.html">Exporting Apicurio Registry data in GitOps format</a>
@@ -330,10 +330,13 @@
     <li class="component is-current">
       <span class="title">Apicurio Registry</span>
       <ul class="versions">
-        <li class="version is-current">
+        <li class="version">
+          <a href="../../3.5.x/index.html">3.5.x</a>
+        </li>
+        <li class="version is-current is-latest">
           <a href="../index.html">3.4.x</a>
         </li>
-        <li class="version is-latest">
+        <li class="version">
           <a href="../../3.3.x/index.html">3.3.x</a>
         </li>
         <li class="version">
@@ -390,7 +393,7 @@
 <main class="article">
 <div class="toolbar" role="navigation">
 <button class="nav-toggle"></button>
-  <a href="../../3.3.x/index.html" class="home-link"></a>
+  <a href="../index.html" class="home-link"></a>
 <nav class="breadcrumbs" aria-label="breadcrumbs">
   <ul>
     <li><a href="../index.html">Apicurio Registry</a></li>
@@ -401,6 +404,7 @@
 <div class="page-versions">
   <button class="version-menu-toggle" title="Show other versions of page">3.4.x</button>
   <div class="version-menu">
+    <a class="version" href="../../3.5.x/getting-started/assembly-custom-artifact-types.html">3.5.x</a>
     <a class="version is-current" href="assembly-custom-artifact-types.html">3.4.x</a>
     <a class="version" href="../../3.3.x/getting-started/assembly-custom-artifact-types.html">3.3.x</a>
     <a class="version is-missing" href="../../3.2.x/index.html">3.2.x</a>
@@ -577,7 +581,8 @@ The class must have a public no-argument constructor and must be available on th
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>{"type": "webhook", "url": "&#8230;&#8203;", "headers": {&#8230;&#8203;}}</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">An HTTP endpoint that Apicurio Registry calls with a JSON request that describes the operation, including the content, resolved references, and rule level. The endpoint returns a JSON response.
-The optional <code>headers</code> are intended to be sent with every request, for example, for authentication, but the current version does not send them: protect the endpoint at the network level.
+Apicurio Registry sends the optional <code>headers</code> with every request to the endpoint, for example, to authenticate to it.
+A <code>contentAccepter</code> webhook returns <code>{"accepted": true}</code> to accept the content. Any other response, or a failed call, means the content is not accepted. Apicurio Registry still accepts a bare JSON <code>true</code> or <code>false</code> from older webhooks.
 Webhooks work with the standard container image but add a network round trip to every operation.
 By default, each webhook call has a connect timeout of 5 seconds and a read timeout of 10 seconds.
 To change these values, set the <code>apicurio.artifact-types.webhooks.connect-timeout.seconds</code> and <code>apicurio.artifact-types.webhooks.read-timeout.seconds</code> properties.
