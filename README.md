@@ -8,7 +8,7 @@ to manage dependencies and allow local building/serving of the project site.  He
 you can get started:
 
 1) Make sure you have docker or podman installed.
-2) Run the local script: `./_serve.sh`
+2) Run `./_serve.sh` for Docker or `DOCKER_CMD=podman ./_serve.sh` for Podman.
 3) Point your browser at http://localhost:8180
 
 
